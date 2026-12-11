@@ -76,7 +76,7 @@ Pre-registered parameters, fixed before looking at the data: `alpha=1.0`, `beta=
 
 ## Data
 
-The signed edge list was extracted with a language model from Chilean news articles, following Bro (2025). The raw corpus is not distributed (news outlets' copyright), and neither is the gold standard v5 used for validation (IMFD license). `data/README.md` and `data/MANIFEST.md` describe every input and how it was built. The aggregated edge list `results/stage0_clean.parquet` (actor pairs, sign, topic, date, article id) is not included in this repository yet; contact the author for access.
+The signed edge list was extracted with a language model from Chilean news articles, following Bro (2025). The raw corpus is not distributed (news outlets' copyright), and neither is the gold standard v5 used for validation (IMFD license). `data/README.md` and `data/MANIFEST.md` describe every input and how it was built. The aggregated signed edge list is included: `results/stage0_clean.parquet` (284,962 interactions: actor pairs, sign, topic, date, article id; no article text) and `results/stage0_with_macrotopics.parquet` (the same with macro-topics). Every result in the thesis is regenerated from it.
 
 On Windows, set `PYTHONIOENCODING=utf-8` if a script raises `UnicodeEncodeError`.
 
