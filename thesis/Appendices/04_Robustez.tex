@@ -1,0 +1,241 @@
+\chapter{Análisis de robustez complementarios}
+\label{app:robustez}
+
+Este apéndice reúne los análisis de robustez que complementan el
+Capítulo~\ref{ch:resultados}. Los tres primeros examinan decisiones del
+detector: la Sección~\ref{sec:rob-beta} varía el parámetro de regularización
+$\beta$ y repite los contrastes de las cláusulas que dependen de PCD (Cl1, Cl2
+y Cl4); la Sección~\ref{sec:rob-semillas} repite el análisis con 30 semillas
+y mide cuánto dependen de ellas Cl1, Cl4 y la línea divisoria $L_t$; y la
+Sección~\ref{sec:rob-detectores} documenta cómo se aplican los detectores de
+contraste con que se verifica que la bipartición no es un artefacto de PCD.
+Los dos últimos acotan afirmaciones que la tesis no hace: la
+Sección~\ref{sec:res-kappa} examina si el conflicto tiene una segunda
+dimensión, lo que limita el alcance de la proyección espectral sobre la que
+descansa Cl3, y la Sección~\ref{sec:res-pol} describe la intensidad del
+conflicto en el tiempo, que queda fuera de las hipótesis.
+
+\section{Sensibilidad al parámetro de regularización}
+\label{sec:rob-beta}
+
+El parámetro $\beta$ de PCD controla la penalización por tamaño de los bloques
+y, con ella, cuántos actores quedan neutrales. La Tabla~\ref{tab:sensitivity}
+repite los contrastes de las cláusulas que dependen de PCD con $\beta$ dos
+veces menor y cinco veces mayor que el valor base (Cl3 no depende de $\beta$,
+porque usa la proyección espectral). Cl1 se contrasta aquí con 100 réplicas
+por semestre y Cl2 con la partición global de la red agregada.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Sensibilidad a $\beta$]{Cláusulas de la definición de clivaje bajo
+  tres valores de $\beta$: observado / \textit{null}. Entre paréntesis,
+  semestres o temas con $p < 0{,}05$ sin corregir (con $\beta = 0{,}01$ y
+  Benjamini--Hochberg, Cl1 queda en 23/25 y Cl4 se mantiene en 23/24).
+  Actores: media de actores de los bloques con grado $\geq 5$ por semestre.}
+  \label{tab:sensitivity}
+  \begin{tabular}{lrrrr}
+    \toprule
+    $\beta$ & Actores & Cl1 ($\mathrm{POL}_e$) & Cl2 ($\mathrm{Align}_T$) & Cl4 (concordancia) \\
+    \midrule
+    0{,}005 & 79 & 0{,}71 / 0{,}59 (23/25) & 0{,}74 / 0{,}54 (15/15) & 0{,}84 / 0{,}56 (21/24) \\
+    0{,}010 & 75 & 0{,}72 / 0{,}60 (24/25) & 0{,}75 / 0{,}54 (15/15) & 0{,}86 / 0{,}56 (23/24) \\
+    0{,}050 & 47 & 0{,}80 / 0{,}68 (21/25) & 0{,}79 / 0{,}55 (15/15) & 0{,}90 / 0{,}58 (23/24) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El efecto de $\beta$ es el esperado: valores mayores dejan bloques más
+pequeños y más nítidos, con más actores neutrales. Las tres cláusulas se
+cumplen en todo el rango, con la misma magnitud de efecto frente a su
+\textit{null}. Cl1 pierde algunos semestres con $\beta = 0{,}05$, porque con
+bloques más pequeños el \textit{null} de procedimiento también encuentra
+biparticiones más nítidas; con $\beta = 0{,}005$, Cl1 y Cl4 pierden uno y dos
+semestres, respectivamente. Con la partición \textit{leave-topic-out} en lugar
+de la global, el $\mathrm{Align}_T$ medio es $0{,}72$, $0{,}73$ y $0{,}78$
+para $\beta = 0{,}005$, $0{,}01$ y $0{,}05$, con los quince temas sobre el
+azar en los tres casos. El valor base ($\beta = 0{,}01$) es un punto
+intermedio.
+
+\section{Estabilidad frente a la semilla de PCD}
+\label{sec:rob-semillas}
+
+PCD parte de asignaciones aleatorias y retiene el mejor de diez reinicios; con
+otra semilla, el óptimo puede ser otro. La Tabla~\ref{tab:semillas} repite el
+análisis con 30 semillas, con los diez reinicios fijados de antemano y con
+cien. Las cifras agregadas se mantienen: $\mathrm{POL}_e$ entre $0{,}717$ y
+$0{,}730$ frente a un \textit{null} de $0{,}60$; Cl1 significativa en 22 a 25
+semestres; Cl4 entre $0{,}83$ y $0{,}86$; entre 31 y 33 miembros de la línea
+divisoria por semestre, y blancos comunes entre el 61 y el 71\,\% de quienes
+tienen $g_i \geq 6$, frente a puentes de 6 a 13\,\%.
+
+Subir a 100 o 1000 reinicios estrecha los rangos sin cambiar las conclusiones,
+pero no hace que todas las semillas lleguen a la misma partición: con 1000
+reinicios, el 36\,\% de los pares de semillas alcanza el mismo valor de la
+función objetivo con particiones distintas. Lo que varía es quién queda
+neutral en el margen y, con ello, la pertenencia de un actor concreto a $L_t$.
+Los semestres menos estables son 2018-H1 y los de 2014--2016, con pocos
+actores; en ellos la concordancia de Cl4 varía mucho entre semillas (2018-H1:
+de $0{,}61$ a $1$). El \textit{null} de procedimiento de Cl1 se calculó solo
+con la semilla base.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Estabilidad frente a la semilla]{Resultados de PCD con 30
+  semillas: media y, entre corchetes, mínimo y máximo entre semillas del
+  promedio sobre los 25 semestres. NMI y Jaccard comparan pares de semillas.}
+  \label{tab:semillas}
+  \begin{tabular}{lrr}
+    \toprule
+    & 10 reinicios & 100 reinicios \\
+    \midrule
+    NMI entre semillas                  & 0{,}69 & 0{,}82 \\
+    Acuerdo de lado entre asignados     & 0{,}97 & 0{,}99 \\
+    Jaccard de neutrales                & 0{,}81 & 0{,}88 \\
+    Jaccard de $L_t$                    & 0{,}66 & 0{,}80 \\
+    $\mathrm{POL}_e$                    & 0{,}723 [0{,}717; 0{,}730] & 0{,}724 [0{,}720; 0{,}730] \\
+    Cl1: semestres con $p<0{,}05$       & 23{,}3 [22; 25] & 24{,}2 [23; 25] \\
+    Cl4: concordancia                   & 0{,}85 [0{,}83; 0{,}86] & 0{,}85 [0{,}84; 0{,}86] \\
+    $|L_t|$ por semestre                & 32{,}7 [31{,}0; 33{,}4] & 32{,}2 [31{,}4; 33{,}0] \\
+    Blanco común ($g_i \geq 6$)         & 0{,}66 [0{,}61; 0{,}71] & --- \\
+    Puente ($g_i \geq 6$)               & 0{,}09 [0{,}06; 0{,}13] & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Aplicación de los detectores de contraste}
+\label{sec:rob-detectores}
+
+SPONGE se aplica con la asignación por signo del primer eigenvector
+generalizado ($\tau^+ = \tau^- = 1$; \S\ref{sec:met-pcd}). La receta original,
+que agrupa con \textit{k-means} los dos primeros eigenvectores, colapsa en
+estas redes dispersas en un bloque gigante y otro de 2 a 5 nodos, y satisface
+menos aristas que una partición al azar, por lo que no es un contraste
+válido. La fracción media de aristas que respeta cada bipartición es $0{,}86$
+para PCD, $0{,}83$ para la de mínima frustración, $0{,}80$ para SPONGE y
+$0{,}79$ para EigenSign (azar $\approx 0{,}5$). EigenSign con umbral, que deja
+como neutrales a los nodos de componente pequeña, retiene un subgrafo de pocas
+decenas de actores; por eso su NMI con PCD es bajo por construcción y no se
+usa como contraste. La comparación de los núcleos organizadores entre
+detectores está en el Apéndice~\ref{app:nucleo}
+(Tabla~\ref{tab:core-detectores}).
+
+\section{Dimensionalidad del conflicto}
+\label{sec:res-kappa}
+
+\paragraph{Qué dice $\kappa$.} La unidimensionalidad espectral media
+(ec.~\eqref{eq:kappa}) es $\bar{\kappa} = 0{,}37$. Ese valor no indica por sí
+solo una segunda dimensión: en redes dispersas y ruidosas $\lambda_2$ crece
+aunque el conflicto tenga un solo eje. Para leerlo se usa un \textit{null} de
+\textbf{un solo eje más ruido}: misma topología, signos dados por la
+bipartición del eigenvector dominante ($A'_{ij} = x_i x_j$) y una fracción de
+aristas invertida al azar igual a la frustración observada (500 réplicas por
+semestre). Bajo ese \textit{null}, $\kappa$ vale $0{,}35$ en promedio,
+prácticamente lo observado, y solo dos semestres quedan bajo su percentil 5
+(2017-H1, $p = 0{,}01$; 2018-H1, $p = 0{,}04$), lo que con 25 contrastes es lo
+esperable por azar. El eigenvalor dominante supera al segundo en promedio en
+un 64\,\% y excede en magnitud al más negativo en los 25 semestres: el modo
+homofílico domina en toda la serie.
+
+\paragraph{Qué no puede decir.} La compatibilidad con el \textit{null} de un
+eje no prueba que el conflicto sea unidimensional, porque el test tiene poca
+potencia. En un modelo plantado con dos ejes ---un segundo eje que reasigna
+los signos de una fracción $w$ de las aristas, ortogonal o correlacionado con
+el primero---, $\kappa$ cae bajo el percentil 5 del \textit{null} de un eje
+solo en el 29\,\% de las réplicas con $w = 0{,}5$, y en ningún semestre la
+potencia llega a $0{,}8$ con ejes correlacionados. La razón es estructural: en
+estas redes el eigenvector se localiza en los nodos de mayor grado
+(Apéndice~\ref{app:eigen}), de modo que aun dos ejes de igual peso producen un
+$\kappa$ parecido al de uno solo. Por eso la tesis no afirma que el conflicto
+sea unidimensional: trata la reducción a una dimensión como una descripción,
+que se valida por la persistencia, el anclaje y el orden temático del eje, y
+deja abierta la posibilidad de una segunda dimensión, sobre todo en 2015--2017
+(\S\ref{sec:res-realineamiento}).
+
+\paragraph{Por qué no la dimensionalidad por entropía.} La dimensionalidad
+efectiva por entropía \cite{fontan2024populations}, análoga al número efectivo
+de partidos \cite{laakso1979}, es engañosa aquí ($D_{\mathrm{eff}} > 100$ en
+los semestres densos): está dominada por una cola de cientos de modos de peso
+cercano a cero y correlaciona con el número de nodos, es decir, mide tamaño,
+no dimensión.
+
+\section{Intensidad del conflicto en el tiempo}
+\label{sec:res-pol}
+
+¿Se ha vuelto el clivaje más nítido? La respuesta depende de cómo se controle
+el volumen de cada semestre, y por eso no forma parte de las hipótesis.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/fig1_pol_temporal.png}
+  \caption[Polarización por arista]{Polarización por arista
+  ($\mathrm{POL}_e$) y antagonismo inter-bloque ($\mathrm{CC}^-$) por semestre,
+  con el número de aristas de cada semestre como barras de fondo.}
+  \label{fig:pol}
+\end{figure}
+
+\paragraph{En bruto, no.} La métrica agregada de \citeA{Aronsson2025},
+$\mathrm{POL} = \mathbf{x}^\top \mathbf{A} \mathbf{x} / |S|$, correlaciona
+$r = 0{,}91$ con el número de aristas: mide el volumen de cada semestre.
+$\mathrm{POL}_e$ (ec.~\eqref{eq:pole}) corrige ese efecto y oscila entre
+$0{,}60$ y $0{,}86$ sin tendencia ($\tau$ de Kendall $= -0{,}12$,
+$p = 0{,}42$; Figura~\ref{fig:pol}). El estallido (2019-H2,
+$\mathrm{POL}_e = 0{,}73$) no se distingue en la serie.
+
+\paragraph{Controlando el tamaño, aumenta moderadamente.} $\mathrm{POL}_e$
+\emph{disminuye} con el tamaño de la red ($r = -0{,}60$): los semestres de
+mayor actividad, típicamente electorales, incorporan más relaciones que cruzan
+el eje. Como el tamaño crece en el tiempo, ese efecto puede ocultar una
+tendencia. La Tabla~\ref{tab:pole-trend} regresa $\mathrm{POL}_e$ sobre el
+tiempo con cuatro controles de tamaño (errores de Newey--West e intervalos con
+$t$ de $n-k$ grados de libertad): la pendiente es positiva en las cuatro
+especificaciones y significativa en tres; con la densidad, $\log(2m/n)$, baja
+a $+0{,}006$ y no es significativa.
+
+Submuestreando cada semestre a 600 aristas (20 semestres con al menos ese
+tamaño; 40 réplicas), $\mathrm{POL}_e$ crece en el tiempo ($\tau = 0{,}63$,
+$p < 0{,}001$, también con la corrección por autocorrelación de Hamed--Rao;
+pendiente de $0{,}017$ por año). Esa serie aún correlaciona con el número de
+nodos del semestre completo ($r = 0{,}59$); limitando además los nodos activos
+a 265, la correlación baja a $0{,}43$ y la tendencia se mantiene ($0{,}015$
+por año con $\log n$ como control; $p = 0{,}007$). Con 290 aristas por
+semestre el resultado es el mismo ($\tau = 0{,}64$). En cambio, medida como
+excedente sobre el \textit{null} de procedimiento de Cl1, la tendencia no
+sobrevive al control de tamaño.
+
+El antagonismo inter-bloque $\mathrm{CC}^-$ no tiene tendencia en bruto
+($\tau = 0{,}13$, $p = 0{,}39$), pero sí una pendiente positiva con cualquiera
+de los cuatro controles (entre $0{,}008$ y $0{,}016$ por año;
+$p \leq 0{,}004$), y la fracción de aristas negativas de toda la red pasa de
+$0{,}60$ antes de 2017-H2 a $0{,}64$ después (Mann--Whitney, $p = 0{,}04$;
+corte elegido a posteriori).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Tendencia de $\mathrm{POL}_e$ y $\mathrm{CC}^-$]{Pendiente temporal
+  (por año) de $\mathrm{POL}_e$ y $\mathrm{CC}^-$ según el control de tamaño:
+  MCO con errores de Newey--West e IC 95\,\% con $t(n-k)$; 25 semestres.}
+  \label{tab:pole-trend}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{$\mathrm{POL}_e$} & \multicolumn{2}{c}{$\mathrm{CC}^-$} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Control & Pendiente [IC 95\,\%] & $p$ & Pendiente [IC 95\,\%] & $p$ \\
+    \midrule
+    Ninguno            & $-0{,}003$ [$-0{,}015$; $0{,}010$] & $0{,}66$  & $0{,}003$ [$-0{,}005$; $0{,}011$] & $0{,}45$ \\
+    $\log m$           & $0{,}016$ [$0{,}007$; $0{,}026$]  & $0{,}002$ & $0{,}013$ [$0{,}008$; $0{,}019$] & $<0{,}001$ \\
+    $\log n$           & $0{,}020$ [$0{,}008$; $0{,}031$]  & $0{,}002$ & $0{,}016$ [$0{,}009$; $0{,}022$] & $<0{,}001$ \\
+    $\log m + \log n$  & $0{,}014$ [$0{,}001$; $0{,}026$]  & $0{,}03$  & $0{,}013$ [$0{,}005$; $0{,}022$] & $0{,}004$ \\
+    $\log(2m/n)$       & $0{,}006$ [$-0{,}003$; $0{,}015$] & $0{,}17$  & $0{,}008$ [$0{,}003$; $0{,}012$] & $0{,}003$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Lectura.} La serie es compatible con un clivaje que se ha vuelto
+algo más nítido a lo largo de doce años, de forma gradual y no a partir de un
+evento: ninguna medida muestra un salto en torno al estallido. Pero con 25
+puntos, un tamaño de red que crece en el tiempo y una conclusión que cambia de
+nula a positiva según se controle o no el volumen ---y que depende de cómo se
+controle---, la tesis no la eleva a resultado principal.

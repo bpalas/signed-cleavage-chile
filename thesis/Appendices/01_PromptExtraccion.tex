@@ -1,0 +1,74 @@
+\chapter{Prompt de extracción de relaciones signadas}
+\label{app:prompt}
+
+% --------------------------------------------------------------------
+% Apéndice de reproducibilidad: el prompt v3 usado para la extracción LLM.
+% Fuente: prompts/extraction_prompt_v3_final.txt (pipeline csc-2026).
+% --------------------------------------------------------------------
+
+Este apéndice describe el \textit{prompt} de sistema v3 de la tesis
+(Capítulo~\ref{ch:metodologia}, \S\ref{sec:extraccion}). Las aristas analizadas
+provienen de la extracción heredada del proyecto de origen, hecha con
+\texttt{gpt-4.1-mini} y la API de lotes de OpenAI. El \textit{prompt} v3 se
+aplicó, con subagentes de Claude y salida en formato JSON, a la re-extracción
+de la muestra de validación (Apéndice~\ref{app:validacion}); por eso esa
+re-extracción valida el \textit{prompt} y no al extractor del corpus, que se
+valida directamente en la extracción~(A) del mismo apéndice. El \textit{prompt} está
+en inglés ---idioma en que se diseñó---, aunque opera sobre texto en español.
+
+En el repositorio del proyecto de origen, el cuaderno de inferencia carga este
+\textit{prompt} (\texttt{extraction\_prompt\_v3\_final.txt}, SHA-256
+\texttt{4e5db4fb\ldots e1768}) como mensaje de sistema, con salida en formato
+JSON; las salidas de los lotes registran el modelo
+\texttt{gpt-4.1-mini-2025-04-14} y fechas del 16 al 21 de marzo de 2026, y la
+petición no fija la temperatura (se usó el valor por defecto de la API). Su
+esquema de salida coincide con el de la extracción heredada, por lo que todo
+indica que esta usó el v3; no puede descartarse una edición del archivo durante
+esos días, pues su fecha de modificación es la del primer lote. El modelo no
+siempre cumple las restricciones: conserva a veces colectivos como nodos (por
+ejemplo, partidos), pese a la restricción de incluir solo individuos.
+
+\section{Restricciones de extracción}
+
+El \textit{prompt} impone doce restricciones para garantizar consistencia:
+solo individuos identificables (no instituciones ni colectivos), nombres
+completos, sin auto-referencias, una arista por par ordenado por artículo,
+3--8 aristas por artículo (hasta 12 en confrontaciones densas), exclusión de
+relaciones hipotéticas o de trasfondo histórico, y manejo correcto de voz
+pasiva. Cada arista incluye un nivel de \textbf{confianza} (\texttt{alta},
+\texttt{media}, \texttt{baja}) y una \textbf{base de atribución}
+(\texttt{ambos\_\allowbreak explicitos}, \texttt{uno\_\allowbreak explicito\_\allowbreak uno\_\allowbreak coreferido},
+\texttt{mediado\_\allowbreak por\_\allowbreak cargo}, \texttt{indirecto}). En esta tesis solo se
+emplean aristas de confianza \texttt{alta} y \texttt{media}.
+
+\section{Esquema de salida}
+
+Para cada artículo, el modelo produce un objeto JSON con nodos (individuos
+identificados) y aristas dirigidas. Cada arista contiene: nodo origen, nodo
+destino, sentimiento (\texttt{positive}/\texttt{negative}/\texttt{neutral}),
+evidencia textual literal ($\leq 30$ palabras), descripción interpretativa,
+tema local, base de atribución y confianza.
+
+\begin{verbatim}
+{
+  "nodes": [ {"id": 1, "label": "Full Name"} ],
+  "edges": [
+    {
+      "from": 1, "to": 2,
+      "sentiment": "positive" | "negative" | "neutral",
+      "evidencia": "cita textual <= 30 palabras",
+      "descripcion": "interpretacion 60-80 palabras (accion, posicion,
+                      framing, eje de conflicto)",
+      "tema_local": "etiqueta de 2-6 palabras en español",
+      "base_atribucion": "ambos_explicitos
+                          | uno_explicito_uno_coreferido
+                          | mediado_por_cargo | indirecto",
+      "confianza": "alta" | "media" | "baja"
+    }
+  ]
+}
+\end{verbatim}
+
+\noindent El \textit{prompt} completo, los ejemplos de \textit{few-shot} y el
+código del pipeline de extracción están disponibles en el repositorio del
+proyecto.

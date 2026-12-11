@@ -1,0 +1,4 @@
+variant,n_relabelled,n_periods,acc,acc_null,sig_p05,sig_q05,fail_q05
+base,0,24,0.8576,0.5642,23,23,2016-H1
+dc_leal_izq,8,24,0.8413,0.5632,22,22,2015-H2;2016-H1
+provoste_ctr,1,24,0.8571,0.564,23,23,2016-H1

@@ -1,0 +1,230 @@
+\chapter{Introducción}
+\label{ch:introduccion}
+
+% --------------------------------------------------------------------
+% Reestructurado 2026-11-30 en formato paper: pregunta → enfoque →
+% objetivos e hipótesis → resultado → estructura.
+% --------------------------------------------------------------------
+
+\section{Problema y pregunta}
+\label{sec:problema}
+
+El conflicto es constitutivo de la política: un sistema social genera
+permanentemente desacuerdos sobre múltiples ejes —redistributivo, cultural,
+territorial—. Cuando los ejes se cruzan (\textit{cross-cutting}), quien
+discrepa en un tema coincide en otro y el conflicto se modera; cuando se
+alinean sobre una sola dimensión —cuando pertenecer a un bando predice la
+posición en todo lo demás— aparece la \textbf{polarización}. Si ese eje
+dominante además persiste en el tiempo y se ancla en organizaciones, se ha
+constituido un \textbf{clivaje} en el sentido de \citeA{lipset1967party}: el conflicto
+se vuelve estructura. La distinción importa porque la polarización sostenida
+se asocia a la erosión de la democracia \cite{Arbatli17022021}: no es lo mismo
+un eje estable que organiza la competencia que un conflicto que se intensifica.
+
+Los índices de polarización habituales no permiten distinguir esos casos.
+Devuelven un escalar sin decir cuál es el eje del conflicto, quiénes están de
+cada lado ni qué temas ordena, y su valor depende del volumen de datos de cada
+periodo (\S\ref{sec:disc-posicion}). Distinguir un clivaje de una
+polarización pasajera exige, en cambio, una \emph{definición} que pueda
+contrastarse con datos. El texto periodístico, por su parte, registra quién
+apoya y quién ataca a quién, pero las representaciones
+habituales del texto —bolsas de palabras, \textit{embeddings}, modelos de
+tópicos, e incluso los grafos de conocimiento \cite{diaz2024knowledge}—
+descartan la \textbf{polaridad} de esas relaciones.
+
+Esta tesis aborda ambos problemas definiendo matemáticamente el clivaje sobre
+un \textbf{grafo signado} extraído de texto, $G = (V, E, s)$, cuyo signo
+distingue apoyo de conflicto \cite{Heider1946, Cartwright1956}. En ese grafo,
+un clivaje es una \textbf{bipartición} de los actores que cumple cuatro
+condiciones contrastables: es \emph{antagónica} (los bloques se oponen más de
+lo que produciría el azar), \emph{alineada} (ordena los conflictos de temas
+distintos), \emph{persistente} (se conserva en el tiempo) y \emph{anclada}
+(coincide con los bloques políticos). El modelo separa a los actores en dos
+bloques y un conjunto neutral ---los neutrales con más relaciones forman una
+\textbf{línea divisoria}--- y reduce el conflicto a una dimensión mediante la
+proyección sobre el eigenvector dominante de la red. La pregunta que guía el
+trabajo es:
+
+\begin{quote}
+\emph{¿Tiene el conflicto de la élite política chilena la estructura de un
+clivaje —una bipartición antagónica, persistente y anclada en los bloques
+políticos, que ordena los conflictos temáticos—? Y si la tiene, ¿quiénes
+quedan en la línea que divide sus bloques?}
+\end{quote}
+
+% =====================================================================
+\section{Caso y datos}
+\label{sec:caso}
+% =====================================================================
+
+El caso es la élite política chilena 2014--2026. La red se construye desde
+aproximadamente 64.000 artículos de prensa (Event Registry) mediante
+extracción con un modelo de lenguaje \cite{bro2025}: 284.962
+interacciones signadas, agregadas en 25 redes semestrales de entre 145 y 1.690
+aristas (Capítulo~\ref{ch:metodologia}).
+
+El corpus \textbf{no está prefiltrado por tema}: los artículos cubren
+deportes, economía, salud, asuntos judiciales, cultura y política en
+proporciones naturales (las interacciones entre élites que se extraen de él
+son, con todo, casi todas políticas), mientras que los trabajos comparables
+parten de corpus políticos \cite{Fraxanet2024, guo2026linking}. Lo que sí se
+restringe es el tipo de actor: la red contiene relaciones entre individuos de
+élite identificables. La pregunta temática es, por tanto, si el eje del
+conflicto \emph{de élite} organiza también los conflictos de política
+sectorial (pensiones, salud, educación) y no solo los de conflicto
+institucional.
+
+% =====================================================================
+\section{Objetivos e hipótesis}
+\label{sec:objetivos}
+% =====================================================================
+
+\paragraph{Objetivo general.} Definir el clivaje político como una propiedad
+contrastable de redes signadas extraídas de texto y evaluar si el conflicto de
+la élite política chilena 2014--2026 la cumple.
+
+\paragraph{Objetivos específicos.}
+\begin{description}
+  \item[OE1] Construir la red signada de élite a partir de un corpus de prensa
+    no prefiltrado y cuantificar la fiabilidad del signo extraído.
+  \item[OE2] Formular un modelo del clivaje en redes signadas: una definición
+    computable, la bipartición con neutrales y su línea divisoria, y la
+    reducción a una dimensión.
+  \item[OE3] Contrastar si la bipartición es antagónica, persistente y
+    anclada en los bloques políticos.
+  \item[OE4] Contrastar si el eje ordena los conflictos de los subgrafos
+    temáticos.
+  \item[OE5] Caracterizar a los actores de la línea divisoria.
+\end{description}
+
+\paragraph{Hipótesis.}
+\label{sec:hipotesis}
+OE3 y OE4 se contrastan con dos hipótesis, cada una frente a un modelo nulo;
+OE5 es una pregunta exploratoria, sin hipótesis previa. No hubo preregistro: las
+hipótesis se precisaron durante el proyecto, que exploró otras (documentadas
+en el repositorio de la tesis), y ninguna cláusula tiene un umbral fijado de
+antemano. Por eso cada resultado se reporta como el número de semestres, temas
+o transiciones que superan su \textit{null} con $q < 0{,}05$, y no como un
+veredicto binario.
+\begin{description}
+  \item[H1] \textbf{La partición es antagónica, persiste y es consistente con
+    los bloques políticos.} En la mayoría de los semestres la bipartición es menos
+    frustrada que la que el mismo procedimiento encuentra en redes sin
+    estructura de signos (Cl1); su orientación se conserva entre semestres por
+    encima de un \textit{null} que conserva la topología (Cl3); y coincide con
+    los bloques políticos de los actores por encima del azar (Cl4).
+  \item[H2] \textbf{El eje ordena los conflictos temáticos.} Estimado sin las
+    relaciones de un tema, el eje ordena los conflictos de ese tema por encima
+    del azar (Cl2).
+  \item[PE] \textbf{Pregunta exploratoria.} ¿Quiénes forman la línea
+    divisoria entre los bloques: puentes, blancos comunes o un centro
+    político?
+\end{description}
+
+La Tabla~\ref{tab:objetivos} vincula cada objetivo con su hipótesis y con la
+sección donde se reporta el resultado.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Objetivos, hipótesis y resultados]{Correspondencia entre objetivos
+  específicos, hipótesis y resultados.}
+  \label{tab:objetivos}
+  \begin{tabular}{lll}
+    \toprule
+    Objetivo & Hipótesis & Resultado \\
+    \midrule
+    OE1 & ---  & Cap.~\ref{ch:metodologia}, Ap.~\ref{app:validacion} \\
+    OE2 & ---  & Cap.~\ref{ch:modelo} \\
+    OE3 & H1   & \S\ref{sec:res-cl1}--\S\ref{sec:res-anclaje} \\
+    OE4 & H2   & \S\ref{sec:res-alignt} \\
+    OE5 & PE   & \S\ref{sec:res-linea} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Contribuciones y resultado principal}
+\label{sec:contribuciones}
+% =====================================================================
+
+La contribución no es un nuevo detector de comunidades —se usa sin
+modificar la detección de comunidades polarizadas regularizada (PCD) de
+\citeA{Aronsson2025}— sino el modelo que convierte su salida en
+afirmaciones contrastables sobre un clivaje, cada una frente a un
+\textit{null} diseñado para su sesgo más probable:
+\begin{itemize}
+  \item una \textbf{definición computable de clivaje} en redes signadas
+    (Definición~\ref{def:clivaje-df4}, en adelante DF4) que traduce los
+    elementos estructural, normativo, organizacional y temporal de la teoría
+    clásica a cuatro cláusulas contrastables, Cl1 a Cl4
+    (\S\ref{sec:def-clivaje});
+  \item una caracterización formal de la \textbf{línea divisoria}: la
+    condición exacta bajo la cual un actor queda neutral en PCD separa la
+    neutralidad que produce la regularización de la que produce la posición
+    del actor (\S\ref{sec:modelo-pcd});
+  \item $\mathrm{Align}_T$, que mide si el eje ordena los conflictos de cada
+    tema en un corpus no prefiltrado, con controles de circularidad
+    (\S\ref{sec:met-alignt});
+  \item un \textit{null} de \textbf{procedimiento} para el antagonismo: la
+    bipartición se compara con la que el mismo detector encuentra sin
+    estructura de signos, no con una partición al azar (\S\ref{sec:met-cl1}).
+\end{itemize}
+
+Para Chile, el resultado es consistente con un \textbf{clivaje persistente y
+anclado} entre élites: una
+bipartición antagónica que coincide con los bloques políticos en el 86\,\% de
+los actores etiquetados (media por semestre), que el estallido social de 2019
+no reconfiguró de forma detectable y que ordena los quince macro-temas aun
+estimada sin ellos. No hay evidencia de que la línea divisoria sea un centro
+político: entre sus
+actores de mayor volumen predominan los blancos comunes, con mayoría de
+relaciones negativas con ambos bloques. La Tabla~\ref{tab:resultados-clave}
+resume la evidencia.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Resultados clave]{Resultados clave, cada uno frente a su
+  referencia nula. Casos: semestres, transiciones o temas en que el resultado
+  es significativo.}
+  \label{tab:resultados-clave}
+  \begin{tabular}{p{0.38\textwidth}p{0.25\textwidth}p{0.10\textwidth}l}
+    \toprule
+    Resultado & Observado vs.\ \textit{null} & Casos & Sección \\
+    \midrule
+    La bipartición es más antagónica que la que el detector halla sin estructura (Cl1)
+      & $\mathrm{POL}_e$ $0{,}72$ vs.\ $0{,}60$ & 23/25 & \S\ref{sec:res-cl1} \\
+    Los actores conservan su lado entre semestres (Cl3)
+      & 84\,\% vs.\ 56\,\% & 24/24 & \S\ref{sec:res-estabilidad} \\
+    La bipartición coincide con los bloques políticos (Cl4)
+      & 86\,\% vs.\ 56\,\% & 23/24 & \S\ref{sec:res-anclaje} \\
+    El eje ordena todos los temas, estimado sin ellos (Cl2)
+      & $\mathrm{Align}_T$ $0{,}73$ vs.\ $0{,}54$ & 15/15 & \S\ref{sec:res-alignt} \\
+    La desalineación temática proviene de la cooperación entre bloques
+      & $\rho = -0{,}77$ & --- & \S\ref{sec:res-alignt} \\
+    La línea divisoria la forman sobre todo blancos comunes, no un centro
+      & 63\,\% blancos comunes; exceso de centro marginal (OR $1{,}43$, $p = 0{,}05$)
+      & --- & \S\ref{sec:res-linea} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Estructura del documento}
+\label{sec:estructura}
+% =====================================================================
+
+El Capítulo~\ref{ch:estado-arte} revisa el estado del arte: la teoría de la
+polarización y del clivaje, y los trabajos cercanos sobre polarización de
+élite, redes signadas extraídas de texto, detectores y alineación temática. El
+Capítulo~\ref{ch:modelo} construye el modelo: redes signadas, la bipartición
+con neutrales y su línea divisoria, la reducción a una dimensión y la
+definición computable de clivaje. El Capítulo~\ref{ch:metodologia} describe los datos y
+las medidas con que se contrasta cada cláusula. El
+Capítulo~\ref{ch:resultados} reporta los resultados, el
+Capítulo~\ref{ch:discusion} los interpreta y delimita sus límites, y el
+Capítulo~\ref{ch:conclusiones} cierra con el trabajo futuro. Los apéndices
+reúnen el \textit{prompt} de extracción, las derivaciones, la validación del
+signo, los análisis de robustez —incluidas la dimensionalidad espectral y la
+intensidad del conflicto en el tiempo— y el análisis exploratorio de
+organizadores y objetos del eje.

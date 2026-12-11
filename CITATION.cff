@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or results, please cite the thesis."
+title: "Formalización del clivaje en redes signadas: una capa analítica espectral para medir la polarización política (Chile, 2014–2026)"
+type: software
+authors:
+  - family-names: "Palacios Santana"
+    given-names: "Benjamín"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+keywords:
+  - signed networks
+  - political polarization
+  - cleavage
+  - community detection
+  - Chile
+preferred-citation:
+  type: thesis
+  title: "Formalización del clivaje en redes signadas: una capa analítica espectral para medir la polarización política (Chile, 2014–2026)"
+  authors:
+    - family-names: "Palacios Santana"
+      given-names: "Benjamín"
+  thesis-type: "MSc thesis"
+  institution:
+    name: "Universidad Adolfo Ibáñez"
+  year: 2026

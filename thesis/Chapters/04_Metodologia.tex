@@ -1,0 +1,411 @@
+\chapter{Datos y metodología}
+\label{ch:metodologia}
+
+Este capítulo describe los datos (\S\ref{sec:corpus}--\S\ref{sec:estadistica})
+y las medidas con que se contrasta cada cláusula de la definición de clivaje:
+el antagonismo de la bipartición (Cl1, \S\ref{sec:met-cl1}), la persistencia
+del eje (Cl3, \S\ref{sec:met-temporal}), el anclaje en los bloques políticos
+(Cl4, \S\ref{sec:met-cl4}) y la alineación de los subgrafos temáticos (Cl2,
+\S\ref{sec:met-alignt}); luego, la caracterización de la línea divisoria
+(\S\ref{sec:met-linea}) y los parámetros (\S\ref{sec:met-params}). Cada medida
+se acompaña del \textit{null} que controla su sesgo más probable.
+
+%===================================================================
+\section{Corpus y extracción}
+\label{sec:corpus}
+%===================================================================
+
+El corpus consiste en aproximadamente 64.000 artículos de medios chilenos
+obtenidos a través de \textit{Event Registry}, entre enero de 2014 y el 14
+de marzo de 2026, organizados en 25 periodos semestrales (enero--junio y
+julio--diciembre); el último, 2026-H1, es parcial. Incluye medios de
+referencia (El Mercurio, La Tercera),
+medios digitales (El Mostrador, CIPER Chile), televisión (T13, CHV) y medios
+regionales con cobertura sostenida durante todo el periodo.\footnote{Los
+medios exactos y sus criterios de inclusión se documentan en el manifiesto
+del corpus que acompaña al repositorio de la tesis.} El corpus \textbf{no
+está prefiltrado} por tema: cubre deportes, economía, salud, asuntos
+judiciales, cultura y política. Las interacciones \emph{entre élites} que se
+extraen de él, en cambio, son casi todas políticas: solo el 0,6\,\% cae en
+temas no políticos (\S\ref{sec:res-alignt}). Los datos provienen de un
+proyecto de investigación sobre redes de élite política chilena, del cual el
+autor de esta tesis es coautor, y se usan tal como fueron extraídos.
+
+\label{sec:extraccion}
+Cada artículo fue procesado con \texttt{gpt-4.1-mini} (API de lotes de OpenAI)
+siguiendo el método de \citeA{bro2025}. Para cada interacción entre actores, el
+modelo identifica el \textbf{agente}, el \textbf{destinatario}
+(\textit{target}), el \textbf{signo}
+(\texttt{positive}, \texttt{negative} o \texttt{neutral}), una
+\textbf{descripción} y un \textbf{tema local}. El \textit{prompt} v3 de la
+tesis (Apéndice~\ref{app:prompt}) se usó solo para re-extraer la muestra de
+validación.
+
+\paragraph{Fiabilidad del signo.} El signo se valida en el
+Apéndice~\ref{app:validacion} contra un \textit{gold standard} construido por
+adjudicación entre varios modelos de frontera, más capaces que el extractor:
+en los 23 artículos de la muestra en que la extracción emitió relaciones,
+acierta la polaridad en el 94,5\,\% de las relaciones emparejadas (52 de 55;
+IC de Wilson al 95\,\%: 85--98\,\%) y no invierte el signo en ninguno de los
+46 pares con valencia definida, lo que acota el error de signo por relación
+en 6,3\,\% (cota exacta unilateral al 95\,\%). La cobertura y la precisión son
+bajas: el \textit{recall} es 0,44 en esos 23 artículos y 0,20 sobre los 83 de
+la muestra, y la precisión es 0,41 con emparejamiento dirigido y 0,45--0,47 sin
+dirección, que es como la relación entra al grafo. Por eso 56 de las 102
+relaciones con signo emitidas en la muestra no tienen contraparte en el
+\textit{gold} y su signo no se pudo evaluar. Lo validado es el signo por relación y artículo,
+no el signo agregado por par y semestre. Una simulación que invierte hasta el
+10\,\% de los signos no cambia la dirección de ninguna cláusula; reducir la
+cobertura sí resta potencia (Apéndice~\ref{app:validacion},
+\S\ref{sec:disc-limites}).
+
+%===================================================================
+\section{Construcción de la red signada}
+\label{sec:red}
+%===================================================================
+
+Los nodos son \textbf{actores} con presencia en la cobertura chilena, en su
+gran mayoría individuos —políticos, ministros, congresistas, dirigentes y
+actores internacionales—. Se conservan también los pocos nodos que son cargos
+(«presidente de la república») o actores colectivos (partidos, «gobierno»,
+«oposición»), que suman cerca del 1\,\% de las menciones. Los nombres se normalizan antes de construir la red: se unifican las variantes de
+un mismo nombre que difieren solo en tildes, mayúsculas, espacios, guiones o
+apóstrofes (se conserva la grafía más frecuente) y se descartan las menciones
+sin un nombre reconocible (cadenas numéricas o vacías y marcadores como «no
+node» o «desconocido») y los autolazos. No se fusionan formas cortas que
+pueden nombrar a personas distintas: «ricardo lagos» convive con «lagos weber»
+y «lagos escobar», y «hernán larraín» con «larraín matte», como nodos propios;
+otras familias con apellido compartido (Lavín, Coloma, Frei) no se revisaron
+caso a caso. Excluir los cargos y colectivos altera poco los resultados
+agregados. Sin los cargos, la proporción de blancos comunes con $g_i \geq 6$
+pasa de $0{,}63$ a $0{,}65$, y los semestres de Boric, Piñera y Kast como
+núcleo organizador (Apéndice~\ref{app:nucleo}) cambian en a lo más uno. Sin
+cargos ni colectivos, la proporción queda en $0{,}64$ y Boric y Piñera cambian
+en a lo más uno, pero Kast pasa de 4 a 2 semestres como núcleo organizador:
+su rol depende en parte de sus relaciones con esos nodos colectivos.
+
+Para cada semestre, las interacciones entre cada par de actores, en ambos
+sentidos, se agregan en una arista \textbf{no dirigida} cuyo signo es el de la
+polaridad dominante del par (suma de signos); los pares sin mayoría neta o con
+menos de tres interacciones se descartan.\footnote{El tratamiento no dirigido
+es el estándar para el análisis de balance \cite{Heider1946, Cartwright1956}.
+Recuperar la dirección —quién actúa sobre quién— queda como trabajo futuro.}
+Cada red semestral se representa como una matriz de adyacencia simétrica y
+dispersa $\mathbf{A} \in \{-1, 0, +1\}^{n \times n}$.
+
+%===================================================================
+\section{Estadística descriptiva}
+\label{sec:estadistica}
+%===================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Estadísticas del corpus y la red signada (agregado 2014--2026).}
+\label{tab:corpus}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Estadística} & \textbf{Valor} & \textbf{Nota} \\
+\midrule
+Artículos en corpus              & $\approx$64.000  & Event Registry \\
+Periodos semestrales             & 25               & 2014-H1--2026-H1 \\
+Interacciones extraídas          & 350.153          & extracción LLM \\
+Interacciones analizadas$^{a}$   & 284.962          & esta tesis \\
+Actores en la red agregada$^{b}$ & 2.209            & esta tesis \\
+Aristas por semestre             & 145--1.690       & 2014-H1 / 2021-H2 \\
+\bottomrule
+\end{tabular}
+
+{\footnotesize $^{a}$ Confianza \texttt{alta} o \texttt{media}, sin neutrales,
+sin autolazos y con nombres normalizados. $^{b}$ Pares con $\geq 3$
+interacciones en 2014--2026.}
+\end{table}
+
+De las 350.153 interacciones extraídas, el análisis emplea 284.962: se
+conservan las de confianza \texttt{alta} o \texttt{media}, se descartan las
+neutrales y los autolazos, y la normalización de nombres elimina las menciones
+sin nombre reconocible (Tabla~\ref{tab:corpus}). El volumen no es uniforme:
+los periodos de mayor actividad mediática (elecciones de 2017 y 2021,
+estallido de 2019, plebiscitos de 2022 y 2023) concentran más interacciones, y
+las redes semestrales van de 145 a 1.690 aristas. Como las medidas que suman
+sobre aristas crecen con el volumen, los análisis temporales usan medidas por
+arista o sobre actores comunes.
+
+La Figura~\ref{fig:descriptivos} resume la red semestral. La fracción de
+aristas negativas oscila entre $0{,}50$ y $0{,}72$ (media $0{,}63$) y tiende a
+subir en el tiempo ($r = 0{,}41$ con el orden de los periodos). La
+distribución de grado es de cola pesada: el grado medio está entre 3 y 8, y el
+máximo llega a 259 (2022-H1). Como unos pocos actores concentran gran parte de
+las relaciones, los \textit{null} conservan la topología o estratifican por
+grado.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/fig7_descriptivos.png}
+  \caption[Descriptivos de la red signada]{(A) Aristas y fracción de aristas
+  negativas por semestre. (B) Distribución complementaria acumulada del grado
+  en tres semestres, en escala log-log.}
+  \label{fig:descriptivos}
+\end{figure}
+
+%===================================================================
+\section{Diseño del análisis}
+\label{sec:pipeline}
+%===================================================================
+
+La Figura~\ref{fig:pipeline} resume el flujo: de la red semestral a PCD y la
+proyección espectral, y de ahí a una medida por cláusula de la definición de
+clivaje, más la caracterización de la línea divisoria.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+              minimum height=10mm, text width=24mm, fill=gray!8},
+  met/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              minimum height=11mm, text width=22mm, fill=blue!6},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (c) {Corpus de prensa\\64.000 artículos};
+\node[box, right=of c] (e) {Extracción LLM\\signo validado (Ap.~\ref{app:validacion})};
+\node[box, right=of e] (g) {25 redes signadas\\semestrales};
+\node[box, right=of g] (d) {PCD (bloques\\y neutrales)\\+ proyección $\mathbf{v}_1$};
+\draw[arr] (c) -- (e); \draw[arr] (e) -- (g); \draw[arr] (g) -- (d);
+\node[met, below=12mm of c] (m1) {Cl1: antagonismo\\\textit{null} de procedimiento};
+\node[met, right=3mm of m1] (m2) {Cl3: persistencia\\\textit{null} de signos};
+\node[met, right=3mm of m2] (m3) {Cl4: anclaje\\bloques políticos};
+\node[met, right=3mm of m3] (m4) {Cl2: $\mathrm{Align}_T$\\\textit{leave-topic-out}};
+\node[met, right=3mm of m4] (m5) {Línea divisoria\\(exploratorio)};
+\draw[arr] (d.south) -- ++(0,-4mm) -| (m3.north);
+\node[box, below=6mm of m3, text width=128mm] (v) {Veredicto DF4 (Cl1--Cl4) y lectura de la línea divisoria};
+\foreach \m in {m1,m2,m3,m4,m5} \draw[arr] (\m.south) -- (v.north -| \m.south);
+\end{tikzpicture}
+\caption[Diseño del análisis]{Diseño del análisis. Cada cláusula de la
+definición de clivaje (fila inferior) se contrasta con un \textit{null}
+diseñado para su sesgo más probable.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Detectores de contraste.} \label{sec:met-pcd} Para verificar que
+los resultados no son un artefacto de PCD se usan tres detectores de familias
+distintas, que asignan todos los nodos a un bloque: (i) la relajación
+espectral \textsc{EigenSign} de \citeA{Bonchi2019}, que asigna cada nodo por
+el signo de su componente en $\mathbf{v}_1$; (ii) SPONGE en su variante
+simétrica \cite{Cucuringu2019}, que asigna por el signo del primer
+eigenvector generalizado de
+$(L^+_{\mathrm{sym}} + \tau^- I)\mathbf{v} = \lambda (L^-_{\mathrm{sym}} + \tau^+ I)\mathbf{v}$,
+con $\tau^+ = \tau^- = 1$; y (iii) una bipartición de mínima frustración por
+búsqueda local, de la misma familia que FAULTANA \cite{Fraxanet2024}. La
+concordancia entre particiones se mide con información mutua normalizada
+(NMI) y entre los actores más implicados con el índice de Jaccard.
+
+%===================================================================
+\section{Antagonismo de la bipartición (Cl1)}
+\label{sec:met-cl1}
+%===================================================================
+
+La \textbf{polarización por arista} de la bipartición es
+\begin{equation}
+  \mathrm{POL}_e = \frac{\mathbf{x}^\top \mathbf{A} \mathbf{x}}{2\,|E_S|}
+  = \frac{\mathrm{Pol}(G, \mathbf{x})}{|E_S|} \in [-1, 1],
+  \label{eq:pole}
+\end{equation}
+con $E_S$ las aristas entre nodos no neutrales (\S\ref{sec:objeto-central}):
+la fracción neta de esas aristas que respeta la bipartición, igual a
+$1 - 2F/|E_S|$ (ec.~\eqref{eq:frustracion}). Se
+complementa con la cohesión $\mathrm{CC}^+$ (fracción de aristas
+intra-bloque que son positivas) y el antagonismo $\mathrm{CC}^-$ (fracción de
+aristas inter-bloque que son negativas).
+
+Un $\mathrm{POL}_e$ alto no basta para afirmar Cl1: PCD maximiza una versión
+no normalizada y regularizada de esa cantidad, y encuentra bloques poco
+frustrados aun en redes sin estructura. El contraste es por tanto un \textbf{\textit{null} de procedimiento}: en cada
+semestre se permutan los signos entre las aristas (misma topología y misma
+fracción de negativas), se vuelve a correr PCD con los mismos parámetros y se
+calculan $\mathrm{POL}_e$, $\mathrm{CC}^+$ y $\mathrm{CC}^-$ de la
+bipartición resultante (200 réplicas por semestre). Cl1 se cumple en un
+semestre si la bipartición observada supera a ese \textit{null} con $q < 0{,}05$
+($p$ unilateral empírico y corrección de Benjamini--Hochberg sobre los 25
+semestres).
+
+Como robustez se usa un segundo \textit{null} que conserva, además, el número
+de relaciones positivas y negativas de cada actor: un recableado signado que
+intercambia extremos entre aristas del mismo signo
+(\texttt{tesis.metrics.nulls.signed\_rewire}), con PCD re-optimizado sobre
+cada réplica (1000 por semestre). El estadístico es la fracción de aristas
+frustradas entre los actores asignados, $F/|E_S|$ (ec.~\eqref{eq:frustracion}),
+con $p$ unilateral y corrección de Benjamini--Hochberg sobre los 25
+semestres. Re-optimizar es necesario: con la partición fija, cualquier
+recableado frustra más por construcción.
+
+%===================================================================
+\section{Persistencia del eje (Cl3)}
+\label{sec:met-temporal}
+%===================================================================
+
+El eje del periodo $t$ es la proyección $\mathbf{v}_1(\mathbf{A}_t)$
+(\S\ref{sec:lente-espectral}). La estabilidad entre $t$ y $t+1$ es
+\begin{equation}
+  r_t = \bigl|\,\mathrm{corr}(\mathbf{v}_1(\mathbf{A}_t), \mathbf{v}_1(\mathbf{A}_{t+1}))\,\bigr|,
+  \label{eq:estab}
+\end{equation}
+sobre los actores presentes en ambos periodos; el valor absoluto resuelve la
+ambigüedad de signo del eigenvector, y al comparar solo actores comunes la
+medida no se ve afectada por la entrada y salida de actores.
+
+$r_t$ mezcla la persistencia del eje (quién está de qué lado) con la de la
+centralidad (quién carga más). Se complementa con el \textbf{acuerdo de
+bloque}: la fracción de actores comunes que conserva su lado
+($\mathrm{sgn}\,v_{1,i}$) entre $t$ y $t+1$, restringida a los más
+implicados (la mitad con mayor $|v_{1,i}|$ en ambos ejes); depende solo del
+lado y no de la magnitud. Ambas
+medidas se contrastan con un \textit{null} que permuta los signos en cada
+periodo (1000 permutaciones), que conserva la topología y con ella la
+centralidad. Para $r$ se usa además un \textit{null} más exigente, que conserva
+la magnitud $|v_{1,i}|$ de cada actor y sortea solo su lado. Ambas medidas se
+repiten con rezagos de $k = 2$, $4$ y $8$ semestres para ver hasta dónde
+llega la persistencia.
+
+%===================================================================
+\section{Anclaje en los bloques políticos (Cl4)}
+\label{sec:met-cl4}
+%===================================================================
+
+Los actores con grado al menos 5 y no neutrales en al menos cinco semestres
+(145) se etiquetan; la selección depende de la salida de PCD, pero no del
+bloque al que PCD asigna a cada actor, que es lo que Cl4 contrasta. Se etiquetan según su bloque predominante en 2014--2026:
+izquierda o centroizquierda (76), derecha o centroderecha (52) y centro o
+trayectoria cambiante (17). Las etiquetas se asignan a partir de la
+trayectoria pública de cada actor (militancia y coalición conocidas), con un
+nivel de confianza explícito, y se fijan para todo el periodo. La asignación
+se revisó con asistencia de un modelo de lenguaje, no contra registros
+oficiales de militancia; es, por tanto, una codificación experta asistida y
+no una fuente independiente. La Democracia Cristiana se codifica como centro
+(incluidos quienes migraron a Demócratas en 2022), con una excepción: Yasna
+Provoste, candidata presidencial de la centroizquierda en 2021, se codifica
+en ese bloque. La \S\ref{sec:res-anclaje} muestra que el resultado no depende
+de esta regla. En cada semestre se mide la concordancia entre el
+bloque de PCD y el bloque político de los actores etiquetados presentes —sin
+los de centro—, tomando la mejor de las dos orientaciones posibles, contra un
+\textit{null} de 1000 permutaciones de las etiquetas entre esos actores.
+
+%===================================================================
+\section{Subgrafos temáticos (Cl2)}
+\label{sec:met-alignt}
+%===================================================================
+
+Cada interacción lleva el tema local que le asigna el LLM. Las etiquetas
+(62.243 valores distintos) se agrupan en macro-temas por un mapeo de palabras
+clave, que cubre el 36\,\% de las interacciones, y se retienen los 15 con al
+menos 50 aristas. Dado el subgrafo $G_T$ de
+las aristas del tema $T$ y una bipartición $\mathbf{x}$,
+\begin{equation}
+  \mathrm{Align}_T = \frac{N^+_{\mathrm{intra}}(G_T) + N^-_{\mathrm{inter}}(G_T)}{|E(G_T)|}
+  \label{eq:alignt}
+\end{equation}
+es la fracción de aristas del tema que respetan el eje: positivas dentro de
+bloque y negativas entre bloques. La bipartición $\mathbf{x}$ es una sola,
+estimada con PCD sobre la red agregada 2014--2026 (pares con al menos tres
+interacciones, como en los semestres), y no una por semestre. Las aristas de
+$G_T$ se forman con al menos dos interacciones por (tema, par), para no vaciar
+los temas pequeños; con el mismo umbral de tres que la red, el
+$\mathrm{Align}_T$ \textit{leave-topic-out} medio es $0{,}73$ frente a $0{,}55$
+de azar, el orden de los temas se conserva ($\rho = 0{,}93$) y 14 de 15 temas
+superan el azar (migración queda con 41 pares y $p = 0{,}14$).
+
+\paragraph{Control de circularidad.} Si $\mathbf{x}$ se estima con todas las
+interacciones, incluidas las del tema, cualquier subconjunto tiende a
+concordar con ella. Por eso se emplean dos controles:
+\begin{enumerate}
+  \item \textbf{¿Ordena el eje al tema por encima del azar?} Se estima
+    $\mathbf{x}_{-T}$ con PCD \emph{sin} las interacciones de $T$
+    (\textit{leave-topic-out}) y se contrasta $\mathrm{Align}_T$ con un
+    \textit{null} de permutación de signos dentro de $G_T$ (1000
+    permutaciones), con test unilateral y corrección de Benjamini--Hochberg.
+    En la variante estricta, $\mathbf{x}_{-T}$ se estima sin \emph{ninguna}
+    interacción de los pares de actores presentes en $G_T$.
+  \item \textbf{¿Está el tema más o menos alineado que el promedio?} Se barajan
+    las etiquetas de tema entre interacciones (1000 permutaciones) para obtener
+    el $\mathrm{Align}_T$ esperado de un «tema» arbitrario del mismo tamaño;
+    la diferencia, con test bilateral y Benjamini--Hochberg, ordena los temas
+    en una gradación.
+\end{enumerate}
+
+\paragraph{Temas no políticos y fuentes de desalineación.} Como los 15
+macro-temas son de política pública, se agrega un macro-tema \emph{no
+político} (deporte, cultura, espectáculos y afines, identificados por
+palabras clave en el tema local) para ver si el eje alcanza también a esas
+interacciones. Para entender la gradación, la desalineación de cada tema se
+descompone en sus dos fuentes: la \textbf{competencia intra-bloque} (fracción
+de aristas dentro de un bloque que son negativas) y la \textbf{cooperación
+inter-bloque} (fracción de aristas entre bloques que son positivas).
+
+%===================================================================
+\section{Caracterización de la línea divisoria}
+\label{sec:met-linea}
+%===================================================================
+
+La línea divisoria $L_t$ (Definición~\ref{def:linea}) se analiza como
+pregunta exploratoria, sin hipótesis previa. Para cada semestre se calcula
+$\tau_t$ y se verifica que ningún neutral viola la condición
+$|\nu_i| \leq \tau_t$ (ec.~\eqref{eq:neutral}). Para cada miembro de $L_t$ se
+registra a qué bloques llegan sus aristas y con qué signo, y se clasifica
+como \textbf{puente} (mayoría de aristas positivas hacia ambos bloques),
+\textbf{blanco común} (mayoría negativas hacia ambos), \textbf{cruzado}
+(positivas hacia un bloque y negativas hacia el otro, pero sin volumen neto
+suficiente para entrar en él) o \textbf{de un solo bloque} (aristas hacia un
+solo bloque). Como las aristas no son dirigidas, «hacia» indica solo con qué
+bloque es la relación, no quién ataca a quién. Se contrastan además tres
+preguntas: (i) si los neutrales ocupan el
+centro de la proyección espectral ($|v_{1,i}|$ pequeño) mejor que el azar
+(AUC); (ii) si entre los neutrales hay una estructura propia —una segunda
+polarización—, comparando el $\mathrm{POL}_e$ que PCD encuentra en el
+subgrafo de los neutrales con el de ese subgrafo con signos permutados (si
+PCD deja el subgrafo perfectamente balanceado, $\mathrm{POL}_e = 1$, ningún
+\textit{null} puede superarlo y la prueba se declara no informativa); y
+(iii) si los actores etiquetados como de centro político están
+sobrerrepresentados en $L_t$ frente a los de izquierda y derecha con el mismo
+volumen de relaciones (test exacto de Fisher).
+
+%===================================================================
+\section{Parámetros}
+\label{sec:met-params}
+%===================================================================
+
+Los parámetros se fijaron antes de observar los resultados (no se registraron
+públicamente, por lo que no constituyen un preregistro formal):
+$\alpha = 1{,}0$, $\beta = 0{,}01$, diez reinicios aleatorios de PCD, al menos
+3 interacciones por par, ventana semestral y semilla fija; 1000 permutaciones
+en los \textit{null} de estabilidad, anclaje y alineación, y entre 100
+y 1000 réplicas en los \textit{null} que re-ejecutan PCD (1000 en el
+recableado signado de Cl1, 500 en el del núcleo (Apéndice~\ref{app:nucleo}), 200 en el de procedimiento de
+Cl1 y en el de la línea divisoria, y 100 en la sensibilidad a $\beta$). $\beta$
+controla el tamaño de los bloques y $\alpha$ el peso del antagonismo frente a
+la cohesión. La sensibilidad a $\beta$ se reporta en el
+Apéndice~\ref{app:robustez}: su efecto es monótono y las conclusiones se
+mantienen en todo el rango ensayado. Todo el análisis se reproduce con un solo
+comando desde el repositorio (\texttt{scripts/rerun\_all.py}).
+
+\paragraph{Unicidad del óptimo.} PCD es una búsqueda local con reinicios
+aleatorios, y su óptimo no es único. Entre 30 semillas, el lado de los actores
+asignados coincide en el 97\,\% de los casos (99\,\% con 100 reinicios), pero
+el conjunto neutral varía (índice de Jaccard $0{,}81$) y hay particiones
+distintas con el mismo valor de la función objetivo. Lo que el método
+identifica es la bipartición de los actores asignados; quién queda neutral en
+el margen no está identificado. Las cifras agregadas son estables entre
+semillas (Apéndice~\ref{app:robustez}).
+
+\paragraph{Cómputo.} A partir del corpus ya extraído
+(\texttt{stage0\_clean.parquet}), la re-ejecución completa ---construcción de
+las redes, PCD, todos los \textit{null} y las figuras--- toma unos 41 minutos
+en un portátil con un procesador Intel Core i7-12700H (14 núcleos) y 32~GB de
+memoria, paralelizando las réplicas por semestre. La extracción con el modelo
+de lenguaje es previa a esta tesis; no se registraron su número de llamadas ni
+su costo.
+
+\paragraph{Disponibilidad.} El código, el corpus procesado
+(\texttt{stage0\_clean.parquet}, con su SHA-256 en el manifiesto de datos) y
+todos los resultados están en
+\url{https://github.com/bpalas/tesis-msc-datascience}. El código se publica
+bajo licencia MIT; el corpus crudo de prensa no se redistribuye, por la
+licencia de su fuente (IMFD).

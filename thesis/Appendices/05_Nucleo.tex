@@ -1,0 +1,197 @@
+\chapter{Organizadores y objetos del eje}
+\label{app:nucleo}
+
+Este apéndice reporta un análisis exploratorio que complementa el
+Capítulo~\ref{ch:resultados}: quiénes, dentro de cada bloque, sostienen el eje
+y quiénes son su objeto. Se presenta como apéndice porque sus resultados son
+sensibles a decisiones de medición —en particular, el denominador de la
+normalización— y, a nivel de actor y de periodo, tienen poca potencia
+estadística. Las conclusiones del cuerpo de la tesis no dependen de él.
+
+\section{Contribución nodal y pureza de alineación}
+\label{sec:met-nucleo}
+\label{sec:res-nucleo}
+
+La contribución de cada nodo a la forma cuadrática es
+\begin{equation}
+  p(i) = x_i (\mathbf{A}\mathbf{x})_i = \sum_{j} x_i x_j A_{ij},
+  \label{eq:pi}
+\end{equation}
+positiva cuando las relaciones del nodo son consistentes con el eje y negativa
+en caso contrario (ec.~\eqref{eq:pol-nodo}). En su forma cruda identifica a
+los actores con más interacciones: en 2021-H2 los cinco valores más altos son
+los de los candidatos presidenciales —Gabriel Boric ($p = 99$), Sebastián
+Piñera ($72$), Yasna Provoste ($67$), José Antonio Kast ($62$) y Sebastián
+Sichel ($36$)—, y $p(i)$ correlaciona $0{,}95$ con el grado en promedio sobre
+los 25 periodos. Se normaliza por el número de relaciones del actor que el
+eje puede juzgar, $g(i) = |\{j : A_{ij} \neq 0,\ x_j \neq 0\}|$ (sus aristas
+hacia nodos asignados; es el $g_i$ de la condición de neutralidad,
+ec.~\eqref{eq:neutral}, y la normalización se deriva en el
+Apéndice~\ref{app:pnorm}): la \textbf{pureza de
+alineación}
+\begin{equation}
+  p_{\mathrm{norm}}(i) = \frac{p(i)}{g(i)} \in [-1, 1].
+  \label{eq:pnorm}
+\end{equation}
+Las aristas hacia actores neutrales no suman ni restan en $p(i)$, y por eso
+tampoco entran en el denominador; con el grado total, un actor con muchos
+contactos neutrales parecería menos puro sin tener más relaciones
+contradictorias. La pureza
+correlaciona $-0{,}25$ con el grado: es la fracción \textit{neta} de las
+relaciones del actor que confirman el eje.
+
+\paragraph{Taxonomía de roles.} Sobre los nodos no neutrales con
+$\deg(i) \geq 5$ y al menos una relación con actores asignados ($g(i) \geq 1$;
+con $g(i) = 1$ la pureza vale $\pm 1$ por construcción, pero ningún actor
+elegible tiene $g(i) = 1$ y solo 3 de 1.869 tienen $g(i) = 2$)
+se definen cuatro roles en el plano (grado, pureza), con
+umbrales en la mediana de cada dimensión: \textbf{núcleo organizador} (grado
+y pureza altos), \textbf{objeto central disputado} (grado alto, pureza baja),
+periferia leal (grado bajo, pureza alta) y marginal. En toda la tesis,
+\textbf{núcleo} designa exactamente el cuadrante \emph{núcleo organizador} de
+un periodo; no designa el conjunto asignado $V_S$ ni un ranking de actores.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{Figures/fig5_core_plane.png}
+  \caption[Plano del núcleo organizador]{Plano (grado, pureza de alineación)
+  en 2021-H2. El núcleo organizador requiere grado y pureza altos. Boric,
+  Piñera, Provoste y Kast caen en el núcleo organizador; Sichel, en
+  \textit{objeto central disputado}.}
+  \label{fig:plane}
+\end{figure}
+
+En 2021-H2 (Figura~\ref{fig:plane}) la mayoría de los candidatos
+presidenciales también son organizadores: Boric (grado 235, pureza $0{,}71$),
+Piñera (132; $0{,}73$) y Provoste (125; $0{,}71$) quedan sobre la mediana de
+pureza, y Kast (155; $0{,}67$) justo en ella. Sichel (135; $0{,}43$) es el
+único objeto disputado entre ellos: tiene relaciones positivas y negativas con ambos bloques.
+Junto a los candidatos organizan figuras partidarias de pureza alta, como
+Camila Vallejo ($1{,}00$), Jaime Bellolio ($0{,}91$) y Giorgio Jackson
+($0{,}88$). La visibilidad, por tanto, no determina el rol.
+
+\section{¿Es el núcleo más coherente que el azar?}
+\label{sec:res-benchmark}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Benchmark estructural del núcleo]{Subgrafo inducido por el núcleo
+  organizador frente a referencias de igual tamaño (2021-H2). \textit{Null} por grado:
+  media e intervalo del 95\,\% en 1000 conjuntos estratificados por decil de
+  grado (200 para la frustración con PCD re-corrido).}
+  \label{tab:benchmark}
+  \begin{tabular}{lrrrrr}
+    \toprule
+     & $n$ & $m$ & Densidad & \multicolumn{2}{c}{Frustración} \\
+    \cmidrule{5-6}
+     & & & & partición global & PCD propio \\
+    \midrule
+    Grafo completo           & 503 & 1690 & 0{,}013 & 0{,}17 & --- \\
+    Núcleo organizador       &  45 &  238 & 0{,}240 & \textbf{0{,}07} & \textbf{0{,}07} \\
+    45 de mayor grado        &  45 &  326 & 0{,}329 & 0{,}21 & 0{,}20 \\
+    \textit{Null} por grado (media)   &  45 &  192 & 0{,}194 & 0{,}19 & 0{,}17 \\
+    \quad IC 95\,\%          &     &      & [0{,}15; 0{,}23] & [0{,}14; 0{,}25] & [0{,}13; 0{,}21] \\
+    \midrule
+    $p$ (núcleo vs.\ \textit{null})   &     &      & 0{,}013 & 0{,}001 & 0{,}005 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El núcleo es algo más denso que lo esperable para actores de su grado
+($p = 0{,}013$; Tabla~\ref{tab:benchmark}) y bastante menos frustrado
+($0{,}07$ frente a $0{,}19$). Parte de esa coherencia se sigue de la definición del núcleo, que exige
+pureza alta, por lo que se usan dos contrastes de exigencia creciente.
+
+\paragraph{Frente a conjuntos de igual grado.} En 21 de los 24 periodos
+evaluables (en 2018-H1 el núcleo no tiene aristas internas) el núcleo es
+menos frustrado que conjuntos estratificados por grado ($p < 0{,}05$;
+media $0{,}05$ frente a $0{,}18$ del \textit{null} y $0{,}26$ de los actores
+de mayor grado). Este contraste no controla la selección por pureza.
+
+\paragraph{Frente al procedimiento completo.} El contraste exigente repite
+\emph{todo} el procedimiento —permutar signos, correr PCD, construir el plano
+y seleccionar el núcleo— sobre redes sin estructura de signos (500 réplicas
+por periodo). Un núcleo seleccionado por pureza alta es poco frustrado aun en
+esas redes ($0{,}14$ en promedio). El núcleo observado es menos frustrado que
+la media de su \textit{null} en los 24 periodos evaluables (test de signo,
+$p < 10^{-5}$) y, agregando los periodos, el contraste es significativo
+($0{,}05$ frente a $0{,}14$; $p = 0{,}004$, bilateral, el mínimo alcanzable
+con 500 réplicas), pero periodo a periodo solo alcanza $p < 0{,}05$ en 4 de
+24: con núcleos de 4 a 45 actores (mediana 20), el test por periodo tiene poca
+potencia. A nivel de actor ocurre algo parecido: frente a
+un \textit{null} de permutación de signos estratificado por grado, la pureza
+trivial de los nodos de grado bajo no es significativa en ningún periodo, y en
+promedio el 50\,\% de los organizadores de cada periodo es significativo
+($q < 0{,}05$). La conclusión defendible es que el núcleo es más coherente que
+lo que produce el procedimiento sobre ruido, \emph{como patrón agregado}, no
+en cada periodo ni para cada actor.
+
+\section{Robustez al detector}
+\label{sec:res-robustez}
+
+A cada detector de contraste (\S\ref{sec:met-pcd}) se le aplica la misma
+taxonomía, y se comparan los conjuntos de organizadores con el índice de
+Jaccard contra conjuntos del mismo tamaño estratificados por grado.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Robustez del núcleo ante el detector]{Solapamiento del núcleo
+  organizador entre detectores (medias sobre 25 periodos). $J$: Jaccard entre
+  núcleos; $J_0$: Jaccard esperado bajo el \textit{null} estratificado por
+  grado. «Lado»: fracción de organizadores comunes asignados al mismo
+  bloque.}
+  \label{tab:core-detectores}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Par & $J$ & $J_0$ & $p<0{,}05$ & Lado & NMI global \\
+    \midrule
+    PCD -- SPONGE                  & 0{,}56 & 0{,}33 & 17/25 & 0{,}97 & 0{,}54 \\
+    PCD -- EigenSign               & 0{,}59 & 0{,}34 & 21/25 & 1{,}00 & 0{,}56 \\
+    PCD -- mín.\ frustración       & 0{,}65 & 0{,}35 & 21/25 & 1{,}00 & 0{,}74 \\
+    SPONGE -- EigenSign            & 0{,}65 & 0{,}38 & 20/25 & 0{,}96 & 0{,}42 \\
+    SPONGE -- mín.\ frustración    & 0{,}67 & 0{,}38 & 18/25 & 0{,}97 & 0{,}40 \\
+    EigenSign -- mín.\ frustración & 0{,}72 & 0{,}40 & 22/25 & 1{,}00 & 0{,}52 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Los núcleos coinciden por encima de lo que explica el grado y, cuando
+coinciden, ubican a los actores en el mismo bloque en el 96--100\,\% de los
+casos (Tabla~\ref{tab:core-detectores}). En 21 de los 25 periodos el núcleo de
+PCD coincide significativamente con al menos otro detector; los cuatro
+restantes (2014-H1, 2014-H2, 2015-H2 y 2018-H1) tienen núcleos de once
+organizadores o menos.
+
+\section{Los roles cambian en el tiempo y dependen de la normalización}
+\label{sec:res-persistencia}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/fig2_nucleo_persistencia.png}
+  \caption[Persistencia de roles en el plano grado--pureza]{Rol de cada actor
+  por semestre: núcleo organizador (rojo) u objeto central disputado (naranjo).
+  Entre paréntesis, el número de semestres en cada rol
+  (organizador/objeto). La línea vertical punteada marca el estallido social.}
+  \label{fig:persist}
+\end{figure}
+
+El rol es una posición, no un atributo fijo del actor
+(Figura~\ref{fig:persist}). Camila Vallejo es organizadora en 12 de los 21
+semestres en que se la clasifica, Michelle Bachelet en 13 y Giorgio Jackson en 12.
+Entre las figuras presidenciales, Piñera es organizador en 14 semestres y
+objeto en 7, y Boric organizador en 12 y objeto en 9; Kast, en cambio, es
+objeto en 13 de 20.
+
+Esa lectura depende del denominador. $\deg(i)$ incluye las aristas hacia
+actores neutrales, que por definición no confirman ni contradicen el eje; las
+figuras presidenciales tienen muchas. El acuerdo de roles entre la
+normalización por $g(i)$, que usa este apéndice, y la normalización por grado
+es alto en general (88\,\% de las asignaciones; correlación $0{,}91$ entre
+ambas purezas), pero cambia justamente el de los actores más visibles: con el
+grado total, Boric sería objeto en 17 de 22 semestres, Piñera en 16 de 24 y
+Kast en 16 de 20. La afirmación «los actores más visibles son objeto y no
+organizadores del eje» es, por tanto, una propiedad de la normalización por
+grado —buena parte de sus relaciones va hacia actores fuera del eje— más que
+un hallazgo robusto, y por eso no se sostiene en el cuerpo de la tesis.

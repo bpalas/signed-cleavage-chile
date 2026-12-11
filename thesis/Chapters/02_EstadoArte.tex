@@ -1,0 +1,169 @@
+\chapter{Estado del arte}
+\label{ch:estado-arte}
+
+Este capítulo revisa la literatura en que se apoya la tesis. La
+\S\ref{sec:clivajes} resume la teoría de la polarización y del clivaje
+político, que define qué se busca medir. La \S\ref{sec:ea} revisa cómo se ha
+estudiado la polarización de élite con redes, cómo se construyen redes
+signadas desde texto, qué detectores existen y cómo se ha medido la alineación
+temática, y cierra con la brecha que aborda la tesis.
+
+%===================================================================
+\section{Clivajes políticos}
+\label{sec:clivajes}
+%===================================================================
+
+\subsection{Polarización y alineamiento de ejes}
+
+Una sociedad convive con múltiples ejes de conflicto —redistributivo,
+cultural, territorial— que normalmente se cruzan: quien discrepa en un tema
+coincide en otro. Esa estructura de \textit{cross-cutting cleavages}
+\cite{lipset1967party} permite coaliciones variables y alternancia. La
+polarización es el proceso inverso: los ejes se alinean hasta que pertenecer a
+un bando predice la posición en todos los temas. Conviene distinguirla de la
+polarización \emph{afectiva} —la hostilidad entre identidades partidarias
+\cite{Iyengar2012}—: esta tesis mide una polarización \emph{estructural}, en
+las relaciones de apoyo y conflicto entre actores.
+
+\citeA{dimaggio1996} muestran que la polarización no es un fenómeno unitario:
+la dispersión, la bimodalidad, el \textit{constraint} (coherencia de posiciones
+entre temas) y la consolidación entre grupos pueden variar por separado. Para
+esta tesis la dimensión relevante es el \textit{constraint}: el grado en que
+un solo eje ordena los conflictos de temas distintos. \citeA{baldassarri2007}
+modelan cómo la interacción social produce ese alineamiento, y
+\citeA{baldassarri2008partisans} muestran que es más fuerte en las élites que
+en el electorado, lo que justifica estudiar la élite por separado.
+
+\subsection{La teoría del clivaje}
+
+\citeA{lipset1967party} postulan que los sistemas de partidos europeos se
+«congelaron» en torno a fracturas históricas —centro--periferia,
+Iglesia--Estado, rural--urbano, propietarios--trabajadores— que persistieron por
+décadas una vez institucionalizadas. \citeA{bartolini1990} precisan que un
+clivaje requiere tres elementos conjuntos: uno \textbf{estructural} (una
+división observable), uno \textbf{normativo} (identidades y valores que definen
+cada lado) y uno \textbf{organizacional} (partidos y organizaciones que la
+articulan). La definición de la \S\ref{sec:def-clivaje} traduce estos
+elementos, y la persistencia de Lipset y Rokkan, a propiedades de una red
+signada.
+
+Fuera de Europa los clivajes son más volátiles y menos institucionalizados
+\cite{deegankrause2007, bornschier2009cleavage}. \citeA{deegankrause2007}
+distingue entre \textit{diferencia} (división observable), \textit{divide} (con
+expresión política) y \textit{clivaje} (además institucionalizado), una
+gradación que la definición de esta tesis recoge. En Chile,
+\citeA{torcal2003recrafting} documentan la recomposición del clivaje
+autoritarismo/democracia tras la transición, y \citeA{Luna_2024} describe una
+polarización de élites sin correlato en el electorado. Esta tesis se ubica en
+ese nivel de élite: estudia actores nombrados en prensa, no el electorado.
+
+La literatura cuantitativa mide el clivaje de forma indirecta —volatilidad
+electoral \cite{bartolini1990}, encuestas, votaciones legislativas— y los
+trabajos sobre redes signadas miden propiedades de una bipartición por
+separado \cite{Fraxanet2024}. Hasta donde sabemos, no hay una definición de
+clivaje en redes signadas que reúna los elementos estructural, normativo,
+organizacional y temporal de la teoría clásica; esa es la que propone la
+\S\ref{sec:def-clivaje}.
+
+%===================================================================
+\section{Polarización de élite y redes signadas: trabajos cercanos}
+\label{sec:ea}
+%===================================================================
+
+\paragraph{Polarización de élite.} \citeA{Luna_2024} argumenta que Chile
+exhibe una \textit{polarización disyuntiva}: la élite política está
+estructuralmente polarizada, pero esa estructura no se replica en las
+preferencias de la ciudadanía. \citeA{salloum2025anatomy} descomponen la
+polarización estructural y la alineación de \textit{issues} en componentes de
+élite y de masa y encuentran que las élites contribuyen de forma
+desproporcionada a la polarización agregada, pero sobre redes de retuit
+\textit{no signadas} —que capturan separación, no antagonismo— y con una élite
+definida por su posición en la red. El estudio de las élites chilenas con
+redes se ha concentrado en la arena legislativa, con vínculos de cooperación
+sin signo negativo \cite{lefoulon2020, cisternas2021}; en Estados Unidos,
+\citeA{capozzi2022congress} analizan polarización y balance en el Congreso con
+redes signadas construidas desde registros institucionales. La polarización
+chilena reciente se ha estudiado sobre todo en plataformas sociales
+\cite{raveau2023, mendoza2024, sarmiento2025}. Ninguno de estos trabajos
+construye una red signada de la élite desde la prensa.
+
+\paragraph{Redes signadas desde texto.} \citeA{bro2025} usa un modelo de
+lenguaje sobre noticias chilenas para extraer relaciones políticas signadas
+—tuplas (actor$_1$, actor$_2$, signo, descripción, tema)— y las valida contra
+votaciones parlamentarias; la red de esta tesis proviene de una extracción
+posterior con el mismo método (Capítulo~\ref{ch:metodologia}). El trabajo más
+cercano en su enfoque es el de \citeA{guo2026linking}, que asignan con un LLM
+afinado un \textit{score} de acuerdo o desacuerdo a pares de comentarios de
+Reddit sobre el Brexit y analizan la red signada resultante con métricas
+espectrales y de frustración. Se diferencia de esta tesis en que modela
+usuarios anónimos en un debate de un solo tema y en que su corpus está
+prefiltrado hacia contenido político, como el de los demás trabajos cercanos
+\cite{Fraxanet2024, bro2025, yuan2026graphaugmented}. Otros trabajos extraen
+con LLMs el sentimiento entre élites nombradas \cite{park2021entity,
+iakovlev2025elite, tserstevens2025affective}, pero se detienen en un índice
+escalar; la fiabilidad de esa extracción es a su vez objeto de estudio
+\cite{walker2025promises, togay2026target}, lo que justifica validar el signo
+contra una referencia externa a la extracción, adjudicada por otros modelos
+de lenguaje (Apéndice~\ref{app:validacion}).
+
+\paragraph{Detectores.} El análogo computacional del balance es el
+\textit{correlation clustering} \cite{Bansal2004}, que obliga a asignar todos
+los nodos a un bloque; la detección de comunidades polarizadas
+\cite{Bonchi2019, Aronsson2025} admite neutrales
+(\S\ref{sec:modelo-pcd}). Varias familias extienden la detección a $k > 2$
+bloques —\textsc{SPONGE} \cite{Cucuringu2019}, \textsc{SCG} \cite{Tzeng2020},
+el particionamiento relajado de \citeA{doreian2009}, grupos mutuamente
+hostiles \cite{Chu2016}, variantes signadas de Louvain
+\cite{pougue2024signedlouvain}, entre otras
+\cite{fraxanet2025survey}—. Aumentar $k$ responde «¿cuántos bandos hay?»,
+no «¿cuántas dimensiones de conflicto hay?»: tres bloques pueden ser
+colineales sobre un mismo eje. \citeA{Fraxanet2024} proponen FAULTANA, una
+bipartición sin neutrales que minimiza la frustración, y su aplicación a
+múltiples plataformas durante una década \cite{fraxanet2026decade} la
+convierte en la referencia del campo. Esta tesis no la reimplementa: contrasta
+PCD con tres detectores de familias distintas, uno de ellos de mínima
+frustración (\S\ref{sec:res-robustez}). Finalmente,
+\citeA{altmann2025mesoscale} muestran que en la mayoría de las redes signadas
+reales un subconjunto pequeño de nodos concentra la mayor parte de la
+polarización, lo que motiva el análisis de roles del
+Apéndice~\ref{app:nucleo}.
+
+\paragraph{Alineación temática.} La alineación de \textit{issues} —el paso
+de varias líneas de conflicto a una sola que las organiza
+\cite{candellone2025negative}— se ha medido en usuarios de plataformas
+sociales \cite{salloum2025anatomy}, pero no sobre una red signada de élite en
+un corpus sin filtro de tema. $\mathrm{Align}_T$ (\S\ref{sec:met-alignt})
+cubre ese espacio.
+
+\paragraph{Brecha.} La Tabla~\ref{tab:estado-arte-posicionamiento} resume la
+posición de la tesis. Ningún trabajo revisado combina una red signada de
+élites nombradas, un corpus sin prefiltrado temático y la alineación temática
+del eje; y ninguno reúne esas medidas en una definición de clivaje con una
+dimensión temporal.
+
+\begin{table}[htbp]
+\centering
+\caption{Posicionamiento de la tesis respecto de los trabajos más cercanos.}
+\label{tab:estado-arte-posicionamiento}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Trabajo} &
+\textbf{\begin{tabular}[c]{@{}c@{}}Red\\signada\end{tabular}} &
+\textbf{\begin{tabular}[c]{@{}c@{}}Élites\\nombradas\end{tabular}} &
+\textbf{\begin{tabular}[c]{@{}c@{}}Corpus\\no filtrado\end{tabular}} &
+\textbf{\begin{tabular}[c]{@{}c@{}}Alineación\\temática\end{tabular}} \\
+\midrule
+\citeA{guo2026linking}      & Sí   & ---  & ---  & --- \\
+\citeA{Fraxanet2024} & Sí   & ---  & ---  & --- \\
+\citeA{bro2025}      & Sí   & Sí   & ---  & --- \\
+\citeA{capozzi2022congress}  & Sí   & Sí   & ---  & --- \\
+\citeA{yuan2026graphaugmented}     & ---  & Sí   & ---  & --- \\
+\citeA{salloum2025anatomy}  & ---  & ---  & ---  & Sí$^{a}$ \\
+\textbf{Esta tesis}     & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} \\
+\bottomrule
+\end{tabular}
+
+{\footnotesize $^{a}$ Alineación de \textit{issues} en usuarios de plataformas
+sociales, no sobre un corpus de prensa no prefiltrado.}
+\end{table}

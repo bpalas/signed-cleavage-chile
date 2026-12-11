@@ -1,0 +1,93 @@
+\chapter{Conclusiones}
+\label{ch:conclusiones}
+
+Esta tesis preguntó si el conflicto de la élite política chilena 2014--2026
+tiene la estructura de un clivaje y, si la tiene, quiénes quedan en la línea
+que divide sus bloques. Para responder definió el clivaje como una propiedad
+contrastable de una red signada, construyó esa red desde 284.962
+interacciones extraídas de la prensa y contrastó cada cláusula de la
+definición frente a un \textit{null} diseñado para su sesgo más probable.
+
+\section{Respuesta}
+
+\textbf{La evidencia es consistente con que el conflicto de la élite chilena
+2014--2026 tenga la estructura de un clivaje persistente y anclado en los
+bloques políticos}: cumple las cuatro cláusulas de la definición, cada una
+en la mayoría de los semestres, temas o transiciones. La bipartición que PCD extrae solo de los signos es más
+antagónica que la que el mismo detector encuentra sin estructura de signos
+(Cl1); conserva su orientación entre semestres, sin una reorientación
+detectable en el estallido de 2019, con un test de potencia acotada (Cl3); coincide con los bloques políticos en el 86\,\% de
+los actores etiquetados (Cl4); y ordena los quince macro-temas aun estimada
+sin ellos (Cl2). H1 y H2 se sostienen, con las acotaciones de la
+\S\ref{sec:disc-limites}. Es un clivaje \emph{entre élites}: sin base social
+observada, no alcanza el sentido pleno de la teoría clásica.
+
+\textbf{En la línea divisoria no hay evidencia de un centro mediador; predominan
+los blancos comunes}: la mayoría de los neutrales son periferia, y entre los que tienen
+volumen suficiente para entrar a un bloque predominan quienes tienen mayoría
+de relaciones negativas con ambos ---a menudo empezando por el propio---;
+los puentes son escasos y el exceso de actores de centro es, a lo sumo,
+marginal.
+
+\section{Aportes}
+
+\paragraph{Conceptual.} Una definición computable de clivaje en redes
+signadas (DF4) que traduce los elementos estructural, normativo,
+organizacional y temporal de la teoría clásica a cuatro cláusulas
+contrastables, con una gradación entre polarización y clivaje.
+
+\paragraph{Metodológico.} Un modelo que combina una bipartición con neutrales
+y su proyección sobre un eje; la condición exacta de neutralidad en PCD, que
+define formalmente la línea divisoria y separa la neutralidad que produce la
+regularización de la informativa; $\mathrm{Align}_T$ con controles de
+circularidad; y un \textit{null} de procedimiento para el antagonismo, que
+compara la bipartición con la que el detector encuentra sin estructura.
+
+\paragraph{Sustantivo.} Una descripción del clivaje de élite chileno
+2014--2026: un eje anclado en los bloques políticos, cuya expresión más
+nítida es el conflicto sobre memoria y derechos humanos y que cede donde los
+bloques cooperan; sin reorientación detectable en el estallido social, con sus momentos de
+menor estabilidad antes de las elecciones presidenciales (un patrón
+descriptivo, identificado a posteriori); y con una línea divisoria ocupada por
+quienes quedan expuestos al conflicto con ambos bandos.
+
+Los límites de estas conclusiones ---bipartición impuesta, reducción a una
+dimensión no demostrada, visibilidad mediática, validación de la extracción
+sin codificación humana directa y etiquetas de bloque por validar--- se
+discuten en la \S\ref{sec:disc-limites}.
+
+\section{Trabajo futuro}
+
+\paragraph{Validación.} La validación manual de la extracción queda como
+trabajo futuro, con los instrumentos ya preparados: una muestra de 240 aristas
+estratificada por confianza de la extracción y signo (6 estratos de 40), con
+el contexto textual de cada relación, y un ancla de 42 relaciones del
+\textit{gold} para codificar a mano desde el texto íntegro de los artículos
+(\texttt{experiments/scripts/validation/}). La primera mide el error de signo
+de la extracción sobre el corpus analizado; la segunda, el acuerdo entre la
+codificación humana y el \textit{gold} adjudicado por modelos, que responde a la objeción de circularidad. Las etiquetas de bloque
+de Cl4 deberían contrastarse, además, con registros oficiales de militancia y
+votaciones legislativas.
+
+\paragraph{Extensiones del modelo.} Dos decisiones del modelo pueden
+relajarse con datos que ya existen. La primera es la \textbf{dirección} de las
+interacciones, que la extracción conserva y que permitiría distinguir en la
+línea divisoria a quien ataca a ambos bloques de quien es atacado por ellos.
+La segunda es la bipartición: detectores de $k > 2$ bloques y la
+implementación original de FAULTANA \cite{Fraxanet2024}, contrastados con un
+\textit{null} del número de bloques, en particular en 2015--2017. La
+intensidad del conflicto en el tiempo y los roles de organizador y objeto
+(Apéndices~\ref{app:robustez} y~\ref{app:nucleo}) requieren controles de
+tamaño y de normalización más finos antes de convertirse en afirmaciones.
+
+\paragraph{Alcance.} Más allá de la élite y de la prensa quedan la base
+social del eje, la dinámica que lo produce y lo reorganiza
+\cite{thurner2025social, schweighofer2020} y su aplicación a otros casos, que
+mostraría si las cuatro cláusulas discriminan entre conflictos que son
+clivajes y conflictos que no lo son.
+
+\paragraph{Difusión.} Los resultados se prestan a dos productos: una
+presentación en un \textit{workshop} de redes complejas o ciencia social
+computacional, centrada en la definición computable de clivaje y el
+\textit{null} de procedimiento, y un artículo que desarrolle la
+caracterización formal de la línea divisoria y su aplicación al caso chileno.

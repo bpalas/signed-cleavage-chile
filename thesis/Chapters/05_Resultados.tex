@@ -1,0 +1,354 @@
+\chapter{Resultados}
+\label{ch:resultados}
+
+Este capítulo reporta los resultados sobre las 25 redes semestrales
+(2014-H1 a 2026-H1), construidas a partir de 284.962 interacciones con los
+parámetros fijados \textit{a priori} (\S\ref{sec:met-params}). Sigue las
+cláusulas de la Definición~\ref{def:clivaje-df4}, cada una frente a su
+\textit{null}: el antagonismo de la bipartición (Cl1,
+\S\ref{sec:res-cl1}), su persistencia (Cl3, \S\ref{sec:res-estabilidad}) y su
+anclaje en los bloques políticos (Cl4, \S\ref{sec:res-anclaje}), que juntas
+contrastan H1; el orden que el eje impone a los conflictos temáticos (Cl2,
+H2, \S\ref{sec:res-alignt}); y, por último, quiénes quedan en la línea
+divisoria (pregunta exploratoria, \S\ref{sec:res-linea}). La
+interpretación se deja para el Capítulo~\ref{ch:discusion}.
+
+% =====================================================================
+\section{Una bipartición antagónica (Cl1)}
+\label{sec:res-cl1}
+% =====================================================================
+
+En cada semestre PCD separa a entre 79 y 200 actores en dos bloques y deja
+al resto como neutrales. La bipartición es nítida: entre los actores de los
+bloques, $\mathrm{POL}_e$ va de $0{,}60$ a $0{,}86$ (media $0{,}72$), es
+decir, entre el 80 y el 93\,\% de esas aristas respeta la bipartición, y
+entre el 87 y el 97\,\% de las aristas entre bloques son negativas
+($\mathrm{CC}^-$).
+
+Esa nitidez no basta para Cl1, porque el detector la produce en parte por sí
+solo: sobre las mismas redes con los signos permutados, PCD también encuentra
+bloques poco frustrados ($\mathrm{POL}_e = 0{,}60$ en promedio). La
+bipartición observada supera a ese \textit{null} de procedimiento en
+\textbf{23 de 25 semestres} ($q < 0{,}05$ con Benjamini--Hochberg;
+Tabla~\ref{tab:cl1}), y su antagonismo inter-bloque también lo supera
+($\mathrm{CC}^-$ $0{,}93$ frente a $0{,}88$; 20 de 25). Los dos semestres sin
+diferencia significativa no carecen de estructura: en 2015-H1, la tercera red
+más chica (181 aristas), el \textit{null} es alto ($0{,}78$ frente a
+$0{,}81$ observado; $p = 0{,}10$), y 2018-H1 queda en el límite
+($p = 0{,}0498$ sin corregir, $q = 0{,}052$). En ambos falta potencia más que
+antagonismo. En los apéndices aparece 24 de 25 por dos diferencias de
+procedimiento: sin corrección por comparaciones múltiples en la sensibilidad
+a $\beta$ (Apéndice~\ref{app:robustez}) y con 50 permutaciones en vez de 200
+en la simulación del error de extracción (Apéndice~\ref{app:validacion}).
+El resultado principal es 23 de 25.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Antagonismo de la bipartición (Cl1)]{Bipartición de PCD frente a la
+  que el mismo detector encuentra en redes con los signos permutados (200
+  réplicas por semestre). Medias sobre 25 semestres y, entre corchetes,
+  IC 95\,\% por \textit{bootstrap} de semestres (10.000 remuestreos); $q$ de
+  Benjamini--Hochberg sobre los 25 semestres. Un \textit{bootstrap} por
+  bloques de tres semestres, que respeta su autocorrelación, ensancha los
+  intervalos entre un 15 y un 35\,\% sin cambiar ninguna conclusión.}
+  \label{tab:cl1}
+  \begin{tabular}{lrrr}
+    \toprule
+    & Observado & \textit{Null} & $q<0{,}05$ \\
+    \midrule
+    $\mathrm{POL}_e$ (polarización por arista) & 0{,}72 [0{,}70; 0{,}76] & 0{,}60 [0{,}57; 0{,}64] & 23/25 \\
+    $\mathrm{CC}^-$ (antagonismo inter-bloque)  & 0{,}93 [0{,}92; 0{,}94] & 0{,}88 [0{,}86; 0{,}89] & 20/25 \\
+    $\mathrm{CC}^+$ (cohesión intra-bloque)     & 0{,}76 [0{,}73; 0{,}79] & 0{,}70 [0{,}66; 0{,}73] & 18/25 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El resultado se mantiene frente a un \textit{null} más exigente, que
+recablea la red conservando el número de relaciones positivas y negativas de
+cada actor y re-optimiza PCD sobre cada réplica (1000 por semestre;
+\S\ref{sec:met-cl1}). Descarta así que la baja frustración se deba solo a que
+unos actores atacan mucho y otros apoyan mucho. La fracción de aristas
+frustradas entre los actores asignados es de $0{,}14$ en promedio, frente a
+$0{,}20$ en el \textit{null}, con $q < 0{,}05$ en \textbf{24 de 25
+semestres}; la excepción es, de nuevo, 2015-H1.
+
+La bipartición tampoco es un artefacto de PCD. Los tres detectores de
+contraste, que asignan todos los actores a un bloque, coinciden con PCD en la
+partición global (NMI $0{,}54$--$0{,}74$) y, sobre todo, en los actores más
+implicados, a los que ubican en el mismo lado en el 97--100\,\% de los casos
+(Apéndice~\ref{app:nucleo}); y el lado de la proyección espectral coincide con
+el bloque de PCD para el 90\,\% de sus actores (\S\ref{sec:lente-espectral}).
+
+% =====================================================================
+\section{Un eje persistente (Cl3)}
+\label{sec:res-estabilidad}
+% =====================================================================
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Figures/fig4_estabilidad.png}
+  \caption[Estabilidad del eje]{Estabilidad del eje entre semestres
+  consecutivos: correlación de la proyección espectral (violeta) y acuerdo de
+  bloque (verde), cada una con su \textit{null} de permutación de signos
+  (punteado).}
+  \label{fig:estab}
+\end{figure}
+
+El eje persiste (Figura~\ref{fig:estab}). La medida principal es el
+\textbf{acuerdo de bloque}, la fracción de los actores comunes más implicados
+que conserva su lado de un semestre al siguiente: es $0{,}84$ en promedio
+(IC 95\,\% [$0{,}81$; $0{,}86$]; mínimo $0{,}71$), frente a $0{,}56$
+[$0{,}55$; $0{,}56$] bajo el \textit{null} que permuta los signos y conserva
+la topología, y lo supera en \textbf{las 24 transiciones} ($p < 0{,}05$). La
+correlación entre ejes consecutivos, $\bar{r} = 0{,}72$ [$0{,}68$; $0{,}75$],
+supera también a su \textit{null} ($0{,}46$ [$0{,}40$; $0{,}51$]) en las 24
+transiciones.
+
+$r$ es una medida secundaria porque mezcla el eje con la centralidad: la
+proyección de la red \emph{sin signos} es casi igual de estable
+($\bar{r} = 0{,}72$). Dentro de cada periodo, el lado del eje signado y la
+centralidad correlacionan solo $0{,}35$, pero su magnitud sí es en gran parte
+centralidad ($0{,}89$ con el eigenvector de Perron de la red sin signos), y
+el eje está concentrado en pocos actores: entre 3 y 10 reúnen más de la
+mitad de $\|\mathbf{v}_1\|^2$ (Apéndice~\ref{app:eigen}). Por eso $r$ se
+contrasta también con un \textit{null} que conserva la magnitud de cada actor
+y sortea su lado, al que supera en las 24 transiciones ($0{,}72$ frente a
+$0{,}34$). La persistencia tiene, con todo, horizonte: el acuerdo de bloque
+baja a $0{,}74$ a dos años (17 de 21 pares sobre el \textit{null}) y a
+$0{,}68$ a cuatro (10 de 17).
+
+\paragraph{El estallido.} \textbf{No se detecta una reconfiguración del eje
+en torno al estallido.} El acuerdo de bloque de 2019-H1$\to$H2 es $0{,}78$,
+el quinto más bajo de 24 (percentil 17), y el de 2019-H2$\to$2020-H1 es
+$0{,}83$ (percentil 43); ambos caen dentro del intervalo de predicción al
+95\,\% estimado con las demás transiciones ([$0{,}72$; $0{,}95$]). En $r$
+($0{,}75$ y $0{,}71$) están en los percentiles 65 y 43. Tampoco entraron a los
+bloques más actores nuevos entre 2019 y 2021 que en el resto de la serie
+($0{,}22$ frente a $0{,}30$ en la mitad más implicada). La potencia es
+acotada: con la dispersión de la serie, solo serían detectables caídas del
+acuerdo de bloque mayores que $\approx 0{,}10$ (5\,\% unilateral;
+$\approx 0{,}14$ con potencia de 80\,\%), y la caída observada es de
+$0{,}06$.
+
+\paragraph{Las transiciones menos estables.} Las tres transiciones menos
+estables en $r$ preceden a una elección presidencial: 2016-H2$\to$2017-H1
+($r = 0{,}48$; acuerdo $0{,}75$), 2021-H1$\to$2021-H2 ($0{,}58$) y
+2025-H1$\to$2025-H2 ($0{,}61$). En las dos últimas el acuerdo de bloque se
+mantiene alto ($0{,}79$ y $0{,}88$): cambia qué actores son centrales, no de
+qué lado están. Entre 2022 y 2025 ambas medidas alcanzan sus valores más
+altos.
+
+% =====================================================================
+\section{Un eje anclado en los bloques políticos (Cl4)}
+\label{sec:res-anclaje}
+% =====================================================================
+
+\begin{table}[htbp]
+  \centering
+  \caption[Anclaje de la bipartición en los bloques políticos]{Concordancia
+  entre el bloque de PCD y el bloque político de los actores recurrentes
+  etiquetados. Medias sobre los 24 semestres con actores etiquetados
+  suficientes y, entre corchetes, IC 95\,\% por \textit{bootstrap} de
+  semestres (10.000 remuestreos). En los primeros semestres, con 9 a 15
+  actores etiquetados, el intervalo de cada semestre es amplio (2015-H1:
+  $0{,}67$--$1$).}
+  \label{tab:anclaje}
+  \begin{tabular}{lrr}
+    \toprule
+    & Concordancia & Azar \\
+    \midrule
+    Todos los actores etiquetados        & 0{,}86 [0{,}82; 0{,}89] & 0{,}56 [0{,}56; 0{,}58] \\
+    Solo etiquetas de confianza alta     & 0{,}86 & --- \\
+    \midrule
+    Semestres con $p < 0{,}05$           & \multicolumn{2}{c}{23 de 24} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La bipartición, construida solo desde los signos y sin ninguna etiqueta
+política, ubica al \textbf{86\,\% de los actores etiquetados en el lado de su
+bloque político}, frente al 56\,\% esperado al azar, con concordancia
+significativa en 23 de 24 semestres (Tabla~\ref{tab:anclaje}); la excepción
+es 2016-H1. El resultado no depende de las etiquetas dudosas: con solo las de
+confianza alta la concordancia es la misma. Tampoco depende de cómo se
+codifique a la Democracia Cristiana, el caso más discutible: si los ocho
+actores DC que permanecieron en el partido se cuentan como centroizquierda en
+vez de centro, la concordancia es de $0{,}84$ frente a $0{,}56$ (22 de 24
+semestres significativos), y si Yasna Provoste, la única DC codificada en
+centroizquierda, se cuenta como centro, no cambia ($0{,}86$; 23 de 24). Los
+conteos son los mismos con corrección de Benjamini--Hochberg. Entre 30
+semillas de PCD la concordancia media va de $0{,}83$ a $0{,}86$; el valor
+reportado, con la semilla fija, está en el extremo alto de ese rango
+(Tabla~\ref{tab:semillas}).
+
+\paragraph{Coincidencia de mínimos en 2015--2017.}
+\label{sec:res-realineamiento}
+Las medidas de organización del conflicto tienen sus valores más bajos en el
+mismo tramo. Entre 2015-H1 y 2017-H2, frente al resto de la serie, la
+estabilidad $r_t$ promedia $0{,}66$ (frente a $0{,}74$), el acuerdo de bloque
+$0{,}79$ ($0{,}85$), el anclaje en los bloques políticos $0{,}75$ ($0{,}89$) y
+la unidimensionalidad espectral $\kappa$ $0{,}27$ ($0{,}41$;
+Apéndice~\ref{app:robustez}); el único semestre sin anclaje significativo
+(2016-H1) cae en ese tramo. La coincidencia se identificó al observar los
+datos y se reporta como descriptiva.
+
+% =====================================================================
+\section{El eje ordena los conflictos temáticos (Cl2)}
+\label{sec:res-alignt}
+% =====================================================================
+
+Se analizan los 15 macro-temas con al menos 50 aristas.
+
+\paragraph{Todos los temas sobre el azar.} Con el eje estimado \emph{sin} el
+tema (\textit{leave-topic-out}), el $\mathrm{Align}_T$ medio es $0{,}73$
+(IC 95\,\% por \textit{bootstrap} de temas [$0{,}70$; $0{,}76$]; rango
+$0{,}62$--$0{,}87$), frente a $0{,}54$ [$0{,}51$; $0{,}56$] de azar por
+permutación de signos; \textbf{los quince temas superan el azar} ($q < 0{,}01$
+tras Benjamini--Hochberg). Con la partición global el valor medio es
+$0{,}75$: la circularidad lo infla solo en $0{,}02$. En la variante
+estricta, que estima el eje sin ninguna interacción de los pares de actores
+del tema, el $\mathrm{Align}_T$ medio es $0{,}72$ frente a $0{,}54$, y los
+quince temas siguen siendo significativos ($q < 0{,}05$). El eje estimado con
+el resto del conflicto ordena también los conflictos de cada tema, incluidos
+los de política sectorial (pensiones, salud, educación, medioambiente) y no
+solo los de conflicto institucional.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{Figures/fig3_align_t.png}
+  \caption[Alineación temática]{$\mathrm{Align}_T$ por macro-tema. Barras:
+  $\mathrm{Align}_T$ con la partición global, coloreadas según la gradación
+  respecto del \textit{null} de etiquetas (banda gris, $\pm 2\sigma$). Rombos:
+  $\mathrm{Align}_T$ en la variante estricta, con la partición estimada sin
+  ningún par de actores del tema. Línea roja: azar por permutación de signos.}
+  \label{fig:alignt}
+\end{figure}
+
+\paragraph{Gradación entre temas.} Frente a un «tema» arbitrario del mismo
+tamaño ($\mathrm{Align}_T \approx 0{,}77$), diez de los quince temas están
+en el promedio (Figura~\ref{fig:alignt}). \textbf{Derechos humanos y memoria}
+queda sobre él ($0{,}87$; $q = 0{,}006$), y cuatro temas quedan bajo él
+($q < 0{,}05$): política de partidos ($0{,}64$), pensiones ($0{,}68$),
+campaña electoral ($0{,}70$) y proceso constituyente ($0{,}71$); todos siguen
+sobre el azar. La gradación depende de cómo se agrupan los temas, por lo que
+solo se interpretan las desviaciones que sobreviven a la corrección por
+comparaciones múltiples.
+
+\paragraph{De dónde viene la desalineación.} Un tema puede apartarse del eje
+por competencia dentro de los bloques (aristas negativas intra-bloque) o por
+cooperación entre ellos (aristas positivas inter-bloque). La gradación la
+explica la segunda: el $\mathrm{Align}_T$ de los temas correlaciona
+$\rho = -0{,}77$ ($p < 0{,}001$) con la fracción de aristas positivas entre
+bloques y no se relaciona con la fracción de negativas dentro de ellos
+($\rho = -0{,}11$). Los cuatro temas bajo el promedio tienen más cooperación
+entre bloques ($0{,}16$ frente a $0{,}10$; Mann--Whitney unilateral
+$p = 0{,}05$, marginal), pero no más competencia interna ($0{,}43$ frente a
+$0{,}41$). Los temas menos alineados son aquellos en que actores de bloques
+opuestos también se apoyan: negociaciones legislativas, acuerdos sectoriales,
+reconocimientos entre candidatos.
+
+\paragraph{Fuera de la política.} El corpus no está prefiltrado, pero la red
+de élite casi no contiene interacciones sobre deporte, cultura o
+espectáculos: solo el 0,6\,\% (1.827 interacciones; 115 pares con arista).
+En ese subconjunto pequeño, el $\mathrm{Align}_T$ con la partición global es
+$0{,}69$, frente a $0{,}53$ de azar ($p = 0{,}002$): también ahí las
+relaciones entre élites siguen el eje político.
+
+% =====================================================================
+\section{La línea divisoria}
+\label{sec:res-linea}
+% =====================================================================
+
+\paragraph{La mayoría de los neutrales son periferia.} Cerca de la mitad de
+los actores de cada semestre queda fuera de los bloques (49\,\% en promedio),
+pero casi todos tienen una o dos relaciones (grado medio $1{,}1$, frente a
+$5{,}2$ en los bloques). Ninguno viola la condición de neutralidad
+(ec.~\eqref{eq:neutral}) y, con $\tau_t$ entre $0{,}9$ y $2{,}0$, la mayoría
+queda neutral por la regularización y no por su posición. En la proyección
+espectral ocupan el centro ($|v_{1,i}|$ medio $0{,}02$ frente a $0{,}09$ en los
+bloques; AUC $0{,}82$), lo que es esperable para nodos con pocas relaciones.
+
+\paragraph{La línea divisoria.} Los neutrales con volumen suficiente para
+haber entrado a un bloque ---la línea divisoria $L_t$ de la
+Definición~\ref{def:linea}--- son 32 por semestre en promedio (entre 6 y 56;
+433 actores distintos). Su neutralidad es informativa: el 74\,\% tiene
+relaciones con \emph{ambos} bloques, y su alineación neta es mucho menor de lo
+que la cota de construcción permitiría ($|\nu_i|/g_i$ mediano $0{,}11$, frente
+a una cota mediana de $0{,}52$). No están a medio camino de un bloque, sino
+equilibrados entre los dos.
+
+\paragraph{Blancos comunes, no puentes.} La Tabla~\ref{tab:linea} clasifica a
+los miembros de $L_t$ según el signo de sus relaciones. El tipo más frecuente
+es el \textbf{blanco común} ---mayoría de relaciones negativas con ambos
+bloques---, y su peso crece con el volumen: es el 41\,\% de toda la línea, el
+63\,\% de quienes tienen al menos seis relaciones con los bloques y el
+67\,\% de quienes tienen al menos diez. Los \textbf{puentes}, con mayoría de
+relaciones positivas con ambos bloques, son siempre minoría (10 a 12\,\%).
+El blanco común mezcla disidencia interna con fuego cruzado: entre los
+miembros de $L_t$ con $g_i \geq 6$ y etiqueta de izquierda o derecha, el
+44--49\,\% de sus relaciones negativas con actores asignados apunta a su
+propia coalición y el 26--34\,\% a la contraria; los de centro (17
+actores-semestre) dirigen solo el 14\,\% a su propio bloque. Entre los casos
+de mayor volumen hay figuras parlamentarias y partidarias en semestres de
+alta exposición, como Jacqueline van Rysselberghe (2019-H2; 9 de sus 13
+relaciones negativas con actores asignados apuntan a la derecha) y Vlado
+Mirosevic (2023-H1), ambos blancos comunes. Los ejemplos ilustran el tipo; lo
+estable entre semillas de PCD es la composición agregada de la tabla, no la
+pertenencia de cada actor.\footnote{La pertenencia de un actor concreto a
+$L_t$ depende de la semilla de PCD (Apéndice~\ref{app:robustez},
+Tabla~\ref{tab:semillas}): van Rysselberghe y Mirosevic aparecen en la línea
+en 25 y 27 de 30 semillas, mientras que otros de alto volumen, como Matías
+Walker (2019-H2) o Rafael Prohens (2020-H2), aparecen en 18 de 30, y Rodrigo
+Galilea (2025-H2) en 13.}
+
+\begin{table}[htbp]
+  \centering
+  \caption[Composición de la línea divisoria]{Tipo de relación de los
+  miembros de la línea divisoria con los bloques, según su volumen de
+  relaciones con ellos ($g_i$). Fracciones sobre actor-semestres.}
+  \label{tab:linea}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrr}
+    \toprule
+    & Toda la línea & $g_i \geq 6$ & $g_i \geq 10$ \\
+    \midrule
+    Actor-semestres                              & 809    & 129    & 27 \\
+    Blanco común (negativas con ambos)           & 0{,}41 & 0{,}63 & 0{,}67 \\
+    Cruzado (positivas con uno, negativas con otro) & 0{,}23 & 0{,}24 & 0{,}22 \\
+    Puente (positivas con ambos)                 & 0{,}10 & 0{,}12 & 0{,}11 \\
+    Un solo bloque                               & 0{,}26 & 0{,}02 & 0{,}00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Ni un centro político claro ni una segunda polarización.} Entre los
+actores etiquetados con volumen suficiente para entrar a un bloque, los de
+centro o trayectoria cambiante están en la línea algo más a menudo que los de
+izquierda y derecha (20\,\% frente a 14--15\,\%; OR $= 1{,}43$, Fisher
+$p = 0{,}050$): un exceso marginal, que no permite afirmar una
+sobrerrepresentación del centro ni descartarla. Los neutrales, además, casi
+no se relacionan entre sí (26 aristas por semestre en promedio): su subgrafo
+es tan disperso que PCD lo deja perfectamente balanceado
+($\mathrm{POL}_e = 1$) tanto con los signos observados como con los
+permutados, de modo que la prueba de una segunda polarización entre ellos no
+es informativa: no permite afirmar ni descartar una estructura propia.
+
+\paragraph{Una posición coyuntural.} La pertenencia a la línea es poco
+persistente: de los miembros de $L_t$ presentes en el semestre siguiente, el
+20\,\% sigue en la línea, frente al 14\,\% de los actores que no estaban en
+ella con el mismo volumen de relaciones con los bloques ($g_i$); la diferencia
+es positiva en 17 de 24 transiciones (prueba de signos, $p = 0{,}03$). La
+línea es, en su mayor parte, una posición coyuntural y no un rasgo estable de
+los actores.
+
+\bigskip
+\noindent\textbf{Síntesis.} La bipartición es antagónica más allá de lo que
+produce el detector sin estructura de signos (Cl1), persiste entre semestres
+sin una reorientación detectable en el estallido (Cl3) y coincide con los
+bloques políticos en el 86\,\% de los actores etiquetados (Cl4): H1 se
+sostiene. El eje, estimado sin cada tema, ordena los quince macro-temas, por
+sobre el promedio solo en derechos humanos y por debajo donde los bloques
+cooperan (Cl2): H2 se sostiene. La línea divisoria no es un espacio de
+puentes, y el exceso de actores de centro en ella es a lo sumo marginal: la
+componen, sobre todo entre los actores de mayor volumen, blancos comunes,
+cuyas relaciones negativas vienen tanto del propio bloque como del contrario.

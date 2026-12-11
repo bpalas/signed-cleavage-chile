@@ -1,0 +1,284 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tesis MSc Data Science — Benjamín Palacios Santana
+% Plantilla: MastersDoctoralThesis (LaTeXTemplates v2.5)
+% Cadena de compilación: pdflatex → bibtex → pdflatex → pdflatex
+% Borrador previo archivado en _legacy/
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	CONFIGURACIÓN DEL DOCUMENTO
+%----------------------------------------------------------------------------------------
+
+\documentclass[
+11pt,
+oneside,
+spanish,
+singlespacing,
+parskip,
+headsepline,
+table
+]{MastersDoctoralThesis}
+
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[bottom]{footmisc}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\renewcommand{\proofname}{Demostración}
+\usepackage{mathpazo}
+\usepackage{microtype} % protrusión + expansión de fuente: reduce cajas overfull y mejora la mancha tipográfica
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+% babel (spanish) llama «Cuadro» a las tablas; el texto dice «Tabla»
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\listtablename}{Índice de tablas}}
+\usepackage{hyperref}
+\usepackage{apacite}   % Bibliografía APA. NO mezclar con biblatex.
+
+%----------------------------------------------------------------------------------------
+%	MÁRGENES
+%----------------------------------------------------------------------------------------
+
+\geometry{
+	paper=a4paper,
+	inner=2.5cm,
+	outer=3.8cm,
+	bindingoffset=.5cm,
+	top=1.5cm,
+	bottom=1.5cm,
+}
+
+%----------------------------------------------------------------------------------------
+%	METADATA DE LA TESIS
+%----------------------------------------------------------------------------------------
+
+\thesistitle{Formalización del clivaje en redes signadas: una capa analítica espectral para medir la polarización política (Chile, 2014--2026)}
+\thesistitleEnglish{Formalizing Cleavage in Signed Networks: A Spectral Analytical Layer for Measuring Political Polarization (Chile, 2014--2026)}
+\supervisor{Martín Ríos-Wilson\\Naim Bro}
+\degree{Master of Science in Data Science}
+\degreeEnglish{Master of Science in Data Science}
+\author{Benjamín Palacios Santana}
+\addresses{}
+\subject{Signed Networks, Political Polarization, Computational Social Science}
+\keywords{clivajes políticos, redes signadas, polarización política, sistemas complejos, análisis de redes, Chile}
+\university{\href{https://www.uai.cl/}{Universidad Adolfo Ibáñez}}
+\department{\href{https://ingenieria.uai.cl/}{Facultad de Ingeniería y Ciencias}}
+\faculty{\href{https://ingenieria.uai.cl/}{Facultad de Ingeniería y Ciencias}}
+\facultyEnglish{\href{https://ingenieria.uai.cl/}{Faculty of Engineering and Science}}
+
+\AtBeginDocument{
+\hypersetup{pdftitle=\ttitle}
+\hypersetup{pdfauthor=\authorname}
+\hypersetup{pdfkeywords=\keywordnames}
+}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{problem}{Problema}
+\newtheorem{definition}{Definición}
+\newtheorem{proposition}{Proposición}
+\newtheorem{remark}{Observación}
+\newtheorem{corollary}{Corolario}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{plain}
+
+%----------------------------------------------------------------------------------------
+%	PORTADA
+%----------------------------------------------------------------------------------------
+
+\begin{titlepage}
+\begin{center}
+
+{\scshape\LARGE \univname\par}\vspace{1.0cm}
+\textsc{\Large Tesis de Magíster}\\[0.5cm]
+
+\HRule \\[0.4cm]
+{\LARGE \bfseries \ttitle\par}\vspace{0.4cm}
+\HRule \\[1.0cm]
+
+\begin{minipage}[t]{0.4\textwidth}
+\begin{flushleft} \large
+\emph{Autor:}\\
+{\authorname}
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.5\textwidth}
+\begin{flushright} \large
+\emph{Supervisores de tesis:} \\
+Martín Ríos-Wilson\\
+Naim Bro\\[0.4cm]
+\emph{Comisión evaluadora:} \\
+Tania Roa (UAI)\\
+Andrés Abeliuk (U. de Chile)
+\end{flushright}
+\end{minipage}\\[1.0cm]
+
+\vfill
+\large \textit{Tesis realizada acorde a los requerimientos para el grado de\\ \degreename}\\[0.3cm]
+\textit{de la}\\[0.4cm]
+\facname\\[0.8cm]
+
+\vfill
+{\large Santiago, diciembre de 2026}\\[0.5cm]
+\includegraphics[width=5cm]{fic.png}
+
+\vfill
+\end{center}
+\end{titlepage}
+
+%----------------------------------------------------------------------------------------
+%	RESUMEN / ABSTRACT
+%----------------------------------------------------------------------------------------
+
+% Resumen compacto: comprime los verticales para que entre en una sola página
+\begingroup
+\setlength{\bigskipamount}{4pt plus 1pt minus 1pt}%
+\setlength{\medskipamount}{2pt plus 1pt}%
+\setlength{\parskip}{3pt plus 1pt}%
+\begin{resumen}[]
+\addchaptertocentry{\abstractname}
+
+Los índices de polarización habituales devuelven un escalar: no dicen cuál
+es el eje del conflicto, quiénes están de cada lado ni qué temas ordena, y su
+valor depende del volumen de datos de cada periodo. Esta tesis propone una
+\textbf{definición computable de clivaje} en redes signadas extraídas de
+texto: una bipartición de los actores que es \emph{antagónica},
+\emph{alineada} (ordena los conflictos de temas distintos), \emph{persistente}
+y \emph{anclada} en los bloques políticos, cada cláusula contrastada contra su
+propio \textit{null}. El modelo separa a los actores en dos bloques y un
+conjunto neutral con el detector PCD ---los neutrales con suficientes
+relaciones definen formalmente una \textbf{línea divisoria}--- y reduce el
+conflicto a una dimensión mediante la proyección sobre el eigenvector
+dominante de la red.
+
+Como caso se analiza la élite política chilena en unos 64.000 artículos de
+prensa (2014--2026), de los que se extraen 284.962 interacciones signadas
+agregadas en 25 redes semestrales; el signo de la extracción se valida contra
+un \textit{gold} adjudicado por modelos de lenguaje de frontera (94,5\,\% de
+acierto de polaridad en 52 de 55 pares, sin inversiones); la cobertura es
+menor (\textit{recall} de $0{,}44$ en los artículos cubiertos). El resultado
+es consistente con un \textbf{clivaje persistente y anclado} entre élites:
+cumple las cuatro cláusulas, sin la base social que exige el clivaje en
+sentido pleno.
+La bipartición es más antagónica que la que el mismo detector encuentra en
+redes con los signos permutados en 23 de 25 semestres. Entre semestres, el
+84\,\% de los actores más implicados conserva su lado (56\,\% al azar), sin
+una reorientación detectable en el estallido social de 2019. Construida sin
+etiquetas, la bipartición coincide con los bloques políticos en el 86\,\% de
+los actores etiquetados, en promedio por semestre (56\,\% al azar). El eje
+ordena los quince macro-temas por encima del azar aun estimado sin ellos
+($\mathrm{Align}_T$ de $0{,}73$ frente a $0{,}54$); supera el promedio solo en
+derechos humanos y memoria, y queda bajo él donde los bloques cooperan. No hay evidencia de que
+la línea divisoria sea un centro político: entre sus actores de mayor volumen predominan los
+\emph{blancos comunes}, con mayoría de relaciones negativas con ambos
+bloques, y los puentes son escasos.
+
+\vspace{0.4em}
+\noindent\textbf{Palabras clave:} grafos signados, análisis de redes,
+detección de comunidades polarizadas, extracción relacional con LLM,
+clivajes políticos, polarización de élite, Chile.
+\end{resumen}
+\endgroup
+
+% Abstract compacto: comprime los verticales para que entre en una sola página
+\begingroup
+\setlength{\bigskipamount}{4pt plus 1pt minus 1pt}%
+\setlength{\medskipamount}{2pt plus 1pt}%
+\setlength{\parskip}{3pt plus 1pt}%
+\begin{abstract}[]
+\addchaptertocentry{Abstract}
+
+Common polarization indices return a scalar: they do not say what the axis
+of conflict is, who is on each side, or which topics it orders, and their
+value depends on the volume of data in each period. This thesis proposes a
+\textbf{computable definition of cleavage} in signed networks extracted from
+text: a bipartition of actors that is \emph{antagonistic}, \emph{aligned}
+(it orders conflicts across topics), \emph{persistent}, and \emph{anchored} in
+political blocs, each clause tested against its own null model. The model
+splits actors into two blocs and a neutral set with the PCD detector ---the
+neutral actors with enough ties formally define a \textbf{dividing line}--- and reduces
+the conflict to one dimension by projecting on the dominant eigenvector of the
+network.
+
+As a case, the Chilean political elite is analyzed in about 64,000 news
+articles (2014--2026), from which 284,962 signed interactions are aggregated
+into 25 semi-annual networks; the extracted sign is validated against a
+\textit{gold} standard adjudicated by frontier language models (94.5\,\%
+polarity accuracy on 52 of 55 pairs, no sign inversions); coverage is lower
+(recall of $0.44$ in covered articles). The result is consistent with a
+\textbf{persistent, anchored} elite cleavage: it meets all four clauses,
+without the social base a cleavage in the full sense requires.
+The bipartition is more antagonistic than the one the same detector finds in
+sign-permuted networks in 23 of 25 semesters. Between semesters, 84\,\% of the
+most involved actors keep their side (56\,\% by chance), with no detectable
+reorientation at the 2019 social uprising. Built without labels, the
+bipartition matches political blocs for 86\,\% of labelled actors, on average
+per semester (56\,\% by chance). The axis orders all fifteen macro-topics
+above chance even when estimated without them ($\mathrm{Align}_T$ of $0.73$
+vs.\ $0.54$); it exceeds the average only for human rights and memory, and
+falls below it where the blocs cooperate. There is no evidence that the
+dividing line is a political centre: among its highest-volume actors, \emph{common targets},
+with mostly negative ties to both blocs, predominate, and bridges are rare.
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} signed graphs, network analysis, polarized
+community detection, LLM-based relation extraction, political cleavages,
+elite polarization, Chile.
+\end{abstract}
+\endgroup
+
+%----------------------------------------------------------------------------------------
+%	ÍNDICE
+%----------------------------------------------------------------------------------------
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+%----------------------------------------------------------------------------------------
+%	CUERPO DE LA TESIS
+%----------------------------------------------------------------------------------------
+
+\mainmatter
+\pagestyle{thesis}
+
+\include{Chapters/01_Introduccion}
+\include{Chapters/02_EstadoArte}
+\include{Chapters/03_Modelo}
+\include{Chapters/04_Metodologia}
+\include{Chapters/05_Resultados}
+\include{Chapters/06_Discusion}
+\include{Chapters/07_Conclusiones}
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAFÍA
+%----------------------------------------------------------------------------------------
+
+\newpage
+\bibliographystyle{apacite}
+\bibliography{citas}
+
+%----------------------------------------------------------------------------------------
+%	APÉNDICES
+%----------------------------------------------------------------------------------------
+
+\appendix
+\include{Appendices/01_PromptExtraccion}
+\include{Appendices/02_Derivaciones}
+\include{Appendices/03_ValidacionExtraccion}
+\include{Appendices/04_Robustez}
+\include{Appendices/05_Nucleo}
+
+\end{document}

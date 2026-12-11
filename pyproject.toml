@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signed-cleavage"
+version = "1.0.0"
+description = "Signed-network analytics for detecting political cleavage from text: Chilean elites, 2014-2026"
+authors = [{ name = "Benjamín Palacios Santana" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.16",
+    "pandas>=2.3",
+    "networkx>=3.5",
+    "scikit-learn>=1.7",
+    "matplotlib>=3.10",
+    "seaborn>=0.13",
+    "pyarrow>=21.0",
+    "pyyaml>=6.0",
+    "rapidfuzz>=3.0",
+    "google-genai>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "openpyxl>=3.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

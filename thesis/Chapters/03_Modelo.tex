@@ -1,0 +1,389 @@
+\chapter{El modelo: clivaje en una red signada}
+\label{ch:modelo}
+
+Este capítulo construye el modelo con que la tesis mide el clivaje, sobre la
+teoría revisada en el Capítulo~\ref{ch:estado-arte}, en tres pasos. Primero,
+la red signada y el balance estructural dan el objeto matemático: una
+bipartición del campo político y su forma cuadrática
+(\S\ref{sec:redes-signadas}). Segundo, el detector PCD asigna cada actor a uno
+de dos bloques o a un conjunto neutral; los neutrales con suficientes
+relaciones definen formalmente una \textbf{línea divisoria}
+(\S\ref{sec:modelo-pcd}). Tercero, la proyección sobre el eigenvector dominante
+reduce el conflicto a una dimensión y permite seguirlo en el tiempo
+(\S\ref{sec:lente-espectral}). La \S\ref{sec:def-clivaje} reúne esas piezas en
+una definición computable de clivaje.
+
+%===================================================================
+\section{Redes signadas y balance estructural}
+\label{sec:redes-signadas}
+%===================================================================
+
+\begin{definition}[Red signada]
+\label{def:red-signada}
+Una \textbf{red signada} es una tupla $G = (V, E, s)$, donde $(V, E)$ es un
+grafo no dirigido y $s: E \to \{+1, -1\}$ asigna un signo a cada arista:
+$+1$ para apoyo o afinidad, $-1$ para crítica o antagonismo. Su
+\textbf{matriz de adyacencia signada} $\mathbf{A}$ ($n \times n$, $n = |V|$)
+tiene $A_{ij} = s(i,j)$ si $(i,j) \in E$ y $A_{ij} = 0$ en otro caso.
+\end{definition}
+
+En esta tesis los nodos son actores políticos y las aristas, relaciones de
+apoyo o crítica extraídas de artículos de prensa.
+
+\begin{definition}[Bipartición]
+\label{def:biparticion}
+Una \textbf{bipartición} de $G$ es un par $(S_A, S_B)$ de subconjuntos
+disjuntos con $S_A \cup S_B = V$; uno de ellos puede ser vacío (\emph{a lo
+sumo} dos facciones). Es \textbf{balanceada} si todas las aristas dentro de
+cada subconjunto son positivas y todas las aristas entre ellos son
+negativas.
+\end{definition}
+
+\citeA{Heider1946} postuló que las relaciones tienden a la consistencia:
+«el amigo de mi enemigo es mi enemigo». \citeA{Cartwright1956} lo
+formalizaron sobre ciclos: un ciclo es \textbf{balanceado} si el producto de
+los signos de sus aristas es positivo, y un grafo signado es
+\textbf{balanceado} si todos sus ciclos lo son.\footnote{El balance débil de
+\citeA{davis1967} admite $k \geq 2$ facciones. Esta tesis adopta la
+bipartición ($k=2$).}
+
+\begin{theorem}[Balance estructural, Cartwright--Harary]
+\label{thm:balance-mt}
+Un grafo signado es balanceado (todos sus ciclos tienen producto de signos
+positivo) si y solo si sus nodos pueden particionarse en a lo sumo dos
+subconjuntos tales que todas las aristas dentro de cada uno son positivas y
+todas las aristas entre ellos son negativas \cite{Cartwright1956}.
+\end{theorem}
+
+La condición es sobre \emph{todos} los ciclos, no solo sobre las tríadas. Las
+tríadas bastan cuando el grafo es completo, porque entonces el balance de
+todos los triángulos implica el de todos los ciclos; en grafos dispersos, como
+las redes de esta tesis, un grafo puede no tener triángulos frustrados y aun
+así no ser balanceado. El teorema conecta así una condición sobre los signos
+con una estructura global —a lo sumo dos facciones opuestas—, que es el
+vínculo entre el signo de cada relación y la bipartición del campo político.
+
+\subsection{La forma cuadrática \texorpdfstring{$\mathbf{x}^\top \mathbf{A} \mathbf{x}$}{xTAx}}
+\label{sec:objeto-central}
+
+Sea $\mathbf{x} \in \{-1,0,+1\}^n$ el vector que asigna cada nodo a un bloque
+($x_v = \pm 1$) o lo deja \emph{neutral} ($x_v = 0$) \cite{Bonchi2019,Aronsson2025}.
+Sean $V_S = \{v \in V : x_v \neq 0\}$ los nodos asignados y
+$E_S = \{(i,j) \in E : i, j \in V_S\}$ las aristas entre ellos. Un nodo
+neutral anula todo sumando $A_{ij} x_i x_j$ en que participa, de modo que las
+cantidades de esta sección dependen solo de $(V_S, E_S)$; sin neutrales,
+$V_S = V$ y $E_S = E$. La contribución de un nodo $v \in V_S$ es
+\begin{equation}
+\label{eq:pol-nodo}
+\mathrm{pol}(v) = x_v (\mathbf{A}\mathbf{x})_v =
+\underbrace{d^+_{\mathrm{intra}}(v) + d^-_{\mathrm{inter}}(v)}_{\text{aristas que apoyan el corte}}
+- \underbrace{\bigl(d^-_{\mathrm{intra}}(v) + d^+_{\mathrm{inter}}(v)\bigr)}_{\text{aristas frustradas}},
+\end{equation}
+donde $d^+_{\mathrm{intra}}(v)$ cuenta las aristas positivas hacia el propio
+bloque, $d^-_{\mathrm{inter}}(v)$ las negativas hacia el bloque contrario, y
+los otros dos términos las aristas que contradicen la bipartición; las aristas
+hacia nodos neutrales no entran en ninguno de los cuatro. La suma
+\begin{equation}
+\label{eq:pol-global}
+\mathrm{Pol}(G, \mathbf{x}) = \sum_{(i,j)\in E_S} A_{ij}\,x_i x_j
+  = \tfrac{1}{2}\,\mathbf{x}^\top \mathbf{A} \mathbf{x}
+  = \tfrac{1}{2}\sum_v \mathrm{pol}(v)
+\end{equation}
+es la \textit{polaridad total} de $\mathbf{x}$ (el factor $\tfrac{1}{2}$
+corrige el doble conteo de cada arista). Su dual es el \textbf{índice de
+frustración}, el número de aristas de $E_S$ que contradicen la bipartición:
+\begin{equation}
+\label{eq:frustracion}
+F(G, \mathbf{x}) = \frac{|E_S| - \mathrm{Pol}(G, \mathbf{x})}{2}.
+\end{equation}
+Para un conjunto $V_S$ fijo —en particular, sin neutrales—, maximizar
+$\mathbf{x}^\top \mathbf{A} \mathbf{x}$ y minimizar $F$ son el mismo problema.
+Si los neutrales también se eligen, $|E_S|$ depende de $\mathbf{x}$ y la
+equivalencia deja de valer; por eso las comparaciones de frustración entre
+periodos se expresan como fracción de $|E_S|$.
+
+\begin{theorem}[NP-dureza]
+\label{thm:nphard}
+Encontrar la bipartición que minimiza $F(G, \mathbf{x})$ es NP-duro
+\cite{Bansal2004}.
+\end{theorem}
+
+Por eso se usan algoritmos de aproximación o de búsqueda local, como el
+detector de la \S\ref{sec:modelo-pcd}.
+
+%===================================================================
+\section{Dos bloques y una línea divisoria}
+\label{sec:modelo-pcd}
+%===================================================================
+
+\subsection{Bloques con neutrales}
+
+La bipartición de la Definición~\ref{def:biparticion} obliga a asignar
+\emph{todos} los actores a un bloque. En un corpus no prefiltrado eso es
+inadecuado: muchos actores aparecen en la prensa sin tomar parte en el
+conflicto que organiza a los demás. \citeA{Bonchi2019} formalizan la
+\textbf{detección de comunidades polarizadas} (\textit{polarized community
+detection}, PCD), que admite un tercer conjunto explícito de neutrales:
+se busca $\mathbf{x} \in \{-1, 0, +1\}^n$, donde los nodos con $x_i = +1$ y
+$x_i = -1$ forman los bloques $S_A$ y $S_B$ y los de $x_i = 0$ quedan fuera de
+ambos. Como el criterio original tiende a producir bloques muy
+asimétricos, \citeA{Aronsson2025} proponen el objetivo regularizado
+\begin{equation}
+  f(\mathbf{x}) = \underbrace{(N^+_{\mathrm{intra}} - N^-_{\mathrm{intra}})}_{\text{cohesión}}
+  + \alpha \underbrace{(N^-_{\mathrm{inter}} - N^+_{\mathrm{inter}})}_{\text{antagonismo}}
+  - \beta \underbrace{\textstyle\sum_{m \in \{A,B\}} |S_m|^2}_{\text{regularización}},
+  \label{eq:pcd}
+\end{equation}
+donde $N^{\pm}_{\mathrm{intra}}$ y $N^{\pm}_{\mathrm{inter}}$ cuentan las
+aristas positivas y negativas dentro de cada bloque y entre bloques; las
+aristas que tocan a un neutral no cuentan. Con $\alpha = 1$, la parte no
+regularizada es exactamente la polaridad total de la ec.~\eqref{eq:pol-global}
+restringida a los no neutrales:
+$f(\mathbf{x}) = \tfrac{1}{2}\,\mathbf{x}^\top \mathbf{A} \mathbf{x} -
+\beta \sum_m |S_m|^2$. Esta versión regularizada, a la que la tesis llama
+simplemente PCD, es su detector principal por tres razones: modela los neutrales, su regularización evita bloques degenerados y
+su objetivo coincide con la forma cuadrática que da significado a la
+bipartición.
+
+\paragraph{Optimización.} Maximizar~\eqref{eq:pcd} sobre $\{-1,0,+1\}^n$ es
+combinatorio; se usa la búsqueda local por mejor respuesta de
+\citeA{Aronsson2025} (Algoritmo~\ref{alg:pcd}). Sea $M_{ic}$ la suma de los
+signos de las aristas de $i$ hacia el bloque $c \in \{A, B\}$. Mover $i$ de
+neutral al bloque $c$ cambia $f$ en
+\begin{equation}
+  G_c(i) = (1+\alpha)\,M_{ic} - \alpha \sum_{m} M_{im} - \beta\,\bigl(2\,|S_c \setminus \{i\}| + 1\bigr),
+  \qquad G_0(i) = 0,
+  \label{eq:pcd-gain}
+\end{equation}
+y, como $A_{ii} = 0$, $G_c(i)$ no depende de la asignación actual de $i$
+(Apéndice~\ref{app:pcd}). Cada movimiento aumenta $f$ estrictamente y el
+espacio de asignaciones es finito, así que la búsqueda termina en un óptimo
+local; se acota además a 50 barridos. Como el óptimo es local, se repite
+desde diez asignaciones iniciales aleatorias y se retiene la de mayor $f$; la
+búsqueda y la selección optimizan la misma función.
+
+\begin{algorithm}[htbp]
+  \caption{Búsqueda local de PCD (un reinicio)}
+  \label{alg:pcd}
+  \begin{algorithmic}[1]
+    \State $x_i \sim \mathrm{Uniforme}\{0, A, B\}$ para todo $i$ \Comment{0 = neutral}
+    \State $M \gets \mathbf{A} X$, con $X_{jm} = \mathbf{1}\{x_j = m\}$, $m \in \{A, B\}$; tamaños $|S_A|, |S_B|$
+    \For{$t = 1, \dots, 50$}
+      \State \textit{cambió} $\gets$ falso
+      \For{$i$ en orden aleatorio}
+        \State $c^\ast \gets \arg\max_{c \in \{0,A,B\}} G_c(i)$ \Comment{ec.~\eqref{eq:pcd-gain}}
+        \If{$G_{c^\ast}(i) > G_{x_i}(i)$}
+          \State actualizar $M$ en los vecinos de $i$ y los tamaños; $x_i \gets c^\ast$
+          \State \textit{cambió} $\gets$ verdadero
+        \EndIf
+      \EndFor
+      \If{no \textit{cambió}} \textbf{break} \EndIf
+    \EndFor
+    \State \Return $\mathbf{x}$, $f(\mathbf{x})$
+  \end{algorithmic}
+\end{algorithm}
+
+\noindent Actualizar $M$ solo en los vecinos de $i$ hace que un barrido cueste
+$O(|E| + n)$.
+
+\subsection{Cuándo un actor queda neutral}
+
+El óptimo local de PCD permite caracterizar a los neutrales con exactitud.
+Para un actor $i$, sea
+\begin{equation}
+  \nu_i = \sum_{j \in S_A} A_{ij} - \sum_{j \in S_B} A_{ij} = (\mathbf{A}\mathbf{x})_i
+  \label{eq:nu}
+\end{equation}
+su \textbf{alineación neta} con el eje: una arista positiva hacia $S_A$ o
+negativa hacia $S_B$ suma en la dirección de $A$, y las opuestas restan. Sea
+$g_i$ su número de aristas hacia nodos no neutrales. Llevar a un neutral al
+bloque $A$ cambia el objetivo en $\nu_i - \beta(2|S_A| + 1)$, y llevarlo a $B$
+en $-\nu_i - \beta(2|S_B| + 1)$. En un óptimo local ninguna de las dos
+ganancias es positiva, de modo que
+\begin{equation}
+  x_i = 0 \;\Longrightarrow\; |\nu_i| \leq \tau_t,
+  \qquad \tau_t = \beta\,\bigl(2 \max_m |S_m| + 1\bigr).
+  \label{eq:neutral}
+\end{equation}
+Un actor queda neutral, por tanto, solo si sus relaciones con los bloques no
+favorecen a ninguno por más de $\tau_t$. Esa condición admite dos lecturas
+muy distintas. Un actor perfectamente alineado tiene $|\nu_i| = g_i$, así que
+\emph{cualquier} actor con $g_i \leq \tau_t$ puede quedar neutral aunque todas
+sus relaciones sean coherentes con el eje: su neutralidad la produce la
+regularización, no su posición. Con $\beta = 0{,}01$ y bloques de 44 a 100
+actores, $\tau_t$ está entre $0{,}9$ y $2{,}0$: un actor con una o dos
+relaciones con los bloques puede quedar neutral aunque ambas sean coherentes
+con el eje.
+
+\begin{definition}[Línea divisoria]
+\label{def:linea}
+En el periodo $t$, la \textbf{línea divisoria} es el conjunto
+\[
+  L_t = \{\, i : x_i = 0,\ g_i > \tau_t \,\},
+\]
+de los actores neutrales que, por su volumen de relaciones con los bloques,
+podrían haber entrado a uno de ellos y no lo hicieron porque esas relaciones
+no se alinean con el eje.
+\end{definition}
+
+Por construcción, los miembros de $L_t$ no están perfectamente alineados
+($|\nu_i|/g_i \leq \tau_t/g_i < 1$), pero esa cota es débil: con $g_i = 3$ y
+$\tau_t = 2{,}0$ admite $|\nu_i|/g_i \approx 0{,}67$. Todo lo demás es
+empírico y se contrasta en el Capítulo~\ref{ch:resultados}: si sus relaciones
+van hacia \emph{ambos} bloques, con qué signo —un \textbf{puente} tiene
+mayoría de relaciones positivas con los dos lados; un \textbf{blanco común},
+mayoría de negativas— y si la línea coincide con el centro político. La línea divisoria es, así, la versión formal de una pregunta
+sustantiva: quiénes quedan entre los bloques cuando el campo se ordena en dos.
+
+%===================================================================
+\section{Reducción a una dimensión: la proyección espectral}
+\label{sec:lente-espectral}
+%===================================================================
+
+PCD responde \emph{quién está en cada bloque}, pero entrega una asignación
+discreta. Para ubicar a los actores en un continuo —y para comparar el
+conflicto entre periodos con actores distintos— se usa la relajación continua
+de su término de polaridad, $\mathbf{x}^\top\mathbf{A}\mathbf{x}$, sin la
+penalización por tamaño $-\beta\sum_m |S_m|^2$. Admitiendo
+$\mathbf{u}\in\mathbb{R}^n$ con $\|\mathbf{u}\|=1$, el teorema de Rayleigh--Ritz da
+\begin{equation}
+\label{eq:rayleigh-relax}
+\max_{\|\mathbf{u}\|=1}\ \mathbf{u}^\top\mathbf{A}\mathbf{u} = \lambda_1(\mathbf{A}),
+\qquad \arg\max = \mathbf{v}_1(\mathbf{A}),
+\end{equation}
+de modo que la relajación de la forma cuadrática es el \textbf{eigenvector
+dominante} de la adyacencia signada: la dirección sobre la que apoyos y
+antagonismos se ordenan de forma más consistente \cite{Bonchi2019,
+Cucuringu2019}. Esta tesis no usa $\mathbf{v}_1$ como un detector alternativo,
+sino como una \textbf{proyección}: la componente $v_{1,i}$ es la posición del
+actor $i$ en el eje, con signo según el lado y magnitud según cuánto carga en
+él. Los dos objetos se complementan: PCD da los bloques y los neutrales; la
+proyección, una coordenada continua. En los datos, el lado de la proyección
+($\mathrm{sgn}\,v_{1,i}$) coincide con el bloque de PCD para el 90\,\% de los
+actores de los bloques en promedio (mínimo 83\,\%) y para el 98\,\% de la
+mitad que más carga en el eje (los \emph{más implicados}, en adelante).
+
+\paragraph{Cuánto explica un solo eje.} Si el conflicto se explica por una sola
+dirección, $\mathbf{A}\approx\lambda_1\mathbf{v}_1\mathbf{v}_1^\top$; si hay
+varias dimensiones activas, el segundo eigenvalor es comparable al primero. La
+\textbf{unidimensionalidad espectral}
+\begin{equation}
+\label{eq:kappa}
+\kappa(\mathbf{A}) = 1 - \frac{\lambda_2^+(\mathbf{A})}{\lambda_1(\mathbf{A})}
+\in [0,1],
+\qquad \lambda_2^+ = \max(\lambda_2,0),
+\end{equation}
+resume esa comparación y es la contraparte espectral del \textit{constraint}
+de \citeA{dimaggio1996}. Su lectura tiene una limitación que conviene
+anticipar: en redes dispersas $\lambda_2$ crece con el ruido y con la
+localización del eigenvector en nodos de grado alto, de modo que $\kappa$
+detecta mal una segunda dimensión (Apéndice~\ref{app:robustez}). Por eso la
+reducción a una dimensión se trata en esta tesis como una \emph{descripción}
+útil del conflicto —que se valida por sus consecuencias: persistencia, anclaje
+y orden temático—, no como una propiedad que el espectro demuestre.
+
+\paragraph{El eje en el tiempo.} Cada periodo tiene su eje
+$\mathbf{v}_1(\mathbf{A}_t)$; el \textbf{clivaje} es la dirección que persiste
+a través de ellos. La persistencia se mide comparando los ejes de periodos
+consecutivos sobre los actores presentes en ambos
+(\S\ref{sec:met-temporal}). La Tabla~\ref{tab:corresp-espectral} resume la
+correspondencia entre conceptos y objetos del modelo.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Correspondencia entre conceptos del clivaje y objetos del modelo.}
+\label{tab:corresp-espectral}
+\begin{tabular}{lll}
+\toprule
+Concepto & Objeto & Lectura \\
+\midrule
+Bandos del conflicto & bloques $S_A$, $S_B$ de PCD & quién está de qué lado \\
+Actores fuera del eje & neutrales; línea divisoria $L_t$ & quién queda entre los bloques \\
+Eje de conflicto & $\mathbf{v}_1(\mathbf{A})$ & dirección dominante \\
+Posición de un actor & $v_{1,i}$ & proyección sobre el eje \\
+Clivaje (temporal) & eje de $t$ $\approx$ eje de $t{+}1$ & persistencia \\
+Realineamiento & caída de esa similitud & ruptura del eje \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%===================================================================
+\section{Una definición computable de clivaje}
+\label{sec:def-clivaje}
+%===================================================================
+
+La Definición~\ref{def:clivaje-df4} (DF4) liga cada elemento de la teoría
+clásica a una propiedad medible de la red: la cláusula \textbf{antagónica}
+(Cl1) al elemento estructural, entendido aquí como una división observable
+\emph{en la red de élite} y no como la base social de
+\citeA{bartolini1990}; la \textbf{alineada} (Cl2) al normativo y al
+\textit{constraint}; la \textbf{persistente} (Cl3) a la congelación de
+\citeA{lipset1967party}; y la \textbf{anclada} (Cl4) al elemento
+organizacional, a través de los bloques y coaliciones. La
+Tabla~\ref{tab:df4} fija esa correspondencia, con el indicador y el
+\textit{null} de cada cláusula; los capítulos siguientes la usan sin
+cambios.
+
+\begin{definition}[Clivaje político en red signada — DF4]
+\label{def:clivaje-df4}
+Sea $G = (V, E, s)$ una red signada observada en periodos sucesivos, y sea
+$(S_A, S_B)$ la bipartición de sus actores no neutrales. $G$ exhibe un
+\textbf{clivaje} si:
+\begin{enumerate}
+    \item[(Cl1)] \textbf{Antagónica}: la bipartición es menos frustrada que la
+          que el mismo detector encuentra en la red con los signos permutados
+          (misma topología).
+    \item[(Cl2)] \textbf{Alineada}: para los temas $T$ del debate,
+          $\mathrm{Align}_T$ supera el azar con un eje estimado sin las
+          aristas de $T$ (ec.~\eqref{eq:alignt}).
+    \item[(Cl3)] \textbf{Persistente}: el eje se conserva entre periodos
+          consecutivos por encima de lo que produce un modelo nulo
+          (ec.~\eqref{eq:estab}).
+    \item[(Cl4)] \textbf{Anclada}: la bipartición coincide con categorías
+          políticas externas (bloques o coaliciones) por encima del azar.
+\end{enumerate}
+\end{definition}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption[Cláusulas de DF4]{Cláusulas de la definición de clivaje: elemento
+  teórico, indicador y \textit{null} contra el que se contrasta cada una
+  (detalle en el Cap.~\ref{ch:metodologia}).}
+  \label{tab:df4}
+  \begin{tabular}{@{}p{0.15\textwidth}p{0.17\textwidth}p{0.27\textwidth}p{0.30\textwidth}@{}}
+    \toprule
+    Cláusula & Elemento & Indicador & \textit{Null} \\
+    \midrule
+    Cl1 Antagónica & Estructural (red de élite) & $\mathrm{POL}_e$,
+      $\mathrm{CC}^-$, $\mathrm{CC}^+$; frustración $F/|E_S|$
+      & PCD sobre la red con signos permutados; recableado signado con PCD
+        re-optimizado \\
+    Cl2 Alineada & Normativo (\textit{constraint}) & $\mathrm{Align}_T$ con
+      el eje estimado sin $T$ & Signos permutados dentro de $G_T$ \\
+    Cl3 Persistente & Temporal (congelación) & Acuerdo de bloque y $r$ entre
+      semestres & Signos permutados en cada periodo \\
+    Cl4 Anclada & Organizacional (bloques) & Concordancia con las etiquetas
+      de bloque & Etiquetas permutadas entre actores \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+La definición es \textbf{gradual}, en la línea de la tipología de
+\citeA{deegankrause2007}: cumplir solo Cl1 corresponde a polarización
+estructural; Cl1 y Cl3, a un clivaje débil; Cl1 a Cl3, a un clivaje; y las
+cuatro, a un \textbf{clivaje anclado entre élites}. No es todavía un clivaje
+en el sentido pleno de \citeA{bartolini1990}, que exige además una base
+social que la red de élite no observa (\S\ref{sec:disc-limites}). Cada
+cláusula se contrasta contra su propio \textit{null}, sin umbrales fijados de
+antemano. Cl1 exige un cuidado particular: cualquier detector que maximiza
+$\mathbf{x}^\top\mathbf{A}\mathbf{x}$ encuentra \emph{alguna} bipartición poco
+frustrada, incluso en una red sin estructura. Por eso el \textit{null} de Cl1
+no compara con una partición al azar, sino con el resultado del mismo
+procedimiento sobre redes con los signos permutados.
+
+La definición no incluye a los neutrales. La línea divisoria
+(Definición~\ref{def:linea}) no es una cláusula del clivaje sino una pregunta
+que el modelo permite formular: si existe un clivaje, quiénes quedan entre sus
+bloques y qué relación tienen con ellos.

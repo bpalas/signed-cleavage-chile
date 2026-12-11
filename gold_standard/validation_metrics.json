@@ -1,0 +1,14 @@
+{
+  "precision": 0.34915254237288135,
+  "recall": 0.3759124087591241,
+  "f1": 0.36203866432337434,
+  "polarity_accuracy": 0.8932038834951457,
+  "tp": 103,
+  "fp": 192,
+  "fn": 171,
+  "polarity_correct": 92,
+  "polarity_total": 103,
+  "n_articles": 83,
+  "sign_acc": 1.0,
+  "sign_n": 83
+}

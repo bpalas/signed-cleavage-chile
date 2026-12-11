@@ -1,0 +1,244 @@
+\chapter{Validación de la extracción de signos}
+\label{app:validacion}
+
+% --------------------------------------------------------------------
+% Validacion de la Capa 1 (extraccion LLM) contra el gold multi-juez
+% gold_standard_v5 (Bro 2026), Pilot 1.
+%  (A) extraccion HEREDADA (la que genera las aristas de la tesis):
+%      experiments/scripts/validation/validate_inherited.py
+%      -> experiments/gold_standard/validation_inherited_metrics.json
+%  (B) re-extraccion con el prompt v3 de la tesis:
+%      experiments/gold_standard/validation_metrics.json
+% --------------------------------------------------------------------
+
+Este apéndice cuantifica el error de la \textbf{Capa 1} (extracción de
+relaciones signadas) sobre la que descansan todas las métricas estructurales de
+la tesis. Responde a la limitación señalada en \S\ref{sec:disc-limites}:
+la fiabilidad del signo de las aristas.
+
+\section{Referencia y diseño}
+
+La referencia es el Pilot~1 del gold estándar
+\texttt{gold\_\allowbreak standard\_\allowbreak v5}, construido por el equipo
+del proyecto de origen de los datos, del que el autor forma parte
+(Capítulo~\ref{ch:metodologia}): \textbf{83
+artículos} de una muestra \emph{adversarial}, diseñada para concentrar los modos
+de error conocidos (apellidos ambiguos, actores fuera de \textit{roster}, díadas
+centinela, textos largos). El gold se construyó por adjudicación entre varios
+modelos de lenguaje de frontera, de mayor capacidad que el modelo evaluado
+(\texttt{gpt-4.1-mini}), siguiendo el diseño de validación VALPOP
+\cite{lasser2026valpop}:
+\begin{enumerate}
+  \item \textbf{Anotación independiente.} Claude Opus~4.8 y GPT-5.5 anotaron
+    por separado las entidades y relaciones de cada artículo, sobre una unión
+    común de entidades a la que también contribuyó el \textit{pipeline} de
+    extracción.
+  \item \textbf{Acuerdo.} Las relaciones que ambos anotadores extrajeron con
+    el mismo tipo de acto se aceptaron sin deliberar (180 en el Pilot~1).
+  \item \textbf{Deliberación.} Los desacuerdos pasaron a un panel de tres
+    modelos —o4-mini, Claude Sonnet~4.6 y GPT-5.5— que emitió un veredicto
+    razonado con cita textual del artículo; una relación entró al gold con al
+    menos dos de tres votos (261 en el Pilot~1).
+\end{enumerate}
+Usar modelos más capaces que el extractor, y exigir acuerdo entre modelos de
+proveedores distintos, reduce el riesgo de que el gold reproduzca los errores
+del modelo evaluado. No lo elimina: los modelos de lenguaje pueden compartir
+sesgos, por lo que el gold no sustituye a una codificación humana (véase el
+cierre de este apéndice). El
+emparejamiento entre relaciones emitidas y del gold se realiza por par
+\emph{dirigido} de entidades unificadas, no por texto literal, y se restringe a
+relaciones entre individuos identificables.
+
+Se evalúan dos extracciones contra la misma referencia:
+\begin{enumerate}
+  \item[(A)] \textbf{Extracción heredada} —\texttt{gpt-4.1-mini}, proyecto
+    de origen—, que es la que produce las aristas analizadas en esta
+    tesis. Sus relaciones se recuperan del \textit{edgelist} original
+    emparejando cada artículo del gold por título y fecha (el emparejamiento
+    por cuerpo del texto da el mismo resultado).
+  \item[(B)] \textbf{Re-extracción} de los mismos 83 artículos con el
+    \textit{prompt} v3 de la tesis (Apéndice~\ref{app:prompt}), ejecutado
+    por subagentes de Claude; sirve de contraste para el \textit{prompt},
+    no para el extractor del corpus.
+\end{enumerate}
+
+\section{Resultados}
+
+La Tabla~\ref{tab:validacion} resume la validación de ambas extracciones y la
+Tabla~\ref{tab:confusion} detalla sus errores de polaridad.
+
+\begin{table}[htbp]
+\centering
+\caption[Validación contra el gold adjudicado por modelos de lenguaje]{Validación
+contra el gold adjudicado por modelos de lenguaje (Pilot~1). (A) es la extracción que usa la tesis; (B), la
+re-extracción con el \textit{prompt} v3. Entre corchetes, IC de Wilson al
+95\,\%; la cota de signo es la exacta unilateral al 95\,\% con cero
+inversiones. Los artículos cubiertos por (A) son 23; (B) cubre los 83, de
+modo que la comparación a igual base es la de las filas «base 83 artículos». Los 78 FP
+de (A), sobre sus 133 relaciones emitidas con y sin signo, son 22 no
+reconciliables con las entidades del gold y 56 reconciliados sin contraparte;
+no son las 56 relaciones con signo sin evaluar del texto, que se cuentan
+sobre las 102 relaciones con signo. Las variantes no dirigidas de (B) no se pudieron recalcular
+porque sus salidas no se conservaron.}
+\label{tab:validacion}
+\small
+\begin{tabular}{lcc}
+\toprule
+Métrica & (A) heredada & (B) \textit{prompt} v3 \\
+\midrule
+Artículos con relaciones emitidas      & 23 de 83 & 83 de 83 \\
+Relaciones emitidas (sin duplicados)   & 133 & --- \\
+Precisión, dirigido                    & 0{,}414 & 0{,}349 \\
+Precisión, no dirigido                 & 0{,}452--0{,}472 & n.d. \\
+Precisión sin FP no reconciliables     & 0{,}495 & 0{,}415 \\
+\textit{Recall}, base 83 artículos     & 0{,}201 & 0{,}376 \\
+\textit{Recall}, artículos cubiertos   & 0{,}440 & 0{,}376 \\
+\textit{Recall}, cubiertos, no dirigido & 0{,}488 & n.d. \\
+F1, base 83 artículos                  & 0{,}270 & 0{,}362 \\
+\textbf{Exactitud de polaridad} (3 clases) & \textbf{52/55 $=$ 0{,}945} & \textbf{92/103 $=$ 0{,}893} \\
+\quad IC de Wilson al 95\,\%           & [0{,}85; 0{,}98] & [0{,}82; 0{,}94] \\
+\textbf{Exactitud de signo} ($+/-$) & \textbf{46/46} (cota 6{,}3\,\%) & \textbf{83/83} (cota 3{,}5\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las cifras de (A) se recalcularon con tres variantes del emparejamiento
+(\texttt{validate\_\allowbreak inherited.py}): dirigido o no dirigido, y con los
+duplicados de un artículo resueltos por la última emisión, por mayoría o
+contados cada uno como unidad. Ninguna variante invierte un signo. La
+definición no dirigida, que corresponde a cómo la relación entra al grafo
+(\S\ref{sec:red}), convierte en aciertos cinco relaciones emitidas en
+la dirección contraria a la del gold, y lleva la precisión a 0,45--0,47 y el
+\textit{recall} en artículos cubiertos a 0,49.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrices de confusión de polaridad (gold $\rightarrow$ emitido) sobre
+los pares emparejados.}
+\label{tab:confusion}
+\begin{tabular}{l ccc c ccc}
+\toprule
+ & \multicolumn{3}{c}{(A) heredada, 55 pares} & & \multicolumn{3}{c}{(B) \textit{prompt} v3, 103 pares} \\
+\cmidrule{2-4}\cmidrule{6-8}
+gold $\downarrow$ / emitido $\rightarrow$ & $+$ & $-$ & neutral & & $+$ & $-$ & neutral \\
+\midrule
+positivo & 30 & 0  & 2 & & 48 & 0  & 5 \\
+negativo & 0  & 16 & 1 & & 0  & 35 & 5 \\
+neutral  & 0  & 0  & 6 & & 1  & 0  & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Interpretación}
+
+El resultado central es que \textbf{ninguna de las dos extracciones invierte el
+signo del conflicto}. En la extracción heredada —la que sostiene los resultados
+de la tesis— no hay una sola confusión entre apoyo y conflicto en los 46 pares
+con valencia definida en ambos lados; los tres errores de polaridad caen en la
+frontera con la clase \emph{neutral}. Con cero inversiones en 46 pares, la
+cota exacta unilateral al 95\,\% del error de signo de la extracción heredada
+es 6,3\,\% (la regla de tres, $3/n$, da 6,5\,\%); para el \textit{prompt} v3,
+con 83 pares, es 3,5\,\%. Las relaciones emparejadas son, por tanto, ruidosas
+en su \emph{cobertura} pero fiables en su \emph{signo}, que es la dimensión
+sobre la que operan las métricas estructurales.
+
+La cota no cubre todo lo que entra al grafo. De las 102 relaciones con signo
+(sin duplicados) que la extracción heredada emitió en la muestra, 46 se
+emparejaron con el gold y 56 (55\,\%) no tienen contraparte, de modo que su signo no se evaluó; entre
+ellas hay actores e instituciones fuera de las entidades del gold que sí entran
+como nodos. Además, la validación es por relación y artículo, mientras que las
+métricas usan el signo agregado por par y semestre.
+
+Tres límites acotan esta conclusión. Primero, la extracción heredada solo emitió
+relaciones en 23 de los 83 artículos (sobre todo en los estratos de textos
+largos y díadas centinela). No es posible distinguir si los 60 restantes no
+forman parte de su corpus o si el extractor no recuperó relaciones en ellos; por
+eso el \textit{recall} se informa sobre ambas bases y el de los artículos
+cubiertos no debe leerse como la cobertura del corpus completo. Sobre los 83
+artículos, el
+\textit{recall} de la extracción heredada es 0,20, por debajo del de la
+re-extracción (0,38). Segundo, la muestra de la extracción heredada es pequeña
+(55 pares emparejados). Tercero, el \textit{recall} en artículos cubiertos es
+modesto en ambas extracciones (0,44 y 0,38), y en la extracción heredada tiende
+a depender de la prominencia de los actores. Usando
+el tipo de actor del gold como indicador: el \textit{recall} es $0{,}52$ (43/83)
+en relaciones entre dos actores del \textit{roster} de élite, $0{,}33$ (12/36)
+cuando solo uno lo es, y $0$ en las 6 relaciones sin actores del
+\textit{roster}. La diferencia entre las dos primeras no es significativa con
+esta muestra (Fisher, $p = 0{,}07$), pero sugiere que la red sobrerrepresenta
+el conflicto entre élites establecidas, lo que podría afectar las métricas
+nodales de los actores menos prominentes aun con signos correctos.
+
+\section{Propagación del error a las cláusulas}
+
+Para medir cuánto mueven estos errores los resultados, se perturbó el corpus
+completo y se recalcularon $\mathrm{POL}_e$ con su \textit{null}, el acuerdo de bloque
+de Cl3, la concordancia de Cl4 y $\mathrm{Align}_T$ LTO
+(\texttt{analysis\_extraction\_error.py}; 20 réplicas por condición). Se
+probaron dos tipos de error. El primero invierte exactamente
+$\mathrm{round}(\varepsilon N)$ signos, con $\varepsilon \in \{0{,}02;\,
+0{,}065;\, 0{,}10\}$ (el valor central es la cota de la regla de tres), al
+azar o solo en interacciones con algún actor fuera del \textit{roster} de
+coaliciones (61\,\% del total). El segundo aplica otra vez la pérdida
+diferencial observada: conserva cada interacción con probabilidad 0,52 si ambos
+actores están en el \textit{roster} y 0,33 en otro caso. La condición base
+reproduce las medias del Capítulo~\ref{ch:resultados}; en $\mathrm{POL}_e$
+cuenta 24 semestres significativos y no 23 porque su \textit{null} usa 50
+permutaciones en vez de 200, y con ellas 2018-H1, que estaba en el límite
+($q = 0{,}052$), pasa el umbral.
+
+\begin{table}[htbp]
+\centering
+\caption[Propagación del error de extracción]{Propagación del error de
+extracción. Medias de 20 réplicas. «Sig.» cuenta los semestres (o temas) con $q$ de
+Benjamini--Hochberg $< 0{,}05$ (Cl3: transiciones con $p < 0{,}05$; Cl4: de 24
+evaluables, unos 21 con pérdida; $\mathrm{Align}_T$ LTO: de 15 temas). Acuerdo:
+acuerdo de bloque; Concord.: concordancia de Cl4. Brecha: $\mathrm{POL}_e$ menos la media de
+su \textit{null}.}
+\label{tab:propagacion}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{3}{c}{Cl1} & \multicolumn{2}{c}{Cl3} & \multicolumn{2}{c}{Cl4} & Cl2 \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-9}
+Condición & $\mathrm{POL}_e$ & Brecha & Sig./25 & Acuerdo & Sig./24 & Concord. & Sig. & $\mathrm{Align}_T$ (sig.) \\
+\midrule
+Base                         & 0{,}724 & 0{,}125 & 24   & 0{,}836 & 24   & 0{,}858 & 23   & 0{,}729 (15) \\
+Al azar, 2\,\%               & 0{,}723 & 0{,}123 & 22{,}5 & 0{,}833 & 24{,}0 & 0{,}849 & 21{,}3 & 0{,}727 (15) \\
+Al azar, 6{,}5\,\%           & 0{,}720 & 0{,}118 & 22{,}1 & 0{,}823 & 23{,}5 & 0{,}845 & 21{,}2 & 0{,}722 (15) \\
+Al azar, 10\,\%              & 0{,}713 & 0{,}110 & 21{,}0 & 0{,}812 & 23{,}5 & 0{,}841 & 20{,}9 & 0{,}717 (15) \\
+Fuera de \textit{roster}, 10\,\% & 0{,}714 & 0{,}112 & 21{,}6 & 0{,}820 & 23{,}4 & 0{,}842 & 20{,}9 & 0{,}721 (15) \\
+Pérdida 0{,}52/0{,}33          & 0{,}801 & 0{,}079 & 13{,}2 & 0{,}821 & 21{,}3 & 0{,}816 & 15{,}9 & 0{,}744 (14{,}5) \\
+Pérdida + fuera, 10\,\%      & 0{,}796 & 0{,}074 & 11{,}9 & 0{,}810 & 21{,}1 & 0{,}813 & 15{,}8 & 0{,}736 (14{,}3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La inversión de signos hasta el 10\,\% no cambia ninguna conclusión: los
+efectos son pequeños y monótonos, $\mathrm{Align}_T$ LTO sigue significativo en
+los 15 temas, y los semestres que pierden significancia en $\mathrm{POL}_e$ se
+concentran en 2014--2018, los de menos interacciones: con un 10\,\% de
+inversiones al azar fallan en al menos la mitad de las réplicas 2015-H1,
+2015-H2, 2016-H1 y 2018-H1, y con menos frecuencia 2014-H1 y 2017-H1. Dos de
+ellos (2015-H2 y 2016-H1) eran significativos con holgura en el análisis
+principal, de modo que el error de signo, si existe, sí resta potencia en los
+semestres chicos. Parte de esa pérdida es de resolución: el \textit{null} de estas réplicas usa
+50 permutaciones (200 en el análisis principal), con un $p$ mínimo de 0,0196
+antes de BH. Concentrar las inversiones fuera del \textit{roster} daña algo
+menos que repartirlas al azar, aunque esa protección es en parte mecánica,
+porque Cl4 se evalúa sobre actores del \textit{roster}, cuyas interacciones
+mutuas quedan intactas en ese modo. La pérdida de aristas sí cambia el conteo de
+semestres significativos: los \textit{snapshots} bajan a unos 148 nodos (289
+en la base), el \textit{null} de $\mathrm{POL}_e$ sube de 0,60 a 0,72 y la brecha cae a
+0,079, de modo que $\mathrm{POL}_e$ queda significativo en unos 13 de 25
+semestres, con las fallas concentradas en 2014--2018, 2019-H1 y 2020-H1. Es un
+problema de potencia, no de signo: la dirección de todas las cláusulas se
+mantiene.
+
+Como el gold fue adjudicado por modelos de lenguaje, una auditoría con
+codificación humana sobre un subconjunto —factible, pues el corpus del gold
+conserva el texto íntegro de los artículos— queda como refuerzo frente a la
+objeción de circularidad (\S\ref{sec:disc-limites}). El código y las cifras
+son reproducibles en \texttt{experiments/gold\_standard/} y
+\texttt{experiments/scripts/validation/}.

@@ -1,0 +1,201 @@
+\chapter{Derivaciones de las identidades estructurales}
+\label{app:derivaciones}
+
+% --------------------------------------------------------------------
+% Extracto formal de maths/derivaciones.md (fuente canónica).
+% Reúne las derivaciones que sostienen las métricas de los Cap. 2 y 3,
+% con la convención de conteo explícita para evitar ambigüedades de factor.
+% --------------------------------------------------------------------
+
+Este apéndice deriva las identidades estructurales que los
+Capítulos~\ref{ch:modelo} y \ref{ch:metodologia} usan, fijando de forma
+explícita la convención de conteo de aristas. Cada identidad es consistente con
+la implementación (paquete \texttt{tesis}, en \texttt{experiments/src/tesis/}).
+
+\section{Convención de conteo}
+\label{app:convencion}
+
+Las sumas sobre aristas recorren pares \emph{no ordenados} $(i,j)\in E$ con
+$i<j$: cada arista cuenta una vez (\textit{conteo simple}). En cambio, la forma
+cuadrática $\mathbf{x}^\top\mathbf{A}\mathbf{x}=\sum_{i,j}A_{ij}x_ix_j$ recorre pares
+ordenados y cuenta cada arista dos veces. De ahí el factor $\tfrac12$ que
+relaciona ambas.
+
+La asignación es $\mathbf{x}\in\{-1,0,+1\}^n$, con $x_i=0$ para los nodos
+neutrales. Sean $V_S=\{i:x_i\neq0\}$ los nodos asignados y
+$E_S=\{(i,j)\in E:\ i,j\in V_S\}$ las aristas entre ellos. Todo sumando
+$A_{ij}x_ix_j$ con un extremo neutral vale cero, así que las identidades de este
+apéndice se escriben sobre $E_S$. Sea $S$ el número de aristas de $E_S$
+\emph{satisfechas} ($A_{ij}x_ix_j=+1$) y $\Phi$ el de \emph{frustradas}
+($A_{ij}x_ix_j=-1$); entonces $|E_S|=S+\Phi$. Las aristas de $E\setminus E_S$
+no son ni lo uno ni lo otro. Sin neutrales, $E_S=E$.
+
+\section{Descomposición nodal de la polaridad}
+\label{app:nodal}
+
+\begin{definition}[Cohesión y frustración nodal]
+Para $v$ con $x_v\neq0$, sean
+$\mathrm{coh}(v)=d^+_{\mathrm{intra}}(v)+d^-_{\mathrm{inter}}(v)$ y
+$\mathrm{fru}(v)=d^-_{\mathrm{intra}}(v)+d^+_{\mathrm{inter}}(v)$.
+\end{definition}
+
+\begin{proposition}
+$\mathrm{pol}(v):=x_v(\mathbf{A}\mathbf{x})_v=\mathrm{coh}(v)-\mathrm{fru}(v)$.
+\end{proposition}
+
+\begin{proof}
+$x_v(\mathbf{A}\mathbf{x})_v=\sum_j A_{vj}\,x_vx_j$. Para cada vecino $j$ no neutral, el
+sumando $A_{vj}x_vx_j$ vale $+1$ si la arista es positiva intra-bloque
+($x_vx_j=+1,A_{vj}=+1$) o negativa inter-bloque ($x_vx_j=-1,A_{vj}=-1$), y vale
+$-1$ en los dos casos restantes. Los primeros suman $\mathrm{coh}(v)$; los
+segundos, $-\mathrm{fru}(v)$.
+\end{proof}
+
+\section{Polaridad total y el factor un medio}
+\label{app:factor}
+
+\begin{proposition}
+Con $\displaystyle\mathrm{Pol}(G,\mathbf{x})=\sum_{(i,j)\in E_S}A_{ij}x_ix_j=S-\Phi$,
+se cumple
+\begin{equation}
+\label{app:eq:pol}
+\mathbf{x}^\top\mathbf{A}\mathbf{x}=2\,\mathrm{Pol}(G,\mathbf{x})=\sum_v\mathrm{pol}(v).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$\sum_v\mathrm{pol}(v)=\sum_v\sum_j A_{vj}x_vx_j=\sum_{i,j}A_{ij}x_ix_j=\mathbf{x}^\top\mathbf{A}\mathbf{x}$.
+Los sumandos con un extremo neutral son nulos, y como la suma recorre pares
+ordenados, cada arista de $E_S$ aparece dos veces, luego
+$\mathbf{x}^\top\mathbf{A}\mathbf{x}=2\sum_{(i,j)\in E_S}A_{ij}x_ix_j=2\,\mathrm{Pol}$.
+\end{proof}
+
+\section{Equivalencia polaridad--frustración}
+\label{app:frustracion}
+
+\begin{proposition}
+$\displaystyle F(G,\mathbf{x})=\Phi=\frac{|E_S|-\mathrm{Pol}(G,\mathbf{x})}{2}=\tfrac12\sum_{v\in V_S}\mathrm{fru}(v).$
+\end{proposition}
+
+\begin{proof}
+De $\mathrm{Pol}=S-\Phi$ y $|E_S|=S+\Phi$ se sigue
+$|E_S|-\mathrm{Pol}=2\Phi$, luego $(|E_S|-\mathrm{Pol})/2=\Phi=F$. Por otra parte cada
+arista frustrada se cuenta en $\mathrm{fru}(\cdot)$ por sus dos extremos, de modo
+que $\sum_v\mathrm{fru}(v)=2\Phi$.
+\end{proof}
+
+\noindent Para $V_S$ fijo, maximizar $\mathrm{Pol}$ (o $\mathbf{x}^\top\mathbf{A}\mathbf{x}$) equivale así a
+minimizar $F$; si los neutrales también se eligen, $|E_S|$ varía con
+$\mathbf{x}$ y la equivalencia no vale. Es esta equivalencia, con $V_S$ fijo,
+la que conecta la detección de comunidades polarizadas con el
+\textit{correlation clustering} (Capítulo~\ref{ch:modelo}).
+
+\section{Pureza de alineación}
+\label{app:pnorm}
+
+\begin{proposition}
+Sea $p(i)=\mathrm{pol}(i)$ la contribución nodal y
+$g(i)=\mathrm{coh}(i)+\mathrm{fru}(i)$ el grado de implicación (aristas de $i$
+a nodos no neutrales; es el $g_i$ del Capítulo~\ref{ch:modelo}). Entonces
+$p_{\mathrm{norm}}(i)=p(i)/g(i)\in[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+$p(i)=\mathrm{coh}(i)-\mathrm{fru}(i)$ con $\mathrm{coh},\mathrm{fru}\ge0$, luego
+$|p(i)|\le\mathrm{coh}(i)+\mathrm{fru}(i)=g(i)$.
+\end{proof}
+
+\noindent Es la normalización que usa el Apéndice~\ref{app:nucleo}. Como
+$g(i)\le\deg(i)$, dividir por el grado total también daría un valor en
+$[-1,1]$, pero subestimaría la pureza de los actores con muchas aristas hacia
+neutrales, que no suman ni restan en $p(i)$.
+
+\section{Búsqueda local de PCD y condición de neutralidad}
+\label{app:pcd}
+
+Con $k=2$ y $\alpha=1$, el objetivo de PCD (ec.~\eqref{eq:pcd}) es
+$f(\mathbf{x})=\tfrac12\mathbf{x}^\top\mathbf{A}\mathbf{x}-\beta(|S_A|^2+|S_B|^2)$.
+La búsqueda local parte de una asignación aleatoria y, en cada paso, mueve un
+nodo al estado (bloque $A$, bloque $B$ o neutral) de mayor ganancia, hasta que
+ninguna ganancia es positiva (como máximo 50 pasadas por todos los nodos); se
+retiene la mejor de diez ejecuciones con inicializaciones distintas.
+
+\begin{proposition}
+Sea $i$ neutral, $M_{iA}=\sum_{j\in S_A}A_{ij}$, $M_{iB}=\sum_{j\in S_B}A_{ij}$
+y $\nu_i=M_{iA}-M_{iB}$. La ganancia de llevar $i$ al bloque $A$ es
+$G_A=\nu_i-\beta(2|S_A|+1)$, y la de llevarlo a $B$,
+$G_B=-\nu_i-\beta(2|S_B|+1)$.
+\end{proposition}
+
+\begin{proof}
+Al pasar $x_i$ de $0$ a $+1$, la forma cuadrática gana las aristas de $i$ hacia
+los no neutrales: $\tfrac12\Delta(\mathbf{x}^\top\mathbf{A}\mathbf{x})=
+\sum_j A_{ij}x_j=M_{iA}-M_{iB}=\nu_i$. La penalización cambia en
+$\beta\bigl((|S_A|+1)^2-|S_A|^2\bigr)=\beta(2|S_A|+1)$. El caso de $B$ es
+simétrico con $x_i=-1$.
+\end{proof}
+
+\begin{corollary}[Condición de neutralidad]
+En un óptimo local, $x_i=0$ implica $G_A\le0$ y $G_B\le0$, es decir,
+$-\beta(2|S_B|+1)\le\nu_i\le\beta(2|S_A|+1)$, y en particular
+$|\nu_i|\le\tau_t=\beta(2\max_m|S_m|+1)$ (ec.~\eqref{eq:neutral}).
+Como $|\nu_i|\le g_i$, todo nodo con $g_i\le\tau_t$ es compatible con la
+neutralidad cualquiera sea el signo de sus aristas; para los de
+$g_i>\tau_t$ ---la línea divisoria--- la neutralidad exige que sus aristas no
+favorezcan a ningún bloque por más de $\tau_t$.
+\end{corollary}
+
+\noindent La implementación verifica la condición en los 25 semestres: ningún
+neutral la viola.
+
+\section{Eje de clivaje y eigenvector dominante}
+\label{app:eigen}
+
+La relajación continua de $\max_{\mathbf{x}\in\{-1,+1\}^n}\mathbf{x}^\top\mathbf{A}\mathbf{x}$
+sobre $\|\mathbf{x}\|^2=n$ alcanza su óptimo en el eigenvector del mayor eigenvalor
+de la \emph{adyacencia} $\mathbf{A}$ (cociente de Rayleigh). Ese eigenvector codifica el eje
+de clivaje y es el que usa la métrica de estabilidad temporal
+(\S\ref{sec:met-temporal}).
+
+\begin{remark}
+La Laplaciana signada $L^{\pm}=D-\mathbf{A}$ es semidefinida positiva,
+$\mathbf{x}^\top L^{\pm}\mathbf{x}=\sum_{i<j}|A_{ij}|\,(x_i-\operatorname{sgn}(A_{ij})x_j)^2\ge0$.
+El eje de clivaje \emph{minimiza} esta forma; corresponde por tanto al eigenvalor
+\emph{mínimo} de $L^{\pm}$ (equivalente al máximo de $\mathbf{A}$ en el caso regular), no al
+máximo. Por eso la estabilidad se computa sobre el eigenvector dominante de $\mathbf{A}$.
+\end{remark}
+
+\begin{remark}[Localización y operador normalizado]
+El eigenvector dominante de $\mathbf{A}$ hereda la heterogeneidad de grados: en los
+semestres concentra más de la mitad de su norma en 3 a 10 actores (el inverso
+de la razón de participación equivale a 8,6 nodos en promedio, con un rango de 4 a 16). Su
+magnitud correlaciona $0{,}89$ con el eigenvector de Perron de $|\mathbf{A}|$; su signo,
+$0{,}35$. El operador normalizado $D^{-1/2}\mathbf{A}D^{-1/2}$ ($D_{ii}=\sum_j|A_{ij}|$)
+no corrige esto en redes ralas: toda componente balanceada (una díada o un
+árbol aislados) tiene eigenvalor exactamente $1$, la cota del espectro, y aun
+restringido a la componente gigante el vector se concentra en dos actores en
+11 de 25 semestres. Usado como control, su acuerdo de bloque medio es
+$0{,}80$ (frente a $0{,}84$ con $\mathbf{v}_1$), sin caída en 2019 ($0{,}85$
+y $0{,}95$).
+\end{remark}
+
+\section{Alineación temática}
+\label{app:alignt}
+
+Para el subgrafo $G_T$ del tema $T$ y la bipartición global $\mathbf{x}$,
+\begin{equation}
+\label{app:eq:alignt}
+\mathrm{Align}_T=\frac{N^+_{\mathrm{intra}}(G_T)+N^-_{\mathrm{inter}}(G_T)}{|E(G_T)|}\in[0,1],
+\end{equation}
+contando solo aristas con ambos extremos no neutrales. Es la fracción de aristas
+del tema que respetan el eje global. El valor agregado es el promedio simple
+sobre los temas. Bajo permutación de signos dentro de $G_T$ (topología y
+partición fijas), si $\pi$ es la fracción de aristas intra-bloque y $f^+$ la de
+aristas positivas, la esperanza es
+\[
+\mathbb{E}[\mathrm{Align}_T] = \pi f^+ + (1-\pi)(1-f^+),
+\]
+que vale $\tfrac12$ solo si $\pi = \tfrac12$ o $f^+ = \tfrac12$; por eso las
+medias nulas observadas van de $0{,}50$ a $0{,}68$ según el tema. Esta es
+la operacionalización empírica de la cláusula alineada (Cl2,
+Def.~\ref{def:clivaje-df4}).

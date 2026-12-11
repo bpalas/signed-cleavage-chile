@@ -1,0 +1,145 @@
+actor,degree,p_norm,p_obs,block,core_score,rol_plano
+adriana muñoz,10,0.5555555555555556,5.0,1,1.3321640404435393,marginal
+alejandro navarro,14,0.8333333333333334,10.0,1,2.2567085009185086,nucleo_organizador
+carolina goic,30,0.38461538461538464,10.0,-1,1.320764309417364,disputado
+franco parisi,23,0.25,4.0,-1,0.7945134575869864,disputado
+guido girardi,19,0.42857142857142855,6.0,1,1.2838852600945674,disputado
+iván moreira,14,0.38461538461538464,5.0,-1,1.0415577696546963,disputado
+pedro araya,30,0.44,11.0,1,1.5109543699734644,disputado
+sebastián piñera,132,0.7346938775510204,72.0,-1,3.5929095635914927,nucleo_organizador
+ximena rincón,36,0.21428571428571427,6.0,1,0.7737681241380481,disputado
+yasna provoste,125,0.7052631578947368,67.0,1,3.410851450165779,nucleo_organizador
+irací hassler,11,1.0,8.0,1,2.4849066497880004,nucleo_organizador
+josé antonio kast,155,0.6739130434782609,62.0,-1,3.403163830972514,nucleo_organizador
+alfonso de urresti,18,0.875,14.0,1,2.576384106770635,nucleo_organizador
+alejandra sepúlveda,16,0.8571428571428571,12.0,1,2.428468580619614,nucleo_organizador
+bernardo berger,12,0.45454545454545453,5.0,-1,1.1658860715734258,disputado
+francisco eguiguren,5,0.6,3.0,-1,1.0750556815368328,marginal
+gabriel boric,235,0.7122302158273381,99.0,1,3.891506105737665,nucleo_organizador
+giorgio jackson,35,0.8787878787878788,29.0,1,3.149153006522036,nucleo_organizador
+juan josé ossa,21,0.8,16.0,-1,2.472833962686653,nucleo_organizador
+marcos ilabaca,27,0.5384615384615384,14.0,1,1.7942639670174174,disputado
+michelle bachelet,21,0.8947368421052632,17.0,1,2.765669563531125,nucleo_organizador
+patricio melero,8,1.0,8.0,-1,2.1972245773362196,periferia_leal
+rodrigo cerda,34,0.7857142857142857,22.0,-1,2.793487762598825,nucleo_organizador
+sebastián sichel,135,0.42857142857142855,36.0,-1,2.105423522458308,disputado
+tomás hirsch,18,1.0,16.0,1,2.9444389791664403,nucleo_organizador
+javier macaya,21,0.75,12.0,-1,2.318281840018737,nucleo_organizador
+maya fernández,13,0.3333333333333333,4.0,1,0.8796857765384194,disputado
+alejandro guillier,8,0.75,6.0,1,1.6479184330021646,periferia_leal
+juan francisco galli,19,1.0,18.0,-1,2.995732273553991,nucleo_organizador
+lucas palacios,7,1.0,6.0,-1,2.0794415416798357,periferia_leal
+marco enríquez-ominami,19,0.14285714285714285,2.0,-1,0.4279617533648558,disputado
+felipe kast,10,0.6,6.0,-1,1.4387371636790223,marginal
+francisco chahuán,36,0.3793103448275862,11.0,-1,1.3696585185891885,disputado
+gloria hutt,7,0.7142857142857143,5.0,-1,1.4853153869141684,periferia_leal
+sergio rojas,8,1.0,6.0,1,2.1972245773362196,periferia_leal
+carlos montes,17,0.4666666666666667,7.0,1,1.3488401536848769,disputado
+diego paulsen,13,0.6666666666666666,8.0,-1,1.7593715530768388,nucleo_organizador
+juan ignacio latorre,13,1.0,13.0,1,2.6390573296152584,nucleo_organizador
+karol cariola,31,0.7333333333333333,22.0,1,2.5415396620531325,nucleo_organizador
+luz ebensperger,11,0.8,8.0,-1,1.9879253198304003,nucleo_organizador
+mario marcel,16,0.7142857142857143,10.0,-1,2.0237238171830114,nucleo_organizador
+rodrigo galilea,12,0.6363636363636364,7.0,-1,1.632240500202796,disputado
+isabel allende,18,0.7142857142857143,10.0,1,2.1031706994046004,nucleo_organizador
+macarena santelices,9,0.6666666666666666,4.0,-1,1.5350567286626973,periferia_leal
+camila vallejo,19,1.0,18.0,1,2.995732273553991,nucleo_organizador
+tucapel jiménez,6,1.0,4.0,1,1.9459101490553132,periferia_leal
+paula narváez,25,0.5294117647058824,9.0,1,1.7248746377760789,disputado
+andrés allamand,6,0.6666666666666666,4.0,1,1.297273432703542,periferia_leal
+andrés longton,6,0.6666666666666666,4.0,-1,1.297273432703542,periferia_leal
+joaquín lavín,20,0.7647058823529411,13.0,-1,2.3281642170826173,nucleo_organizador
+mario desbordes,32,0.30434782608695654,7.0,-1,1.064154475228929,disputado
+pablo longueira,6,0.6666666666666666,4.0,-1,1.297273432703542,periferia_leal
+andrés celis,5,0.6,3.0,1,1.0750556815368328,marginal
+johannes kaiser,21,0.47368421052631576,9.0,-1,1.4641780042223602,disputado
+raúl figueroa,46,0.696969696969697,23.0,-1,2.6834362072524653,nucleo_organizador
+jorge sabag,12,0.45454545454545453,5.0,1,1.1658860715734258,disputado
+andrés molina,7,0.7142857142857143,5.0,-1,1.4853153869141684,periferia_leal
+jaime mañalich,9,1.0,9.0,-1,2.302585092994046,periferia_leal
+matías walker,18,0.4117647058823529,7.0,1,1.2124160502450048,disputado
+maite orsini,15,0.8181818181818182,9.0,1,2.268481681832548,nucleo_organizador
+josé miguel insulza,12,0.6363636363636364,7.0,1,1.632240500202796,disputado
+beatriz sánchez,6,0.5,2.0,1,0.9729550745276566,marginal
+daniel jadue,29,0.16666666666666666,4.0,1,0.5668662302770259,disputado
+camila flores,10,0.2,2.0,-1,0.47957905455967414,marginal
+gonzalo fuenzalida,10,0.4,4.0,-1,0.9591581091193483,marginal
+gonzalo winter,15,0.8571428571428571,12.0,1,2.3765046190626693,nucleo_organizador
+jorge durán,17,0.625,10.0,1,1.806482348685103,disputado
+paulina núñez,14,0.8461538461538461,11.0,1,2.2914270932403316,nucleo_organizador
+raúl soto,11,0.6363636363636364,7.0,1,1.5813042316832728,disputado
+tomás fuentes,13,0.2727272727272727,3.0,1,0.7197429080768886,disputado
+jaime bassa,13,0.8,8.0,1,2.111245863692207,nucleo_organizador
+rodrigo delgado,21,0.8571428571428571,12.0,-1,2.6494649600214135,nucleo_organizador
+guillermo teillier,13,0.8,8.0,1,2.111245863692207,nucleo_organizador
+juan andrés lagos,6,0.6,3.0,-1,1.167546089433188,marginal
+marcos barraza,10,0.5,4.0,1,1.1989476363991853,marginal
+jaime naranjo,27,0.8518518518518519,23.0,1,2.8385445827418403,nucleo_organizador
+camila rojas,15,0.8666666666666667,13.0,1,2.402910225941144,nucleo_organizador
+cristina girardi,12,1.0,9.0,1,2.5649493574615367,nucleo_organizador
+gael yeomans,6,1.0,6.0,1,1.9459101490553132,periferia_leal
+jaime bellolio,23,0.9090909090909091,20.0,-1,2.8891398457708597,nucleo_organizador
+joanna pérez,11,0.7777777777777778,7.0,-1,1.9327051720573336,nucleo_organizador
+jorge ramírez,7,1.0,6.0,-1,2.0794415416798357,periferia_leal
+juan manuel fuenzalida,6,0.3333333333333333,2.0,-1,0.648636716351771,marginal
+karina oliva,17,0.5,8.0,-1,1.4451858789480823,disputado
+marisela santibáñez,7,1.0,7.0,1,2.0794415416798357,periferia_leal
+miguel crispi,11,0.8181818181818182,9.0,1,2.033105440735637,nucleo_organizador
+carmen hertz,11,1.0,9.0,1,2.4849066497880004,nucleo_organizador
+daniel núñez,11,0.8,8.0,1,1.9879253198304003,nucleo_organizador
+juan antonio coloma,26,0.7391304347826086,17.0,-1,2.43605333574233,nucleo_organizador
+rabindranath quinteros,6,0.6,3.0,1,1.167546089433188,marginal
+manuel josé ossandón,23,0.5789473684210527,11.0,1,1.8399259017803897,disputado
+iván flores,8,0.7142857142857143,5.0,1,1.5694461266687283,periferia_leal
+pamela jiles,37,0.21212121212121213,7.0,1,0.771609185396506,disputado
+francisco huenchumilla,16,0.8571428571428571,12.0,1,2.428468580619614,nucleo_organizador
+gabriel ascencio,10,1.0,9.0,1,2.3978952727983707,periferia_leal
+diego schalper,21,0.42857142857142855,9.0,-1,1.3247324800107068,disputado
+enrique paris,9,0.5,4.0,-1,1.151292546497023,marginal
+gabriel silber,18,0.8823529411764706,15.0,1,2.5980343933821533,nucleo_organizador
+marcelo díaz,16,0.375,6.0,1,1.0624550040210812,disputado
+mariana aylwin,5,0.6,3.0,-1,1.0750556815368328,marginal
+catalina pérez,6,0.6666666666666666,4.0,1,1.297273432703542,periferia_leal
+marcela sandoval,8,1.0,7.0,1,2.1972245773362196,periferia_leal
+claudia mix,6,1.0,5.0,1,1.9459101490553132,periferia_leal
+claudio orrego,5,1.0,5.0,1,1.791759469228055,periferia_leal
+ricardo celis,6,0.6,3.0,1,1.167546089433188,marginal
+elisa loncon,17,1.0,9.0,1,2.8903717578961645,nucleo_organizador
+hernán larraín,7,0.6666666666666666,4.0,-1,1.3862943611198904,periferia_leal
+cristián labbé,6,0.3333333333333333,2.0,-1,0.648636716351771,marginal
+cristián monckeberg,10,0.3333333333333333,3.0,-1,0.7992984242661235,marginal
+izkia siches,18,0.625,10.0,1,1.8402743619790252,disputado
+daniel verdessi,5,0.6,3.0,1,1.0750556815368328,marginal
+servicio electoral,5,1.0,3.0,-1,1.791759469228055,periferia_leal
+diego ibáñez,7,0.6666666666666666,4.0,1,1.3862943611198904,periferia_leal
+guillermo ramírez,11,0.6363636363636364,7.0,-1,1.5813042316832728,disputado
+emilia schneider,6,1.0,4.0,1,1.9459101490553132,periferia_leal
+juan luis castro,5,1.0,5.0,1,1.791759469228055,periferia_leal
+paula daza,12,0.8333333333333334,10.0,-1,2.137457797884614,nucleo_organizador
+esteban velásquez,5,1.0,5.0,1,1.791759469228055,periferia_leal
+jaime mulet,5,0.5,2.0,1,0.8958797346140275,marginal
+ignacio briones,12,0.3333333333333333,3.0,1,0.8549831191538455,disputado
+maría josé hoffmann,7,1.0,5.0,-1,2.0794415416798357,periferia_leal
+fabiola campillai,5,1.0,5.0,1,1.791759469228055,periferia_leal
+fernando atria,5,0.5,2.0,1,0.8958797346140275,marginal
+francesca muñoz,5,0.6,3.0,-1,1.0750556815368328,marginal
+josé garcía ruminot,6,0.6,3.0,-1,1.167546089433188,marginal
+karla rubilar,5,0.6,3.0,-1,1.0750556815368328,marginal
+leonidas romero,10,0.25,2.0,-1,0.5994738181995927,marginal
+luciano cruz-coke,14,0.6923076923076923,9.0,-1,1.874803985378453,nucleo_organizador
+miguel mellado,9,0.5555555555555556,5.0,-1,1.2792139405522478,marginal
+rodrigo caramori,6,0.6,3.0,-1,1.167546089433188,marginal
+jean pierre matus,6,0.6666666666666666,4.0,-1,1.297273432703542,periferia_leal
+miguel ángel calisto,7,0.42857142857142855,3.0,-1,0.891189232148501,marginal
+gonzalo de la carrera,7,0.3333333333333333,2.0,-1,0.6931471805599452,marginal
+gustavo sanhueza,6,1.0,5.0,-1,1.9459101490553132,periferia_leal
+jorge alessandri,20,0.7,14.0,-1,2.131165706406396,nucleo_organizador
+katherine martorell,6,0.6666666666666666,4.0,-1,1.297273432703542,periferia_leal
+leonardo soto,11,0.45454545454545453,5.0,1,1.1295030226309093,disputado
+manuel monsalve,6,0.6,3.0,1,1.167546089433188,marginal
+pablo vidal,6,1.0,6.0,1,1.9459101490553132,periferia_leal
+pepe auth,7,0.42857142857142855,3.0,1,0.891189232148501,marginal
+rojo edwards,6,0.3333333333333333,2.0,-1,0.648636716351771,marginal
+sebastián depolo,7,0.42857142857142855,3.0,1,0.891189232148501,marginal
+sebastián torrealba,5,1.0,5.0,-1,1.791759469228055,periferia_leal
+gastón saavedra,6,0.6,3.0,1,1.167546089433188,marginal

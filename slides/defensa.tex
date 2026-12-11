@@ -1,0 +1,807 @@
+% =====================================================================
+% Diapositivas de defensa (11 dic 2026: arco reordenado para la defensa).
+% Compilar desde slides/:  pdflatex defensa && pdflatex defensa
+% Figuras: se leen desde ../thesis/Figures/ (no se duplican).
+% Cifras: las del manuscrito en main (thesis/Chapters y Apéndices) y
+% experiments/results/. La figura de apertura usa
+% experiments/results/analysis_scalar_indices.csv (lambda_max y P_eig).
+% Notas del presentador: \note{} (activar con \setbeameroption{show notes}).
+% Duración objetivo: 25 min para las 14 diapositivas de contenido.
+% =====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[spanish,es-noquoting,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{booktabs,array}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{../thesis/Figures/}}
+
+\usetheme{default}
+\definecolor{acento}{HTML}{2a78d6}
+\definecolor{tenue}{HTML}{52514e}
+\definecolor{fondo}{HTML}{eef4fc}
+\definecolor{alerta}{HTML}{b3261e}
+\definecolor{positivo}{HTML}{1e8a5a}
+\setbeamercolor{frametitle}{fg=acento}
+\setbeamercolor{title}{fg=acento}
+\setbeamercolor{structure}{fg=acento}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\small$\bullet$}
+\setbeamertemplate{footline}{\hfill{\color{tenue}\scriptsize\insertframenumber/\inserttotalframenumber}\hspace{1em}\vspace{0.6em}}
+\setbeamercolor{bloque}{bg=fondo,fg=black}
+\newcommand{\clave}[1]{\begin{beamercolorbox}[sep=6pt,rounded=true]{bloque}#1\end{beamercolorbox}}
+\newcommand{\nulo}{\textit{null}}
+
+\title{Formalización del clivaje en redes signadas}
+\subtitle{Una capa analítica espectral para medir la polarización política\\(Chile, 2014--2026)}
+\author{Benjamín Palacios Santana}
+\institute{Magíster en Data Science · Universidad Adolfo Ibáñez\\
+Supervisores: Martín Ríos-Wilson, Naim Bro}
+\date{Defensa de tesis}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 1. Motivación: de conflicto a clivaje, y por qué importa
+\begin{frame}{Cuando los conflictos se alinean en un solo eje, el conflicto se vuelve estructura}
+  \begin{center}
+  \begin{tikzpicture}[
+      paso/.style={draw=acento, rounded corners=3pt, fill=fondo, thick,
+        text width=3.7cm, minimum height=2.1cm, align=center, inner sep=5pt},
+      flecha/.style={-{Stealth[length=3mm]}, thick, tenue}]
+    \node[paso] (a) {\textbf{Conflictos cruzados}\\[3pt]
+      \footnotesize quien discrepa en un tema coincide en otro: el conflicto se modera};
+    \node[paso, right=0.8cm of a] (b) {\textbf{Polarización}\\[3pt]
+      \footnotesize los temas se alinean en un eje: el bando predice la posición en todo};
+    \node[paso, right=0.8cm of b, draw=alerta] (c) {\textbf{\color{alerta}Clivaje}\\[3pt]
+      \footnotesize además el eje persiste y se ancla en organizaciones
+      (Lipset y Rokkan)};
+    \draw[flecha] (a) -- (b);
+    \draw[flecha] (b) -- (c);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.2em}
+  \begin{itemize}
+    \item La distinción importa: la polarización sostenida se asocia a la
+      \textbf{erosión de la democracia} (Arbatli y Rosenberg, 2021). Un eje
+      estable que organiza la competencia no es lo mismo que un conflicto que
+      se intensifica.
+    \item Chile 2014--2026, con el \textbf{estallido social de 2019} al medio:
+      ¿un conflicto que se reordena, o un eje que se mantiene?
+  \end{itemize}
+  \vspace{0.2em}
+  \clave{Para responderlo hay que poder \textbf{distinguir} un clivaje de una
+  polarización pasajera con datos.}
+  \note{Partir por el fenómeno, no por el instrumento. La escalera es la
+  intuición de Lipset y Rokkan; la diapositiva de las cláusulas la vuelve
+  contrastable.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 2. Gancho: el mismo índice, dos conclusiones opuestas
+\begin{frame}{Un índice escalar no lo distingue: sube o baja según cómo se normalice}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{Índice espectral en bruto} ($\lambda_{\max}$)
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ymin=5, ymax=21,
+          xtick={0,4,8,12,16,20,24},
+          xticklabels={2014,2016,2018,2020,2022,2024,2026},
+          tick label style={font=\scriptsize}, axis lines=left,
+          enlarge x limits=0.03]
+          \draw[tenue, dotted, thick] (axis cs:11,5) -- (axis cs:11,21);
+          \addplot[alerta, thick, mark=*, mark size=1.2pt] coordinates {
+            (0,7.92) (1,7.67) (2,7.86) (3,10.29) (4,10.96) (5,12.42) (6,10.90)
+            (7,13.57) (8,10.13) (9,12.36) (10,11.98) (11,13.96) (12,13.33)
+            (13,19.00) (14,15.60) (15,19.18) (16,18.34) (17,18.25) (18,17.09)
+            (19,16.63) (20,15.77) (21,15.25) (22,15.73) (23,17.66) (24,15.44)};
+        \end{axis}
+      \end{tikzpicture}\\
+      {\small\color{alerta}\textbf{sube}} {\scriptsize ($\rho = 0{,}79$ con el tiempo)}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\small\textbf{El mismo índice por nodo} ($\lambda_{\max}/n$)
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ymin=0.03, ymax=0.095,
+          xtick={0,4,8,12,16,20,24},
+          xticklabels={2014,2016,2018,2020,2022,2024,2026},
+          tick label style={font=\scriptsize}, axis lines=left,
+          enlarge x limits=0.03,
+          yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+          \draw[tenue, dotted, thick] (axis cs:11,0.03) -- (axis cs:11,0.095);
+          \addplot[acento, thick, mark=*, mark size=1.2pt] coordinates {
+            (0,0.0890) (1,0.0767) (2,0.0735) (3,0.0605) (4,0.0475) (5,0.0439)
+            (6,0.0433) (7,0.0463) (8,0.0554) (9,0.0503) (10,0.0516) (11,0.0543)
+            (12,0.0529) (13,0.0564) (14,0.0450) (15,0.0381) (16,0.0457)
+            (17,0.0495) (18,0.0470) (19,0.0585) (20,0.0443) (21,0.0458)
+            (22,0.0399) (23,0.0340) (24,0.0462)};
+        \end{axis}
+      \end{tikzpicture}\\
+      {\small\color{acento}\textbf{baja}} {\scriptsize ($\rho = -0{,}56$)}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \centering\footnotesize\color{tenue} Índice de Guo et al.\ (2026) sobre las
+  25 redes semestrales de esta tesis. Línea punteada: estallido social
+  (oct.\ 2019). El valor en bruto correlaciona $r = 0{,}90$ con el número de
+  aristas: mide sobre todo el \textbf{volumen de la cobertura}.
+  \note{Abrir con la paradoja: mismo índice, mismos datos, conclusiones
+  opuestas. Un escalar no distingue conflicto de cobertura. Esa es la razón de
+  la tesis.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 3. Pregunta
+\begin{frame}{En vez de un número: cuál es el eje, quién está a cada lado y qué ordena}
+  \begin{itemize}
+    \item Lo que falta no es otro índice, sino una \textbf{definición} de
+      clivaje que se pueda contrastar con datos, propiedad por propiedad.
+    \item La prensa registra \textbf{quién apoya y quién ataca a quién}. Una
+      red con signo ($+$ apoyo, $-$ conflicto) conserva esa polaridad, que los
+      \textit{embeddings} de texto descartan.
+    \item Con el eje, los lados y los temas a la vista, se puede ver si el
+      estallido \textbf{reordenó} el conflicto de élite o lo dejó en su lugar.
+  \end{itemize}
+  \vspace{0.5em}
+  \clave{\textbf{Pregunta.} ¿Tiene el conflicto de la élite política chilena
+  2014--2026 la estructura de un \textbf{clivaje}? Y si la tiene, ¿quiénes
+  quedan en la \textbf{línea} que divide sus bloques?}
+  \note{Si preguntan por qué no ideal points: requieren votaciones y cubren
+  solo legisladores (respaldo).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 4. DF4 + hipótesis
+\begin{frame}{Un clivaje son cuatro propiedades contrastables, cada una contra su propio \nulo}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}llp{0.40\textwidth}l@{}}
+    \toprule
+    & Cláusula & Se cumple si la división\ldots & Hipótesis \\
+    \midrule
+    Cl1 & \textbf{Antagónica} & es menos frustrada que la que el mismo
+      detector halla en ruido & H1 \\
+    Cl3 & \textbf{Persistente} & conserva sus lados entre semestres & H1 \\
+    Cl4 & \textbf{Anclada} & coincide con los bloques políticos & H1 \\
+    Cl2 & \textbf{Alineada} & estimada sin un tema, ordena ese tema & H2 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{Gradual}: solo Cl1 = polarización; Cl1--Cl3 = clivaje; las
+      cuatro = \textbf{clivaje anclado entre élites}. El sentido pleno exige
+      además una base social, que una red de élite no observa.
+    \item Sin umbral fijado de antemano: se reporta cuántos semestres o temas
+      superan su \nulo{} con $q < 0{,}05$.
+  \end{itemize}
+  \note{Frustración = aristas que contradicen la división: apoyo entre bloques
+  o conflicto dentro de un bloque.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 5. Datos
+\begin{frame}{De 64.000 noticias a 25 redes de quién apoya y quién ataca a quién}
+  \centering
+  \begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\footnotesize},
+    caja/.style={draw=acento, rounded corners=3pt, fill=fondo, minimum height=1.1cm,
+    text width=2.3cm, align=center}, flecha/.style={-{Stealth}, thick, tenue}]
+    \node[caja] (a) {$\approx$64.000 artículos\\2014--2026\\sin filtro de tema};
+    \node[caja, right=of a] (b) {Extracción LLM\\\texttt{gpt-4.1-mini}\\(Bro et al.\ 2025)};
+    \node[caja, right=of b] (c) {284.962\\interacciones\\entre élites};
+    \node[caja, right=of c] (d) {25 redes\\semestrales\\145--1.690 aristas};
+    \draw[flecha] (a)--(b); \draw[flecha] (b)--(c); \draw[flecha] (c)--(d);
+  \end{tikzpicture}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \textbf{Una interacción extraída} (15 may.\ 2019): Carlos Montes
+      $\to$ Sebastián Piñera, \textcolor{alerta}{\textbf{negativa}}, tema
+      «nombramiento Corte Suprema».
+    \item Arista = par con $\geq 3$ interacciones en el semestre, con el signo
+      dominante.
+    \item \textbf{Signo fiable, cobertura parcial}: 94,5\,\% de polaridad
+      correcta y \textbf{ninguna inversión} frente a un \textit{gold}
+      adjudicado por otros modelos; \textit{recall} $0{,}44$ en artículos
+      cubiertos.
+  \end{itemize}
+  \note{Corpus y extracción vienen del proyecto del que soy coautor (método de
+  Bro et al. 2025). El prompt v3 de la tesis se usó solo para re-extraer la
+  muestra de validación. Lo propio de la tesis empieza en la red.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 6. Modelo en intuición
+\begin{frame}{PCD separa dos bloques y deja neutrales; los neutrales con volumen forman la línea}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95, every node/.style={circle, inner sep=0pt,
+          minimum size=0.32cm}]
+        \node[fill=acento] (a1) at (0,1.6) {}; \node[fill=acento] (a2) at (-0.7,0.6) {};
+        \node[fill=acento] (a3) at (0.5,0.2) {}; \node[fill=acento] (a4) at (-0.2,-0.8) {};
+        \node[fill=alerta] (b1) at (4.6,1.6) {}; \node[fill=alerta] (b2) at (5.3,0.6) {};
+        \node[fill=alerta] (b3) at (4.1,0.2) {}; \node[fill=alerta] (b4) at (4.8,-0.8) {};
+        \node[fill=tenue!50] (n1) at (2.3,0.9) {}; \node[fill=tenue!20] (n2) at (2.3,-1.4) {};
+        \foreach \u/\v in {a1/a2,a1/a3,a2/a4,a3/a4,b1/b2,b1/b3,b2/b4,b3/b4}
+          \draw[positivo, thick] (\u)--(\v);
+        \foreach \u/\v in {a1/b1,a3/b3,a4/b4}
+          \draw[alerta, thick, dashed] (\u)--(\v);
+        \draw[alerta, thick, dashed] (n1)--(a1); \draw[alerta, thick, dashed] (n1)--(a3);
+        \draw[alerta, thick, dashed] (n1)--(b1); \draw[alerta, thick, dashed] (n1)--(b3);
+        \draw[positivo, thick] (n2)--(a4);
+        \node[draw=none, font=\scriptsize, text=acento] at (-0.2,2.2) {bloque A};
+        \node[draw=none, font=\scriptsize, text=alerta] at (4.8,2.2) {bloque B};
+        \node[draw=none, font=\scriptsize, align=center] at (2.3,1.55) {línea\\divisoria};
+        \node[draw=none, font=\scriptsize, text=tenue] at (2.3,-1.85) {periferia};
+      \end{tikzpicture}\\[0.2em]
+      {\scriptsize\color{tenue} Esquema ilustrativo. Verde: apoyo; rojo
+      punteado: conflicto.}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{PCD} (Bonchi et al.\ 2019): busca dos bloques con apoyo
+          dentro y conflicto entre; un actor que no encaja queda
+          \textbf{neutral}.
+        \item Un neutral lo es por \textbf{posición}, y no por falta de datos,
+          si tiene suficientes relaciones con los bloques ($g_i > \tau_t$) y
+          aun así no se alinea.
+        \item Esos actores forman la \textbf{línea divisoria} $L_t$.
+        \item El eigenvector dominante da a cada actor una posición continua en
+          el eje; coincide en el lado con PCD en el 90\,\% de los actores.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{La forma cuadrática, la condición exacta y tau_t están en respaldo.
+  No entrar en fórmulas salvo que pregunten.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 7. Cl1
+\begin{frame}{La división es más antagónica que la que el detector encuentra en ruido: 23 de 25 semestres}
+  \textbf{Por qué este \nulo.} PCD encuentra bloques ``limpios'' incluso en una
+  red sin estructura. Por eso se compara con \textbf{el mismo detector} sobre
+  la red con los signos permutados (200 réplicas por semestre).
+  \vspace{0.4em}
+  \begin{center}
+  \begin{tabular}{lrrr}
+    \toprule
+    & Observado & \textit{Null} & Semestres con $q<0{,}05$ \\
+    \midrule
+    $\mathrm{POL}_e$ (polarización por arista) & 0{,}72 & 0{,}60 & \textbf{23/25} \\
+    $\mathrm{CC}^-$ (conflicto entre bloques)  & 0{,}93 & 0{,}88 & 20/25 \\
+    $\mathrm{CC}^+$ (apoyo dentro del bloque)  & 0{,}76 & 0{,}70 & 18/25 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Fallan 2015-H1 (red chica) y 2018-H1 ($q = 0{,}052$).
+    \item No es un artefacto de PCD: con otro \nulo{} (recableado que conserva
+      los grados de cada actor), 24/25; y otros tres detectores coinciden en el
+      lado de los más implicados en el 97--100\,\%.
+  \end{itemize}
+  \note{q: p-valor corregido por Benjamini-Hochberg sobre los 25 semestres.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 8. Cl3
+\begin{frame}{Los bandos se conservan entre semestres, y el estallido no los reorientó de forma detectable}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\textwidth]{fig4_estabilidad.png}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \small
+      \begin{itemize}
+        \item El \textbf{84\,\%} de los actores más implicados conserva su
+          lado (56\,\% al azar): \textbf{24/24} transiciones.
+        \item Se atenúa con el horizonte: $0{,}74$ a dos años, $0{,}68$ a
+          cuatro.
+        \item \textbf{Estallido}: acuerdo $0{,}78$ y $0{,}83$, dentro del
+          rango habitual. El test solo detectaría caídas $> 0{,}10$
+          ($0{,}14$ con potencia de 80\,\%): ausencia de evidencia.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{El mínimo es 2016-17 (acuerdo 0,75), antes de una presidencial. En
+  2021 y 2025 cae r pero el acuerdo se mantiene: cambia quién es central, no
+  de qué lado está.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 9. Cl4
+\begin{frame}{Sin usar etiquetas, los bloques coinciden con izquierda y derecha en el 86\,\% de los actores}
+  \begin{itemize}
+    \item La bipartición se construye \textbf{solo con los signos}. Después se
+      compara con el bloque político de 145 actores recurrentes.
+  \end{itemize}
+  \vspace{0.2em}
+  \begin{center}
+  \begin{tabular}{lrr}
+    \toprule
+    & Concordancia & Azar \\
+    \midrule
+    Todos los actores etiquetados    & \textbf{0{,}86} [0{,}82; 0{,}89] & 0{,}56 \\
+    Solo etiquetas de confianza alta & 0{,}86 & --- \\
+    DC leal contada como centroizquierda & 0{,}84 & 0{,}56 \\
+    Promedio en 30 semillas de PCD   & 0{,}85 [0{,}83; 0{,}86] & --- \\
+    \midrule
+    Semestres con $p < 0{,}05$       & \multicolumn{2}{c}{\textbf{23 de 24}} (falla 2016-H1) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.2em}
+  \small\color{tenue} Etiquetas por trayectoria pública, revisadas con
+  asistencia de un LLM; no contrastadas con registros oficiales de militancia.
+  \note{Decirlo antes de que lo pregunten: las etiquetas no son una fuente
+  externa independiente. El resultado no depende de la regla DC ni de la
+  semilla.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 10. Cl2
+\begin{frame}{Estimado sin un tema, el eje ordena ese tema: 15 de 15 macro-temas}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\textwidth]{fig3_align_t.png}\\[-0.2em]
+      {\scriptsize\color{tenue} Barras: partición global; rombos: eje estimado
+      sin ningún par de actores del tema.}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      $\mathrm{Align}_T$ = fracción de aristas del tema que respetan el eje
+      (apoyo dentro, conflicto entre).
+      \begin{itemize}
+        \item Eje estimado \textbf{sin} el tema: $0{,}73$ vs.\ $0{,}54$ al
+          azar; \textbf{15/15} con $q < 0{,}01$.
+        \item Usar el tema para estimar el eje infla solo $0{,}02$.
+        \item Variante más estricta: $0{,}72$, 15/15.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Si preguntan por el mapeo de temas: palabras clave, 36 por ciento de
+  las interacciones, sin anotación humana (respaldo).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 11. Gradación
+\begin{frame}{Donde los bloques cooperan, el eje ordena menos}
+  \begin{itemize}
+    \item \textbf{Sobre el promedio}: derechos humanos y memoria ($0{,}87$)
+      ---el sustrato democracia/autoritarismo.
+    \item \textbf{Bajo el promedio}, aunque sobre el azar: política de
+      partidos ($0{,}64$), pensiones ($0{,}68$), campaña ($0{,}70$), proceso
+      constituyente ($0{,}71$).
+  \end{itemize}
+  \vspace{0.4em}
+  \clave{La desalineación no viene de peleas dentro de los bloques
+  ($\rho = -0{,}11$), sino de \textbf{cooperación entre bloques}:
+  $\rho = -0{,}77$ entre $\mathrm{Align}_T$ y la fracción de aristas positivas
+  entre bloques.}
+  \note{Cifras de la gradación con la partición global. Fuera de la política
+  (0,6 por ciento de las interacciones) también 0,69 vs 0,53; no es resultado
+  central.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 12. Línea divisoria
+\begin{frame}{En la línea divisoria predominan los blancos comunes, no los puentes}
+  \small
+  \begin{itemize}
+    \item El 49\,\% de los actores queda neutral, casi todos
+      \textbf{periferia}. La línea $L_t$: 32 actores por semestre.
+  \end{itemize}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    & Toda la línea & $g_i \geq 6$ & $g_i \geq 10$ \\
+    \midrule
+    Actor-semestres                    & 809    & 129    & 27 \\
+    \textbf{Blanco común} (conflicto con ambos) & 0{,}41 & \textbf{0{,}63} & 0{,}67 \\
+    Cruzado                            & 0{,}23 & 0{,}24 & 0{,}22 \\
+    Puente (apoyo de ambos)            & 0{,}10 & 0{,}12 & 0{,}11 \\
+    Un solo bloque                     & 0{,}26 & 0{,}02 & 0{,}00 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item El blanco común mezcla \textbf{disidencia interna} y fuego cruzado:
+      en los de mayor volumen, el 44--49\,\% de sus ataques va a su propia
+      coalición.
+    \item Coyuntural: solo el 20\,\% sigue en la línea el semestre siguiente
+      (14\,\% esperado). Exceso de centro: no se puede afirmar ni descartar
+      (OR $= 1{,}43$, $p = 0{,}05$).
+  \end{itemize}
+  \note{Exploratoria y leída a posteriori. Los nombres concretos dependen de la
+  semilla; solo citar robustos: van Rysselberghe 25/30, Mirosevic 27/30.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 13. Respuesta
+\begin{frame}{Respuesta: la evidencia es consistente con un clivaje entre élites}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+    \toprule
+    & Evidencia & Lo que la acota \\
+    \midrule
+    \textbf{H1} antagónica, persistente, anclada: \textbf{sostenida}
+      & 23/25 semestres; 24/24 transiciones; 86 vs.\ 56\,\% (23/24)
+      & Etiquetas sin registro oficial; estallido con potencia acotada \\
+    \addlinespace
+    \textbf{H2} el eje ordena los temas: \textbf{sostenida}
+      & 15/15 temas; $0{,}73$ vs.\ $0{,}54$
+      & Mapeo de temas sin anotación humana (36\,\%) \\
+    \addlinespace
+    \textbf{Línea divisoria}: exploratoria
+      & Blancos comunes 63\,\% ($g_i \geq 6$); puentes 10--12\,\%
+      & Poco persistente; nombres sensibles a la semilla \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.6em}
+  \clave{La evidencia es consistente con un \textbf{clivaje persistente y
+  anclado entre élites}. Sin base social observada, no es un clivaje en el
+  sentido pleno de la teoría clásica.}
+  \note{Volver a la pregunta de la diapositiva 4: sí tiene estructura de
+  clivaje, y en la línea no hay un centro mediador sino blancos comunes.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% 14. Aporte y futuro
+\begin{frame}{Qué aporta y qué falta}
+  \textbf{Aportes}
+  \begin{itemize}
+    \item \textit{Conceptual}: una definición computable y gradual de clivaje
+      en redes signadas.
+    \item \textit{Metodológico}: la condición exacta de neutralidad en PCD (la
+      línea divisoria), $\mathrm{Align}_T$ con controles de circularidad y un
+      \nulo{} de procedimiento para el antagonismo.
+    \item \textit{Sustantivo}: el conflicto de élite chileno es un eje anclado
+      en los bloques, más nítido en memoria y DD.\,HH., sin reorientación
+      detectable en 2019.
+  \end{itemize}
+  \textbf{Lo que falta}
+  \begin{itemize}
+    \item Codificación humana de la extracción (instrumentos listos) y
+      etiquetas contra militancia y votaciones.
+    \item Más de dos bloques y aristas dirigidas (quién ataca a quién).
+  \end{itemize}
+  \vspace{0.2em}
+  \clave{Un índice escalar no distingue conflicto de cobertura; una
+  definición por cláusulas, cada una con su \nulo, sí.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}
+  \centering
+  \vfill
+  {\Large\color{acento}\textbf{Gracias}}\\[1em]
+  {\color{tenue}Diapositivas de respaldo a continuación}
+  \vfill
+\end{frame}
+
+% =====================================================================
+\appendix
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Qué es propio y qué es heredado (Bro et al., Guo et al.)}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Heredado}
+      \begin{itemize}
+        \item Corpus y extracción: proyecto del que el autor es coautor,
+          método de Bro et al.\ (2025), \texttt{gpt-4.1-mini}.
+        \item Detector PCD (Bonchi et al.\ 2019), sin modificar.
+      \end{itemize}
+      \textbf{Propio}
+      \begin{itemize}
+        \item DF4 y un \nulo{} por cláusula.
+        \item Condición de neutralidad y línea divisoria.
+        \item $\mathrm{Align}_T$ con controles; análisis temporal.
+        \item Validación del signo y propagación del error.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \footnotesize
+      \resizebox{\linewidth}{!}{%
+      \begin{tabular}{lcccc}
+        \toprule
+        & Signada & Élites & Sin filtro & Temas \\
+        \midrule
+        Guo et al.\ 2026      & Sí & --- & --- & --- \\
+        Fraxanet et al.\ 2024 & Sí & --- & --- & --- \\
+        Bro et al.\ 2025      & Sí & Sí  & --- & --- \\
+        Capozzi et al.\ 2023  & Sí & Sí  & --- & --- \\
+        Salloum et al.\ 2025  & --- & --- & --- & Sí \\
+        \textbf{Esta tesis}   & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} & \textbf{Sí} \\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · ¿Por qué una red signada y no \textit{embeddings} o \textit{ideal points}?}
+  \begin{itemize}
+    \item \textbf{\textit{Embeddings} de texto}: representan de qué se habla,
+      no si una relación es de apoyo o de conflicto; la polaridad entre
+      actores se pierde.
+    \item \textbf{\textit{Ideal points}}: se estiman desde votaciones
+      legislativas; no cubren a actores sin voto ni el conflicto fuera del
+      hemiciclo.
+    \item La red signada responde las preguntas de la teoría de clivajes:
+      quién está de cada lado, si los lados persisten y qué temas ordenan.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Modelo formal}
+  \begin{itemize}
+    \item $G = (V, E, s)$, $s: E \to \{+1,-1\}$; adyacencia signada
+      $\mathbf{A}$. Balance (Cartwright--Harary): balanceado $\iff$ a lo sumo
+      dos facciones con apoyo dentro y conflicto entre.
+    \item Asignación $\mathbf{x} \in \{-1, 0, +1\}^n$ (dos bloques y
+      neutrales); $E_S$: aristas entre no neutrales.
+  \end{itemize}
+  \[
+    \mathrm{Pol}(G,\mathbf{x}) = \tfrac{1}{2}\,\mathbf{x}^\top\mathbf{A}\mathbf{x},
+    \qquad
+    F = \frac{|E_S| - \mathrm{Pol}}{2}
+    \qquad
+    \mathrm{POL}_e = \mathrm{Pol}/|E_S|
+  \]
+  \begin{itemize}
+    \item \textbf{PCD} (Bonchi et al.; Aronsson et al.), con $\alpha = 1$:
+      \[
+        f(\mathbf{x}) = \tfrac{1}{2}\,\mathbf{x}^\top \mathbf{A} \mathbf{x}
+        - \beta \textstyle\sum_{m} |S_m|^2,
+        \qquad \beta = 0{,}01,\ \text{10 reinicios}
+      \]
+    \item \textbf{Proyección espectral}: la relajación continua es
+      $\mathbf{v}_1(\mathbf{A})$ (Rayleigh--Ritz); $v_{1,i}$ = posición del
+      actor en el eje.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Cuándo un actor queda neutral}
+  Alineación neta con el eje:
+  $\nu_i = \sum_{j \in S_A} A_{ij} - \sum_{j \in S_B} A_{ij}$;\;
+  $g_i$ = aristas hacia nodos no neutrales. En un óptimo local de PCD:
+  \[
+    x_i = 0 \;\Longrightarrow\; |\nu_i| \leq \tau_t,
+    \qquad \tau_t = \beta\,\bigl(2 \max_m |S_m| + 1\bigr)
+  \]
+  \begin{itemize}
+    \item Si $g_i \leq \tau_t$, la neutralidad la produce la
+      \textbf{regularización} (con $\beta = 0{,}01$, $\tau_t \in [0{,}9;\ 2{,}0]$);
+      si $g_i > \tau_t$, la produce la \textbf{posición} del actor.
+    \item $|\nu_i|/g_i$ mediano en la línea: $0{,}11$ (vs.\ $0{,}52$):
+      \textbf{equilibrados}, no a medio camino.
+  \end{itemize}
+  \clave{\textbf{Línea divisoria.} $L_t = \{\, i : x_i = 0,\ g_i > \tau_t \,\}$.
+  Su tamaño depende de $\beta$; su composición, solo del signo.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Validación de la extracción}
+  \begin{itemize}
+    \item \textit{Gold} adjudicado entre modelos de frontera de distintos
+      proveedores, más capaces que el extractor; no es codificación humana.
+    \item Polaridad (3 clases): \textbf{52/55 = 0,945} [0,85; 0,98]; ninguna
+      inversión en 46 pares con valencia $\Rightarrow$ cota exacta del error
+      de signo $6{,}3$\,\% (unilateral, 95\,\%).
+    \item Precisión $0{,}41$ dirigida, $0{,}45$--$0{,}47$ sin dirección;
+      56 de 102 relaciones con signo sin evaluar.
+    \item \textit{Recall} $0{,}44$ en los 23 artículos cubiertos, $0{,}20$
+      en los 83; $0{,}52$ entre dos actores del \textit{roster}, $0{,}33$ con
+      uno (Fisher $p = 0{,}07$).
+    \item Propagación: invertir hasta el 10\,\% de los signos no cambia
+      ninguna cláusula; perder cobertura de forma diferencial (0,52/0,33)
+      deja $\mathrm{POL}_e$ significativo en $\approx 13/25$: menos
+      \textbf{potencia}, misma \textbf{dirección}.
+  \end{itemize}
+  \vspace{0.2em}
+  \clave{Trabajo futuro con instrumentos listos: 240 aristas estratificadas
+  por confianza de la extracción y signo (6 estratos de 40) y un ancla de 42
+  relaciones del \textit{gold}.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Etiquetas de bloque (Cl4)}
+  \begin{itemize}
+    \item 145 actores con grado $\geq 5$ y no neutrales en $\geq 5$
+      semestres: izquierda/centroizquierda (76), derecha/centroderecha (52),
+      centro o trayectoria cambiante (17, fuera del contraste).
+    \item La selección depende de la salida de PCD, pero no del \textbf{lado}
+      al que PCD asigna a cada actor, que es lo que se contrasta.
+    \item Criterio: militancia y coalición conocidas, con nivel de confianza;
+      fijas en el periodo. Revisadas con asistencia de un LLM: codificación
+      experta asistida, no fuente independiente.
+    \item Regla DC: centro (incluye Demócratas 2022), salvo Provoste
+      (candidata de la centroizquierda en 2021).
+    \item Robustez: confianza alta $0{,}86$; DC leal como centroizquierda
+      $0{,}84$ (22/24); Provoste como centro $0{,}86$.
+  \end{itemize}
+  \clave{Trabajo futuro: contrastar con registros oficiales de militancia.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Mapeo de temas (Cl2)}
+  \begin{itemize}
+    \item El LLM asigna a cada interacción un tema local: 62.243 etiquetas
+      distintas.
+    \item Un mapeo de palabras clave las agrupa en macro-temas; cubre el
+      36\,\% de las interacciones. Se retienen los 15 con $\geq 50$ aristas.
+    \item Aristas del tema con $\geq 2$ interacciones por (tema, par). Con
+      $\geq 3$, como en la red: $0{,}73$ vs.\ $0{,}55$, mismo orden
+      ($\rho = 0{,}93$), 14/15 (migración queda con 41 pares).
+    \item El eje se estima sobre la red agregada 2014--2026, sin el tema
+      (\textit{leave-topic-out}) o sin ningún par de sus actores.
+  \end{itemize}
+  \clave{Límite: el mapeo no tiene anotación humana. El resultado central
+  (15/15 sobre el azar) no depende de la gradación entre temas.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Semillas de PCD (30 semillas)}
+  \begin{center}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & 10 reinicios & 100 reinicios \\
+    \midrule
+    Acuerdo de lado entre asignados     & 0{,}97 & 0{,}99 \\
+    Jaccard de $L_t$                    & 0{,}66 & 0{,}80 \\
+    $\mathrm{POL}_e$                    & 0{,}723 [0{,}717; 0{,}730] & 0{,}724 [0{,}720; 0{,}730] \\
+    Cl1: semestres con $p<0{,}05$       & 23{,}3 [22; 25] & 24{,}2 [23; 25] \\
+    Cl4: concordancia                   & 0{,}85 [0{,}83; 0{,}86] & 0{,}85 [0{,}84; 0{,}86] \\
+    Blanco común ($g_i \geq 6$)         & 0{,}66 [0{,}61; 0{,}71] & --- \\
+    Puente ($g_i \geq 6$)               & 0{,}09 [0{,}06; 0{,}13] & --- \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \clave{Los agregados no dependen de la semilla; quién queda en $L_t$ en el
+  margen, sí. Por eso solo se nombran actores estables. El \nulo{} de
+  procedimiento de Cl1 se calculó con la semilla base.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Robustez: qué se sostiene}
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+    \toprule
+    Amenaza & Resultado \\
+    \midrule
+    Error de signo de la extracción
+      & Invertir hasta el 10\,\% de los signos no cambia ninguna cláusula
+        ($\mathrm{POL}_e$ $-0{,}011$; Cl4 $-0{,}017$; $\mathrm{Align}_T$ 15/15) \\
+    Cobertura baja (\textit{recall} 0,20)
+      & Pérdida diferencial simulada: resta \textbf{potencia}, no
+        dirección ($\mathrm{POL}_e$ significativo en $\approx 13/25$) \\
+    Semilla de PCD
+      & Agregados estables en 30 semillas; los nombres concretos de $L_t$, no \\
+    Parámetro $\beta$
+      & Cl1, Cl2 y Cl4 se sostienen con $\beta \in \{0{,}005;\ 0{,}01;\ 0{,}05\}$ \\
+    Eje $\approx$ centralidad
+      & $r$ supera a un \nulo{} que conserva $|\mathbf{v}_1|$ ($0{,}72$ vs.\ $0{,}34$) \\
+    Tendencia de la polarización
+      & Depende de la especificación: no es hipótesis \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.4em}
+  \clave{Lo robusto es la \textbf{dirección} de las cuatro cláusulas; lo
+  frágil, la significancia semestral en las redes chicas y los nombres
+  concretos de la línea divisoria.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Sensibilidad a $\beta$ y dimensionalidad}
+  \begin{center}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    $\beta$ & Actores & Cl1 ($\mathrm{POL}_e$) & Cl4 (concordancia) & Cl2 ($\mathrm{Align}_T$) \\
+    \midrule
+    0{,}005 & 79 & 0{,}71 / 0{,}59 (23/25) & 0{,}84 / 0{,}56 (21/24) & 0{,}74 / 0{,}54 (15/15) \\
+    0{,}010 & 75 & 0{,}72 / 0{,}60 (24/25)\textsuperscript{a} & 0{,}86 / 0{,}56 (23/24) & 0{,}75 / 0{,}54 (15/15) \\
+    0{,}050 & 47 & 0{,}80 / 0{,}68 (21/25) & 0{,}90 / 0{,}58 (23/24) & 0{,}79 / 0{,}55 (15/15) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.2em}
+  \small Observado / \nulo; entre paréntesis, casos con $p < 0{,}05$ (\textit{p} sin corregir). Cl3 no
+  depende de $\beta$. \textsuperscript{a}Con Benjamini--Hochberg, 23/25.
+  \vspace{0.4em}
+  \begin{itemize}
+    \item \textbf{¿Es unidimensional?} No lo afirmamos. $\bar\kappa = 0{,}37$
+      vs.\ $0{,}35$ bajo un \nulo{} de un eje más ruido (2/25 bajo el
+      percentil 5), pero el test detecta un segundo eje de peso $w = 0{,}5$
+      solo en el 29\,\% de las réplicas: el eigenvector se localiza en los
+      hubs.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Límites}
+  \small
+  \begin{itemize}
+    \item \textbf{Alcance del concepto}: dimensión estructural y
+      organizacional; la base social no se observa.
+    \item \textbf{Dos bloques y un eje}: $k = 2$ por construcción; la reducción
+      a una dimensión es descripción, no propiedad demostrada.
+    \item \textbf{Visibilidad mediática}: la prensa privilegia la confrontación;
+      actores de bajo perfil subrepresentados.
+    \item \textbf{Extracción}: \textit{gold} adjudicado por modelos; error de
+      signo $\leq 6{,}3$\,\%, pero 56 de 102 relaciones con signo sin evaluar;
+      \textit{recall} $0{,}20$ global, sesgado hacia el \textit{roster}.
+    \item \textbf{Estallido}: ausencia de evidencia, no evidencia de ausencia.
+    \item \textbf{Temas y etiquetas}: mapeo sin anotación humana; etiquetas
+      revisadas con asistencia de un LLM, fijas en el periodo.
+    \item \textbf{Sin preregistro}: las hipótesis se precisaron durante el
+      proyecto; por eso se reportan conteos y sensibilidad, no un veredicto
+      binario.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Núcleo organizador y denominador de $p_{\mathrm{norm}}$}
+  \begin{itemize}
+    \item Pureza de alineación:
+      $p_{\mathrm{norm}}(i) = p(i)/g(i)$, con $g(i)$ = aristas hacia nodos
+      asignados. Las aristas hacia neutrales no suman en $p(i)$, por eso
+      tampoco entran al denominador.
+    \item \textbf{Null de procedimiento} (permutar signos, PCD, plano y
+      selección; 500 réplicas): $0{,}05$ vs.\ $0{,}14$ agregado
+      ($p = 0{,}004$), pero por periodo solo 4/24 ---núcleos de 4 a 45
+      actores (mediana 20).
+    \item \textbf{Roles con $g(i)$}: Piñera organizador 14 / objeto 7; Boric
+      12 / 9; Kast objeto en 13 de 20.
+    \item \textbf{Con el grado total}: Boric objeto 17/22, Piñera 16/24, Kast
+      16/20 (acuerdo global de roles 88\,\%).
+  \end{itemize}
+  \vspace{0.3em}
+  \clave{Por qué está en un apéndice: el rol organizador/objeto de los actores
+  más visibles \textbf{depende de la normalización}; es una decisión de
+  medición, no un hallazgo robusto, y no sostiene ninguna hipótesis.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Respaldo · Preguntas probables}
+  \small
+  \begin{description}
+    \item[¿Es circular?] PCD maximiza $\mathbf{x}^\top\mathbf{A}\mathbf{x}$;
+      por eso Cl1 compara con el \textbf{mismo procedimiento} en ruido
+      ($0{,}60$), no con una partición al azar.
+    \item[¿Por qué PCD y no FAULTANA?] PCD modela neutrales y con $\alpha = 1$
+      su objetivo es la forma cuadrática. Contraste con mínima frustración,
+      EigenSign y SPONGE.
+    \item[¿Parámetros a priori?] $\beta$ y los umbrales se fijaron antes de
+      los contrastes finales, sin preregistro; por eso se reporta la
+      sensibilidad a $\beta$, $k_{\min}$ y la semilla.
+    \item[¿Por qué $k = 2$?] Es el supuesto del teorema del balance; $k > 2$
+      queda como trabajo futuro.
+    \item[¿\textit{Gold} circular?] Jueces de otros proveedores, más capaces
+      que el extractor, y una segunda extracción (prompt v3: 83/83 sin
+      inversiones); aun invirtiendo 10\,\% de los signos nada cambia. Falta
+      una auditoría humana.
+    \item[¿Se intensificó?] Depende del control de volumen; por eso no es
+      hipótesis (Apéndice de robustez).
+    \item[¿Reproducible?] \texttt{python scripts/rerun\_all.py}, semillas
+      fijas.
+  \end{description}
+\end{frame}
+
+\end{document}

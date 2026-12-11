@@ -1,0 +1,57 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.idx
+*.ind
+*.ilg
+*.xdy
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Test runs with --results-dir
+/results_*/
+
+# Data is not versioned (size and license); only README, MANIFEST and sample
+/data/*
+!/data/README.md
+!/data/MANIFEST.md
+!/data/sample/
+
+# Gold standard v5 (Bro et al., IMFD license) and validation spreadsheets
+/gold_standard_v5/
+*.xlsx
+*.egg-info/
+
+# Compiled PDFs are published as release assets
+/thesis/main.pdf
+/slides/*.pdf

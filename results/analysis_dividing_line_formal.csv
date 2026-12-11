@@ -1,0 +1,810 @@
+period,actor,deg,g,to_a,to_b,to_neutral,nu,abs_nu_over_g,bound_tau_over_g,pos_a,pos_b,tipo
+2014-H1,alberto espina,2,2,0,2,0,0.0,0.0,0.445,,0.5,un_bloque
+2014-H1,alejandro navarro,4,2,1,1,2,0.0,0.0,0.445,1.0,1.0,puente
+2014-H1,giorgio jackson,2,2,0,2,0,0.0,0.0,0.445,,0.5,un_bloque
+2014-H1,mario desbordes,2,2,2,0,0,0.0,0.0,0.445,0.5,,un_bloque
+2014-H1,víctor pérez,2,2,2,0,0,0.0,0.0,0.445,0.5,,un_bloque
+2014-H1,osvaldo andrade,4,4,1,3,0,0.0,0.0,0.2225,0.0,0.3333333333333333,blanco_comun
+2014-H2,camila vallejo,4,4,1,3,0,0.0,0.0,0.2475,0.0,0.3333333333333333,blanco_comun
+2014-H2,luis felipe céspedes,2,2,1,1,0,0.0,0.0,0.495,1.0,1.0,puente
+2014-H2,ignacio urrutia,2,2,1,1,0,0.0,0.0,0.495,0.0,0.0,blanco_comun
+2014-H2,ricardo rincón,3,2,1,1,1,0.0,0.0,0.495,0.0,0.0,blanco_comun
+2014-H2,isabel allende,5,2,1,1,3,0.0,0.0,0.495,1.0,1.0,puente
+2014-H2,helia molina,2,2,1,1,0,0.0,0.0,0.495,0.0,0.0,blanco_comun
+2014-H2,pedro browne,2,2,1,1,0,0.0,0.0,0.495,0.0,0.0,blanco_comun
+2014-H2,manuel josé ossandón,2,2,2,0,0,0.0,0.0,0.495,0.5,,un_bloque
+2015-H1,ana lya uriarte,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H1,fuad chahín,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H1,gabriel boric,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H1,giorgio martelli,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H1,mahmud aleuy,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H1,marcelo díaz,2,2,1,1,0,0.0,0.0,0.505,1.0,1.0,puente
+2015-H1,ricardo rincón,2,2,1,1,0,0.0,0.0,0.505,1.0,1.0,puente
+2015-H1,josé manuel edwards,4,4,2,2,0,0.0,0.0,0.2525,0.0,0.0,blanco_comun
+2015-H1,lautaro carmona,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H2,carlos montes,8,8,2,6,0,0.0,0.0,0.12625,0.5,0.5,cruzado_equilibrado
+2015-H2,cristina girardi,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H2,ricardo rincón,5,4,0,4,1,0.0,0.0,0.2525,,0.5,un_bloque
+2015-H2,bárbara figueroa,4,3,0,3,1,1.0,0.3333333333333333,0.33666666666666667,,0.3333333333333333,un_bloque
+2015-H2,alejandro guillier,3,3,2,1,0,1.0,0.3333333333333333,0.33666666666666667,0.5,0.0,cruzado_equilibrado
+2015-H2,eugenio tuma,5,5,1,4,0,1.0,0.2,0.202,1.0,0.5,cruzado_equilibrado
+2015-H2,víctor pérez,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H2,carolina goic,8,7,5,2,1,-1.0,0.14285714285714285,0.1442857142857143,0.4,0.5,cruzado_equilibrado
+2015-H2,hugo gutiérrez,7,5,5,0,2,-1.0,0.2,0.202,0.4,,un_bloque
+2015-H2,josé manuel edwards,3,3,2,1,0,-1.0,0.3333333333333333,0.33666666666666667,0.0,0.0,blanco_comun
+2015-H2,juan luis castro,6,5,2,3,1,1.0,0.2,0.202,0.0,0.0,blanco_comun
+2015-H2,lautaro carmona,3,2,1,1,1,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H2,ernesto velasco,4,4,2,2,0,0.0,0.0,0.2525,0.5,0.5,cruzado_equilibrado
+2015-H2,iván moreira,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H2,pedro araya,5,5,3,2,0,-1.0,0.2,0.202,0.3333333333333333,0.5,cruzado_equilibrado
+2015-H2,felipe harboe,2,2,0,2,0,0.0,0.0,0.505,,0.5,un_bloque
+2015-H2,gobierno,3,3,1,2,0,1.0,0.3333333333333333,0.33666666666666667,0.0,0.0,blanco_comun
+2015-H2,marco antonio núñez,2,2,2,0,0,0.0,0.0,0.505,0.5,,un_bloque
+2015-H2,josé morales,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2015-H2,marco enríquez-ominami,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2016-H1,camila rojas,3,3,2,1,0,-1.0,0.3333333333333333,0.3766666666666667,0.0,0.0,blanco_comun
+2016-H1,carlos montes,6,6,3,3,0,0.0,0.0,0.18833333333333335,0.3333333333333333,0.3333333333333333,blanco_comun
+2016-H1,yasna provoste,4,3,2,1,1,1.0,0.3333333333333333,0.3766666666666667,0.5,0.0,cruzado_equilibrado
+2016-H1,alejandro guillier,3,2,1,1,1,0.0,0.0,0.5650000000000001,0.0,0.0,blanco_comun
+2016-H1,alejandra bravo,6,6,4,2,0,0.0,0.0,0.18833333333333335,0.25,0.0,blanco_comun
+2016-H1,alejandra sepúlveda,2,2,1,1,0,0.0,0.0,0.5650000000000001,0.0,0.0,blanco_comun
+2016-H1,jorge pizarro,20,18,12,6,2,0.0,0.0,0.06277777777777778,0.5,0.5,cruzado_equilibrado
+2016-H1,francisco chahuán,7,7,4,3,0,1.0,0.14285714285714285,0.16142857142857145,0.5,0.3333333333333333,cruzado_equilibrado
+2016-H1,patricio aylwin,13,9,5,4,4,1.0,0.1111111111111111,0.12555555555555556,1.0,1.0,puente
+2016-H1,patricio walker,8,7,5,2,1,1.0,0.14285714285714285,0.16142857142857145,0.4,0.0,blanco_comun
+2016-H1,andrés chadwick,2,2,0,2,0,0.0,0.0,0.5650000000000001,,0.5,un_bloque
+2016-H1,fulvio rossi,7,7,5,2,0,-1.0,0.14285714285714285,0.16142857142857145,0.2,0.0,blanco_comun
+2016-H1,tribunal constitucional,2,2,1,1,0,0.0,0.0,0.5650000000000001,0.0,0.0,blanco_comun
+2016-H1,camilo escalona,2,2,2,0,0,0.0,0.0,0.5650000000000001,0.5,,un_bloque
+2016-H1,gonzalo navarrete,4,4,4,0,0,0.0,0.0,0.28250000000000003,0.5,,un_bloque
+2016-H1,felipe alessandri,2,2,1,1,0,0.0,0.0,0.5650000000000001,1.0,1.0,puente
+2016-H1,claudia pascual,2,2,1,1,0,0.0,0.0,0.5650000000000001,1.0,1.0,puente
+2016-H1,matías walker,11,6,2,4,5,0.0,0.0,0.18833333333333335,1.0,0.75,puente
+2016-H1,ernesto velasco,5,5,4,1,0,-1.0,0.2,0.22600000000000003,0.5,1.0,cruzado_equilibrado
+2016-H1,daniel núñez,4,3,1,2,1,-1.0,0.3333333333333333,0.3766666666666667,0.0,0.5,cruzado_equilibrado
+2016-H1,ernesto silva,6,6,4,2,0,0.0,0.0,0.18833333333333335,0.25,0.0,blanco_comun
+2016-H1,eugenio tuma,2,2,2,0,0,0.0,0.0,0.5650000000000001,0.5,,un_bloque
+2016-H1,leonardo soto,4,3,1,2,1,-1.0,0.3333333333333333,0.3766666666666667,0.0,0.5,cruzado_equilibrado
+2016-H1,tamara agnic,2,2,1,1,0,0.0,0.0,0.5650000000000001,0.0,0.0,blanco_comun
+2016-H1,jaime orpis,5,3,0,3,2,-1.0,0.3333333333333333,0.3766666666666667,,0.6666666666666666,un_bloque
+2016-H1,jovino novoa,3,3,1,2,0,-1.0,0.3333333333333333,0.3766666666666667,0.0,0.5,cruzado_equilibrado
+2016-H1,sebastián dávalos,3,3,2,1,0,-1.0,0.3333333333333333,0.3766666666666667,0.0,0.0,blanco_comun
+2016-H1,ramón farías,2,2,2,0,0,0.0,0.0,0.5650000000000001,0.5,,un_bloque
+2016-H1,manuel antonio matta,2,2,2,0,0,0.0,0.0,0.5650000000000001,0.5,,un_bloque
+2016-H1,patricio aylwin azócar,2,2,1,1,0,0.0,0.0,0.5650000000000001,1.0,1.0,puente
+2016-H1,rené saffirio,2,2,2,0,0,0.0,0.0,0.5650000000000001,0.5,,un_bloque
+2016-H2,cristina girardi,2,2,1,1,0,0.0,0.0,0.665,0.0,0.0,blanco_comun
+2016-H2,ena von baer,5,5,2,3,0,1.0,0.2,0.266,0.0,0.0,blanco_comun
+2016-H2,giorgio jackson,11,9,4,5,2,-1.0,0.1111111111111111,0.14777777777777779,0.25,0.4,blanco_comun
+2016-H2,alberto arenas,3,3,2,1,0,-1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,alberto espina,8,7,2,5,1,1.0,0.14285714285714285,0.19,0.0,0.2,blanco_comun
+2016-H2,diego paulsen,4,3,2,1,1,-1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,daniel melo,3,3,2,1,0,1.0,0.3333333333333333,0.44333333333333336,0.5,0.0,cruzado_equilibrado
+2016-H2,juan luis castro,10,9,7,2,1,-1.0,0.1111111111111111,0.14777777777777779,0.42857142857142855,0.5,cruzado_equilibrado
+2016-H2,leonardo soto,6,5,3,2,1,1.0,0.2,0.266,0.3333333333333333,0.0,blanco_comun
+2016-H2,mariana aylwin,6,5,2,3,1,-1.0,0.2,0.266,0.0,0.3333333333333333,blanco_comun
+2016-H2,paula narváez,10,8,7,1,2,0.0,0.0,0.16625,0.5714285714285714,1.0,puente
+2016-H2,pepe auth,6,5,4,1,1,-1.0,0.2,0.266,0.25,0.0,blanco_comun
+2016-H2,vlado mirosevic,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2016-H2,alfonso de urresti,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2016-H2,partido comunista,3,3,1,2,0,1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,carola canelo,4,3,1,2,1,1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,fernando atria,5,5,3,2,0,-1.0,0.2,0.266,0.3333333333333333,0.5,cruzado_equilibrado
+2016-H2,claudio orrego,2,2,1,1,0,0.0,0.0,0.665,1.0,1.0,puente
+2016-H2,gutenberg martínez,3,2,1,1,1,0.0,0.0,0.665,1.0,1.0,puente
+2016-H2,máximo pacheco,5,5,2,3,0,-1.0,0.2,0.266,0.5,0.6666666666666666,cruzado_equilibrado
+2016-H2,ricardo rincón,5,3,2,1,2,1.0,0.3333333333333333,0.44333333333333336,0.5,0.0,cruzado_equilibrado
+2016-H2,yasna provoste,5,5,2,3,0,1.0,0.2,0.266,0.0,0.0,blanco_comun
+2016-H2,patricia morales,4,4,3,1,0,0.0,0.0,0.3325,0.3333333333333333,0.0,blanco_comun
+2016-H2,germán becker,5,5,2,3,0,-1.0,0.2,0.266,0.0,0.3333333333333333,blanco_comun
+2016-H2,daniel núñez,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2016-H2,fidel espinoza,2,2,0,2,0,0.0,0.0,0.665,,0.5,un_bloque
+2016-H2,fulvio rossi,8,7,4,3,1,-1.0,0.14285714285714285,0.19,0.25,0.3333333333333333,blanco_comun
+2016-H2,luis felipe céspedes,4,3,2,1,1,-1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,nueva mayoría,2,2,1,1,0,0.0,0.0,0.665,0.0,0.0,blanco_comun
+2016-H2,germán codina,2,2,1,1,0,0.0,0.0,0.665,1.0,1.0,puente
+2016-H2,gobierno,3,3,1,2,0,1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,lily pérez,4,3,2,1,1,-1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,solange huerta,3,3,1,2,0,1.0,0.3333333333333333,0.44333333333333336,0.0,0.0,blanco_comun
+2016-H2,paula quintana,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2016-H2,álvaro elizalde,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2016-H2,iván moreira,2,2,0,2,0,0.0,0.0,0.665,,0.5,un_bloque
+2016-H2,marcelo schilling,2,2,1,1,0,0.0,0.0,0.665,1.0,1.0,puente
+2016-H2,raúl de la puente,2,2,2,0,0,0.0,0.0,0.665,0.5,,un_bloque
+2017-H1,jaime bellolio,5,5,3,2,0,1.0,0.2,0.21400000000000002,0.3333333333333333,0.0,blanco_comun
+2017-H1,felipe harboe,5,4,3,1,1,0.0,0.0,0.2675,0.3333333333333333,0.0,blanco_comun
+2017-H1,ignacio walker,5,5,4,1,0,-1.0,0.2,0.21400000000000002,0.25,0.0,blanco_comun
+2017-H1,alberto mayol,8,6,4,2,2,0.0,0.0,0.17833333333333334,0.25,0.0,blanco_comun
+2017-H1,alejandra bravo,6,4,3,1,2,0.0,0.0,0.2675,0.3333333333333333,0.0,blanco_comun
+2017-H1,josé antonio kast,6,5,3,2,1,1.0,0.2,0.21400000000000002,0.3333333333333333,0.0,blanco_comun
+2017-H1,pablo terrazas,6,5,4,1,1,1.0,0.2,0.21400000000000002,0.5,0.0,cruzado_equilibrado
+2017-H1,andrés zaldívar,10,8,6,2,2,0.0,0.0,0.13375,0.6666666666666666,1.0,puente
+2017-H1,fuad chahín,12,10,6,4,2,0.0,0.0,0.10700000000000001,0.16666666666666666,0.0,blanco_comun
+2017-H1,jaime quintana,5,5,3,2,0,1.0,0.2,0.21400000000000002,0.3333333333333333,0.0,blanco_comun
+2017-H1,mauricio morales,2,2,1,1,0,0.0,0.0,0.535,0.0,0.0,blanco_comun
+2017-H1,nicolás eyzaguirre,10,10,4,6,0,0.0,0.0,0.10700000000000001,0.25,0.3333333333333333,blanco_comun
+2017-H1,osvaldo andrade,10,9,5,4,1,-1.0,0.1111111111111111,0.11888888888888889,0.4,0.5,cruzado_equilibrado
+2017-H1,rabindranath quinteros,3,3,1,2,0,1.0,0.3333333333333333,0.3566666666666667,1.0,0.5,cruzado_equilibrado
+2017-H1,ricardo lagos weber,5,4,2,2,1,0.0,0.0,0.2675,0.5,0.5,cruzado_equilibrado
+2017-H1,óscar landerretche,5,5,2,3,0,-1.0,0.2,0.21400000000000002,1.0,1.0,puente
+2017-H1,manuel guerra,2,2,2,0,0,0.0,0.0,0.535,0.5,,un_bloque
+2017-H1,miguel crispi,2,2,2,0,0,0.0,0.0,0.535,0.5,,un_bloque
+2017-H1,carlos larraín,2,2,1,1,0,0.0,0.0,0.535,0.0,0.0,blanco_comun
+2017-H1,carmen castillo,5,4,3,1,1,0.0,0.0,0.2675,0.3333333333333333,0.0,blanco_comun
+2017-H1,karla rubilar,3,2,1,1,1,0.0,0.0,0.535,0.0,0.0,blanco_comun
+2017-H1,pablo badenier,3,2,1,1,1,0.0,0.0,0.535,1.0,1.0,puente
+2017-H1,pablo lorenzini,2,2,2,0,0,0.0,0.0,0.535,0.5,,un_bloque
+2017-H1,jorge saint jean,3,3,3,0,0,-1.0,0.3333333333333333,0.3566666666666667,0.3333333333333333,,un_bloque
+2017-H1,germán codina,2,2,1,1,0,0.0,0.0,0.535,1.0,1.0,puente
+2017-H1,leopoldo pérez,2,2,0,2,0,0.0,0.0,0.535,,0.5,un_bloque
+2017-H1,rodrigo vergara,2,2,2,0,0,0.0,0.0,0.535,0.5,,un_bloque
+2017-H2,giorgio jackson,15,11,5,6,4,1.0,0.09090909090909091,0.10090909090909092,0.4,0.3333333333333333,blanco_comun
+2017-H2,adriana muñoz,3,3,1,2,0,1.0,0.3333333333333333,0.37000000000000005,0.0,0.0,blanco_comun
+2017-H2,alberto mayol,8,2,2,0,6,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,constanza schönhaut,3,2,2,0,1,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,francisco figueroa,3,2,1,1,1,0.0,0.0,0.555,0.0,0.0,blanco_comun
+2017-H2,francisco undurraga,7,3,0,3,4,1.0,0.3333333333333333,0.37000000000000005,,0.3333333333333333,un_bloque
+2017-H2,alfredo martín illanes,2,2,2,0,0,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,cristián valdivieso,3,3,2,1,0,-1.0,0.3333333333333333,0.37000000000000005,0.5,1.0,cruzado_equilibrado
+2017-H2,eduardo artés,7,7,4,3,0,-1.0,0.14285714285714285,0.15857142857142859,0.0,0.0,blanco_comun
+2017-H2,fuad chahín,10,10,5,5,0,0.0,0.0,0.11100000000000002,0.4,0.4,blanco_comun
+2017-H2,gonzalo navarrete,6,6,4,2,0,0.0,0.0,0.18500000000000003,0.5,0.5,cruzado_equilibrado
+2017-H2,heraldo muñoz,3,3,2,1,0,1.0,0.3333333333333333,0.37000000000000005,0.5,0.0,cruzado_equilibrado
+2017-H2,jorge sharp,3,2,2,0,1,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,juan andrés camus,4,4,2,2,0,0.0,0.0,0.2775,0.0,0.0,blanco_comun
+2017-H2,juan enrique forch,2,2,2,0,0,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,karen doggenweiler,2,2,2,0,0,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,karla rubilar,4,3,3,0,1,-1.0,0.3333333333333333,0.37000000000000005,0.3333333333333333,,un_bloque
+2017-H2,luis mesina,3,3,2,1,0,-1.0,0.3333333333333333,0.37000000000000005,0.0,0.0,blanco_comun
+2017-H2,marcela hernando,2,2,2,0,0,0.0,0.0,0.555,0.5,,un_bloque
+2017-H2,mauricio morales,2,2,1,1,0,0.0,0.0,0.555,0.0,0.0,blanco_comun
+2017-H2,miguel crispi,4,3,3,0,1,1.0,0.3333333333333333,0.37000000000000005,0.6666666666666666,,un_bloque
+2017-H2,ricardo lagos weber,5,4,2,2,1,0.0,0.0,0.2775,0.5,0.5,cruzado_equilibrado
+2017-H2,sebastián depolo,3,3,2,1,0,1.0,0.3333333333333333,0.37000000000000005,0.5,0.0,cruzado_equilibrado
+2017-H2,ana lya uriarte,4,4,2,2,0,0.0,0.0,0.2775,0.5,0.5,cruzado_equilibrado
+2017-H2,andrés velasco,4,3,0,3,1,-1.0,0.3333333333333333,0.37000000000000005,,0.6666666666666666,un_bloque
+2017-H2,isabel allende,8,7,4,3,1,-1.0,0.14285714285714285,0.15857142857142859,0.0,0.0,blanco_comun
+2017-H2,gobierno,3,3,1,2,0,1.0,0.3333333333333333,0.37000000000000005,0.0,0.0,blanco_comun
+2017-H2,pamela jiles,3,3,2,1,0,1.0,0.3333333333333333,0.37000000000000005,0.5,0.0,cruzado_equilibrado
+2017-H2,felipe kast,11,8,0,8,3,0.0,0.0,0.13875,,0.5,un_bloque
+2017-H2,jorge pizarro,4,3,2,1,1,-1.0,0.3333333333333333,0.37000000000000005,0.0,0.0,blanco_comun
+2017-H2,jorge rodríguez grossi,3,3,1,2,0,-1.0,0.3333333333333333,0.37000000000000005,1.0,1.0,puente
+2017-H2,roberto león,3,3,1,2,0,1.0,0.3333333333333333,0.37000000000000005,0.0,0.0,blanco_comun
+2017-H2,soledad alvear,2,2,0,2,0,0.0,0.0,0.555,,0.5,un_bloque
+2017-H2,ema albanez,3,3,2,1,0,1.0,0.3333333333333333,0.37000000000000005,0.5,0.0,cruzado_equilibrado
+2017-H2,joaquín lavín,2,2,0,2,0,0.0,0.0,0.555,,0.5,un_bloque
+2018-H1,eduardo bitran,3,2,1,1,1,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H1,ricardo lagos weber,5,4,2,2,1,0.0,0.0,0.2525,0.0,0.0,blanco_comun
+2018-H1,roberto ampuero,12,7,4,3,5,-1.0,0.14285714285714285,0.1442857142857143,0.5,0.6666666666666666,cruzado_equilibrado
+2018-H1,alfredo moreno,2,2,0,2,0,0.0,0.0,0.505,,0.5,un_bloque
+2018-H1,josé miguel insulza,3,2,0,2,1,0.0,0.0,0.505,,0.5,un_bloque
+2018-H1,mario desbordes,8,5,0,5,3,1.0,0.2,0.202,,0.4,un_bloque
+2018-H1,pablo piñera,3,2,0,2,1,0.0,0.0,0.505,,0.5,un_bloque
+2018-H1,bruno villalobos,3,2,1,1,1,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H1,pablo lorenzini,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H1,jorge burgos,3,2,0,2,1,0.0,0.0,0.505,,0.5,un_bloque
+2018-H1,natalia castillo,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H1,felipe kast,4,3,1,2,1,-1.0,0.3333333333333333,0.33666666666666667,0.0,0.5,cruzado_equilibrado
+2018-H1,francisco undurraga,5,3,1,2,2,-1.0,0.3333333333333333,0.33666666666666667,1.0,1.0,puente
+2018-H1,germán codina,2,2,0,2,0,0.0,0.0,0.505,,0.5,un_bloque
+2018-H1,jorge bermúdez,4,2,1,1,2,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H1,heraldo muñoz,4,2,2,0,2,0.0,0.0,0.505,0.5,,un_bloque
+2018-H1,leopoldo pérez,2,2,1,1,0,0.0,0.0,0.505,0.0,0.0,blanco_comun
+2018-H2,ricardo ezzati,4,2,1,1,2,0.0,0.0,0.715,0.0,0.0,blanco_comun
+2018-H2,alberto mayol,3,3,2,1,0,-1.0,0.3333333333333333,0.4766666666666666,0.0,0.0,blanco_comun
+2018-H2,francisco chahuán,4,3,0,3,1,1.0,0.3333333333333333,0.4766666666666666,,0.3333333333333333,un_bloque
+2018-H2,francisco undurraga,6,2,1,1,4,0.0,0.0,0.715,0.0,0.0,blanco_comun
+2018-H2,hermes soto,6,6,1,5,0,0.0,0.0,0.2383333333333333,0.0,0.4,blanco_comun
+2018-H2,rené saffirio,3,3,2,1,0,1.0,0.3333333333333333,0.4766666666666666,0.5,0.0,cruzado_equilibrado
+2018-H2,jorge sharp,5,5,3,2,0,1.0,0.2,0.286,0.6666666666666666,0.5,cruzado_equilibrado
+2018-H2,manuel josé ossandón,8,7,2,5,1,-1.0,0.14285714285714285,0.20428571428571426,0.0,0.4,blanco_comun
+2018-H2,carlos peña,2,2,1,1,0,0.0,0.0,0.715,0.0,0.0,blanco_comun
+2018-H2,carolina goic,5,4,1,3,1,0.0,0.0,0.3575,0.0,0.3333333333333333,blanco_comun
+2018-H2,fuad chahín,5,3,2,1,2,-1.0,0.3333333333333333,0.4766666666666666,0.0,0.0,blanco_comun
+2018-H2,carolina schmidt,5,2,0,2,3,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,cecilia morel,2,2,0,2,0,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,isabel plá,6,5,3,2,1,1.0,0.2,0.286,0.6666666666666666,0.5,cruzado_equilibrado
+2018-H2,francisco orrego,5,2,1,1,3,0.0,0.0,0.715,0.0,0.0,blanco_comun
+2018-H2,cristián larroulet,2,2,0,2,0,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,joanna pérez,2,2,0,2,0,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,josé miguel insulza,4,3,2,1,1,-1.0,0.3333333333333333,0.4766666666666666,0.0,0.0,blanco_comun
+2018-H2,roberto ampuero,8,5,2,3,3,1.0,0.2,0.286,0.0,0.0,blanco_comun
+2018-H2,guillermo ramírez,4,3,1,2,1,1.0,0.3333333333333333,0.4766666666666666,1.0,0.5,cruzado_equilibrado
+2018-H2,patricio melero,5,5,2,3,0,-1.0,0.2,0.286,0.5,0.6666666666666666,cruzado_equilibrado
+2018-H2,rabindranath quinteros,2,2,0,2,0,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,ximena rincón,5,2,0,2,3,0.0,0.0,0.715,,0.5,un_bloque
+2018-H2,gerardo varela,4,3,1,2,1,-1.0,0.3333333333333333,0.4766666666666666,0.0,0.5,cruzado_equilibrado
+2018-H2,leonidas romero,3,3,1,2,0,1.0,0.3333333333333333,0.4766666666666666,0.0,0.0,blanco_comun
+2018-H2,maría josé hoffmann,2,2,1,1,0,0.0,0.0,0.715,1.0,1.0,puente
+2018-H2,renato garín,5,5,3,2,0,1.0,0.2,0.286,0.3333333333333333,0.0,blanco_comun
+2018-H2,paulina núñez,2,2,1,1,0,0.0,0.0,0.715,0.0,0.0,blanco_comun
+2018-H2,miguel ángel calisto,2,2,1,1,0,0.0,0.0,0.715,1.0,1.0,puente
+2019-H1,jorge pizarro,3,3,3,0,0,-1.0,0.3333333333333333,0.36333333333333334,0.3333333333333333,,un_bloque
+2019-H1,juan pablo letelier,5,4,3,1,1,0.0,0.0,0.2725,0.3333333333333333,0.0,blanco_comun
+2019-H1,gonzalo blumel,12,10,6,4,2,0.0,0.0,0.10900000000000001,0.5,0.5,cruzado_equilibrado
+2019-H1,sebastián torrealba,7,3,3,0,4,-1.0,0.3333333333333333,0.36333333333333334,0.3333333333333333,,un_bloque
+2019-H1,hernán larraín matte,4,4,3,1,0,0.0,0.0,0.2725,0.6666666666666666,1.0,puente
+2019-H1,andrés celis,4,3,1,2,1,1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,jaime mañalich,7,4,3,1,3,0.0,0.0,0.2725,0.3333333333333333,0.0,blanco_comun
+2019-H1,leonardo soto,3,3,2,1,0,-1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,tomás hirsch,6,6,3,3,0,0.0,0.0,0.18166666666666667,0.3333333333333333,0.3333333333333333,blanco_comun
+2019-H1,andrés longton,2,2,0,2,0,0.0,0.0,0.545,,0.5,un_bloque
+2019-H1,carmen gloria aravena,4,2,1,1,2,0.0,0.0,0.545,1.0,1.0,puente
+2019-H1,marcelo díaz,5,3,1,2,2,1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,raúl guzmán,5,5,0,5,0,1.0,0.2,0.21800000000000003,,0.4,un_bloque
+2019-H1,carmen hertz,6,3,3,0,3,-1.0,0.3333333333333333,0.36333333333333334,0.3333333333333333,,un_bloque
+2019-H1,hernán larraín,6,5,2,3,1,1.0,0.2,0.21800000000000003,0.5,0.3333333333333333,cruzado_equilibrado
+2019-H1,carolina goic,6,5,2,3,1,1.0,0.2,0.21800000000000003,0.5,0.3333333333333333,cruzado_equilibrado
+2019-H1,jorge brito,3,3,1,2,0,-1.0,0.3333333333333333,0.36333333333333334,0.0,0.5,cruzado_equilibrado
+2019-H1,heraldo muñoz,4,4,2,2,0,0.0,0.0,0.2725,0.0,0.0,blanco_comun
+2019-H1,oposición,4,3,3,0,1,-1.0,0.3333333333333333,0.36333333333333334,0.3333333333333333,,un_bloque
+2019-H1,celso morales,2,2,1,1,0,0.0,0.0,0.545,0.0,0.0,blanco_comun
+2019-H1,cristina girardi,3,3,2,1,0,-1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,cristián larroulet,2,2,2,0,0,0.0,0.0,0.545,0.5,,un_bloque
+2019-H1,cristián monckeberg,3,3,1,2,0,1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,juan luis castro,4,3,2,1,1,-1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,rabindranath quinteros,5,4,2,2,1,0.0,0.0,0.2725,0.5,0.5,cruzado_equilibrado
+2019-H1,luciano cruz-coke,3,2,2,0,1,0.0,0.0,0.545,0.5,,un_bloque
+2019-H1,marcelo schilling,3,2,1,1,1,0.0,0.0,0.545,0.0,0.0,blanco_comun
+2019-H1,pablo lorenzini,5,5,3,2,0,-1.0,0.2,0.21800000000000003,0.0,0.0,blanco_comun
+2019-H1,maya fernández,6,3,1,2,3,-1.0,0.3333333333333333,0.36333333333333334,0.0,0.5,cruzado_equilibrado
+2019-H1,miguel ángel calisto,2,2,2,0,0,0.0,0.0,0.545,0.5,,un_bloque
+2019-H1,francisco undurraga,4,2,1,1,2,0.0,0.0,0.545,1.0,1.0,puente
+2019-H1,víctor torres,7,7,3,4,0,1.0,0.14285714285714285,0.15571428571428572,0.3333333333333333,0.25,blanco_comun
+2019-H1,josé ramón valente,3,3,1,2,0,1.0,0.3333333333333333,0.36333333333333334,0.0,0.0,blanco_comun
+2019-H1,javiera parada,4,4,0,4,0,0.0,0.0,0.2725,,0.5,un_bloque
+2019-H1,harry jürgensen,2,2,2,0,0,0.0,0.0,0.545,0.5,,un_bloque
+2019-H1,joaquín lavín,4,4,2,2,0,0.0,0.0,0.2725,0.5,0.5,cruzado_equilibrado
+2019-H1,nicolás maduro,2,2,1,1,0,0.0,0.0,0.545,0.0,0.0,blanco_comun
+2019-H1,tucapel jiménez,2,2,2,0,0,0.0,0.0,0.545,0.5,,un_bloque
+2019-H2,jorge bermúdez,2,2,2,0,0,0.0,0.0,0.705,0.5,,un_bloque
+2019-H2,pedro araya,4,4,4,0,0,0.0,0.0,0.3525,0.5,,un_bloque
+2019-H2,alejandro guillier,3,3,3,0,0,1.0,0.3333333333333333,0.47,0.6666666666666666,,un_bloque
+2019-H2,fidel espinoza,4,3,1,2,1,-1.0,0.3333333333333333,0.47,0.0,0.5,cruzado_equilibrado
+2019-H2,ximena rincón,7,6,4,2,1,0.0,0.0,0.235,0.25,0.0,blanco_comun
+2019-H2,luis castillo,5,2,1,1,3,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2019-H2,carolina goic,3,3,3,0,0,-1.0,0.3333333333333333,0.47,0.3333333333333333,,un_bloque
+2019-H2,catalina del real,4,4,2,2,0,0.0,0.0,0.3525,0.0,0.0,blanco_comun
+2019-H2,diego schalper,7,7,1,6,0,1.0,0.14285714285714285,0.20142857142857143,0.0,0.3333333333333333,blanco_comun
+2019-H2,erika olivera,2,2,2,0,0,0.0,0.0,0.705,0.5,,un_bloque
+2019-H2,felipe alessandri,2,2,1,1,0,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2019-H2,isabel allende,2,2,2,0,0,0.0,0.0,0.705,0.5,,un_bloque
+2019-H2,jacqueline van rysselberghe,28,20,13,7,8,0.0,0.0,0.0705,0.38461538461538464,0.2857142857142857,blanco_comun
+2019-H2,jaime bellolio,10,7,5,2,3,-1.0,0.14285714285714285,0.20142857142857143,0.4,0.5,cruzado_equilibrado
+2019-H2,miguel mellado,5,5,3,2,0,-1.0,0.2,0.282,0.0,0.0,blanco_comun
+2019-H2,matías walker,19,17,9,8,2,-1.0,0.058823529411764705,0.08294117647058823,0.3333333333333333,0.375,blanco_comun
+2019-H2,josé antonio kast,10,9,4,5,1,1.0,0.1111111111111111,0.15666666666666665,0.0,0.0,blanco_comun
+2019-H2,maya fernández,3,3,1,2,0,-1.0,0.3333333333333333,0.47,0.0,0.5,cruzado_equilibrado
+2019-H2,ena von baer,3,3,1,2,0,1.0,0.3333333333333333,0.47,0.0,0.0,blanco_comun
+2019-H2,francesca muñoz,2,2,1,1,0,0.0,0.0,0.705,1.0,1.0,puente
+2019-H2,issa kort,2,2,1,1,0,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2019-H2,juan andrés fontaine,3,3,1,2,0,1.0,0.3333333333333333,0.47,0.0,0.0,blanco_comun
+2019-H2,ramón barros,3,3,0,3,0,1.0,0.3333333333333333,0.47,,0.3333333333333333,un_bloque
+2019-H2,daniel jadue,3,3,1,2,0,1.0,0.3333333333333333,0.47,0.0,0.0,blanco_comun
+2019-H2,celso morales,2,2,1,1,0,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2019-H2,cristián larroulet,3,3,3,0,0,-1.0,0.3333333333333333,0.47,0.3333333333333333,,un_bloque
+2019-H2,josé miguel ortiz,2,2,1,1,0,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2019-H2,evelyn matthei,2,2,2,0,0,0.0,0.0,0.705,0.5,,un_bloque
+2019-H2,pedro velásquez,3,3,2,1,0,1.0,0.3333333333333333,0.47,0.5,0.0,cruzado_equilibrado
+2019-H2,paulina núñez,4,3,2,1,1,-1.0,0.3333333333333333,0.47,0.5,1.0,cruzado_equilibrado
+2019-H2,renato garín,2,2,1,1,0,0.0,0.0,0.705,0.0,0.0,blanco_comun
+2020-H1,felipe harboe,13,9,6,3,4,1.0,0.1111111111111111,0.17,0.3333333333333333,0.0,blanco_comun
+2020-H1,francisco chahuán,10,10,5,5,0,0.0,0.0,0.153,0.6,0.6,puente
+2020-H1,francisco huenchumilla,5,3,1,2,2,1.0,0.3333333333333333,0.51,0.0,0.0,blanco_comun
+2020-H1,ricardo lagos weber,3,3,1,2,0,1.0,0.3333333333333333,0.51,1.0,0.5,cruzado_equilibrado
+2020-H1,gabriel silber,13,10,6,4,3,0.0,0.0,0.153,0.16666666666666666,0.0,blanco_comun
+2020-H1,andrés longton,3,3,0,3,0,1.0,0.3333333333333333,0.51,,0.3333333333333333,un_bloque
+2020-H1,catalina del real,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,francisco eguiguren,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,marcela sabat,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,sergio onofre jarpa,2,2,1,1,0,0.0,0.0,0.765,1.0,1.0,puente
+2020-H1,andrés chadwick,5,5,1,4,0,-1.0,0.2,0.306,0.0,0.5,cruzado_equilibrado
+2020-H1,arturo zúñiga,4,3,0,3,1,1.0,0.3333333333333333,0.51,,0.3333333333333333,un_bloque
+2020-H1,hugo rey,3,3,3,0,0,-1.0,0.3333333333333333,0.51,0.3333333333333333,,un_bloque
+2020-H1,diego ibáñez,6,5,2,3,1,1.0,0.2,0.306,0.0,0.0,blanco_comun
+2020-H1,paulina núñez,6,6,4,2,0,0.0,0.0,0.255,0.5,0.5,cruzado_equilibrado
+2020-H1,sergio bobadilla,2,2,1,1,0,0.0,0.0,0.765,0.0,0.0,blanco_comun
+2020-H1,rodrigo delgado,3,3,0,3,0,-1.0,0.3333333333333333,0.51,,0.6666666666666666,un_bloque
+2020-H1,evelyn matthei,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,oposición,3,3,1,2,0,1.0,0.3333333333333333,0.51,0.0,0.0,blanco_comun
+2020-H1,javier macaya,3,3,2,1,0,-1.0,0.3333333333333333,0.51,0.0,0.0,blanco_comun
+2020-H1,rodrigo caramori,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,luz ebensperger,2,2,1,1,0,0.0,0.0,0.765,0.0,0.0,blanco_comun
+2020-H1,rodrigo galilea,3,3,3,0,0,-1.0,0.3333333333333333,0.51,0.3333333333333333,,un_bloque
+2020-H1,guillermo ramírez,2,2,0,2,0,0.0,0.0,0.765,,0.5,un_bloque
+2020-H1,víctor pérez,2,2,1,1,0,0.0,0.0,0.765,0.0,0.0,blanco_comun
+2020-H1,kenneth pugh,2,2,1,1,0,0.0,0.0,0.765,0.0,0.0,blanco_comun
+2020-H2,andrés longton,6,6,2,4,0,0.0,0.0,0.335,0.5,0.5,cruzado_equilibrado
+2020-H2,felipe harboe,9,9,5,4,0,1.0,0.1111111111111111,0.22333333333333336,0.2,0.0,blanco_comun
+2020-H2,gonzalo fuenzalida,7,5,1,4,2,1.0,0.2,0.402,0.0,0.25,blanco_comun
+2020-H2,paulina núñez,9,7,4,3,2,-1.0,0.14285714285714285,0.2871428571428572,0.5,0.6666666666666666,cruzado_equilibrado
+2020-H2,catalina pérez,11,8,3,5,3,0.0,0.0,0.25125000000000003,0.0,0.2,blanco_comun
+2020-H2,daniel verdessi,12,12,6,6,0,0.0,0.0,0.1675,0.0,0.0,blanco_comun
+2020-H2,juan castro,10,10,6,4,0,-2.0,0.2,0.201,0.3333333333333333,0.5,cruzado_equilibrado
+2020-H2,rafael prohens,18,17,9,8,1,1.0,0.058823529411764705,0.11823529411764708,0.2222222222222222,0.125,blanco_comun
+2020-H2,hernán larraín matte,5,5,1,4,0,-1.0,0.2,0.402,0.0,0.5,cruzado_equilibrado
+2020-H2,bernardo berger,5,4,1,3,1,0.0,0.0,0.5025000000000001,0.0,0.3333333333333333,blanco_comun
+2020-H2,karin luck,4,4,1,3,0,-2.0,0.5,0.5025000000000001,1.0,1.0,puente
+2020-H2,pablo prieto,4,4,3,1,0,0.0,0.0,0.5025000000000001,0.6666666666666666,1.0,puente
+2020-H2,beatriz sánchez,6,6,1,5,0,-2.0,0.3333333333333333,0.335,0.0,0.6,cruzado_equilibrado
+2020-H2,carlos maldonado,4,4,2,2,0,-2.0,0.5,0.5025000000000001,0.0,0.5,cruzado_equilibrado
+2020-H2,carolina goic,12,12,8,4,0,-2.0,0.16666666666666666,0.1675,0.375,0.5,cruzado_equilibrado
+2020-H2,miguel mellado,6,6,3,3,0,0.0,0.0,0.335,0.0,0.0,blanco_comun
+2020-H2,jaime quintana,4,4,4,0,0,-2.0,0.5,0.5025000000000001,0.25,,un_bloque
+2020-H2,cristián larroulet,4,4,1,3,0,0.0,0.0,0.5025000000000001,0.0,0.3333333333333333,blanco_comun
+2020-H2,gastón saavedra,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2020-H2,guillermo ramírez,5,5,3,2,0,1.0,0.2,0.402,0.6666666666666666,0.5,cruzado_equilibrado
+2020-H2,jaqueline van rysselberghe,3,3,3,0,0,-1.0,0.3333333333333333,0.67,0.3333333333333333,,un_bloque
+2020-H2,cristóbal urruticoechea,3,3,3,0,0,-1.0,0.3333333333333333,0.67,0.3333333333333333,,un_bloque
+2020-H2,michelle bachelet,4,3,0,3,1,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2020-H2,karla rubilar,12,12,8,4,0,0.0,0.0,0.1675,0.375,0.25,blanco_comun
+2020-H2,harry jürgensen,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2020-H2,jenny álvarez,4,4,3,1,0,0.0,0.0,0.5025000000000001,0.6666666666666666,1.0,puente
+2020-H2,eduardo durán,5,5,2,3,0,-1.0,0.2,0.402,0.5,0.6666666666666666,cruzado_equilibrado
+2020-H2,erika olivera,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2020-H2,francisco vidal,3,3,0,3,0,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2020-H2,jorge brito,5,4,2,2,1,0.0,0.0,0.5025000000000001,0.0,0.0,blanco_comun
+2020-H2,gabriel zaliasnik,3,3,3,0,0,1.0,0.3333333333333333,0.67,0.6666666666666666,,un_bloque
+2020-H2,gobierno de chile,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2020-H2,pablo maltés,3,3,0,3,0,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2020-H2,jaime naranjo,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2020-H2,luis rocafull,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2021-H1,andrés allamand,8,8,5,3,0,0.0,0.0,0.25125000000000003,0.4,0.3333333333333333,blanco_comun
+2021-H1,jorge abbott,4,4,0,4,0,0.0,0.0,0.5025000000000001,,0.5,un_bloque
+2021-H1,jorge ramírez,9,5,0,5,4,1.0,0.2,0.402,,0.4,un_bloque
+2021-H1,andrés celis,4,3,2,1,1,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H1,cristián larroulet,5,3,2,1,2,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H1,andrés molina,7,7,4,3,0,1.0,0.14285714285714285,0.2871428571428572,0.75,0.6666666666666666,puente
+2021-H1,camilo morán,6,6,4,2,0,0.0,0.0,0.335,0.25,0.0,blanco_comun
+2021-H1,tomás hirsch,4,3,1,2,1,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H1,maría josé hoffmann,10,9,6,3,1,1.0,0.1111111111111111,0.22333333333333336,0.3333333333333333,0.0,blanco_comun
+2021-H1,karin luck,3,3,1,2,0,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2021-H1,carmen gloria aravena,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2021-H1,rené saffirio,4,4,3,1,0,0.0,0.0,0.5025000000000001,0.3333333333333333,0.0,blanco_comun
+2021-H1,claudia mix,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H1,rodolfo carter,7,7,6,1,0,1.0,0.14285714285714285,0.2871428571428572,0.5,0.0,cruzado_equilibrado
+2021-H1,vlado mirosevic,10,8,5,3,2,-2.0,0.25,0.25125000000000003,0.2,0.3333333333333333,blanco_comun
+2021-H1,guillermo ramírez,6,5,4,1,1,1.0,0.2,0.402,0.5,0.0,cruzado_equilibrado
+2021-H1,juan carlos jobet,3,3,0,3,0,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2021-H1,marcelo schilling,5,5,2,3,0,1.0,0.2,0.402,0.5,0.3333333333333333,cruzado_equilibrado
+2021-H1,félix gonzález,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H1,pablo maltés,3,3,0,3,0,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2021-H1,joanna pérez,6,5,2,3,1,-1.0,0.2,0.402,1.0,1.0,puente
+2021-H1,víctor pérez,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H1,pepe auth,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,boris barrera,8,8,6,2,0,0.0,0.0,0.25125000000000003,0.3333333333333333,0.0,blanco_comun
+2021-H2,carlos bianchi,9,8,5,3,1,2.0,0.25,0.25125000000000003,0.4,0.0,blanco_comun
+2021-H2,jaime quintana,8,7,5,2,1,1.0,0.14285714285714285,0.2871428571428572,0.6,0.5,cruzado_equilibrado
+2021-H2,claudio alvarado,6,5,2,3,1,-1.0,0.2,0.402,0.5,0.6666666666666666,cruzado_equilibrado
+2021-H2,andrea parra,4,4,3,1,0,0.0,0.0,0.5025000000000001,0.3333333333333333,0.0,blanco_comun
+2021-H2,andrés chadwick,4,3,0,3,1,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2021-H2,andrés velasco,4,3,1,2,1,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,antonio barchiesi,3,3,0,3,0,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2021-H2,bárbara sepúlveda,5,4,3,1,1,0.0,0.0,0.5025000000000001,0.3333333333333333,0.0,blanco_comun
+2021-H2,camilo morán,6,6,1,5,0,0.0,0.0,0.335,0.0,0.4,blanco_comun
+2021-H2,jorge abbott,8,7,4,3,1,-1.0,0.14285714285714285,0.2871428571428572,0.0,0.0,blanco_comun
+2021-H2,carlos maldonado,4,4,4,0,0,2.0,0.5,0.5025000000000001,0.75,,un_bloque
+2021-H2,carmen frei,10,9,6,3,1,1.0,0.1111111111111111,0.22333333333333336,0.3333333333333333,0.0,blanco_comun
+2021-H2,marcela sabat,7,7,4,3,0,-1.0,0.14285714285714285,0.2871428571428572,0.5,0.6666666666666666,cruzado_equilibrado
+2021-H2,pedro browne,7,6,2,4,1,0.0,0.0,0.335,0.0,0.25,blanco_comun
+2021-H2,jorge pizarro,9,9,5,4,0,-1.0,0.1111111111111111,0.22333333333333336,0.4,0.5,cruzado_equilibrado
+2021-H2,juan pablo letelier,5,5,2,3,0,1.0,0.2,0.402,1.0,0.6666666666666666,puente
+2021-H2,catalina parot,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,hernán larraín matte,6,3,0,3,3,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2021-H2,constanza hube,4,3,2,1,1,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2021-H2,marcela cubillos,13,10,4,6,3,0.0,0.0,0.201,0.0,0.16666666666666666,blanco_comun
+2021-H2,eduardo artés,9,8,3,5,1,2.0,0.25,0.25125000000000003,0.0,0.0,blanco_comun
+2021-H2,cristóbal urruticoechea,3,3,0,3,0,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2021-H2,francisco saavedra,6,6,3,3,0,0.0,0.0,0.335,1.0,1.0,puente
+2021-H2,pancho saavedra,6,6,3,3,0,0.0,0.0,0.335,1.0,1.0,puente
+2021-H2,david sandoval,4,4,1,3,0,2.0,0.5,0.5025000000000001,1.0,0.3333333333333333,cruzado_equilibrado
+2021-H2,eduardo durán,4,4,0,4,0,2.0,0.5,0.5025000000000001,,0.25,un_bloque
+2021-H2,ena von baer,5,4,1,3,1,0.0,0.0,0.5025000000000001,0.0,0.3333333333333333,blanco_comun
+2021-H2,teresa marinovic,5,4,1,3,1,0.0,0.0,0.5025000000000001,0.0,0.3333333333333333,blanco_comun
+2021-H2,gloria naveillán,4,4,1,3,0,0.0,0.0,0.5025000000000001,0.0,0.3333333333333333,blanco_comun
+2021-H2,ximena ossandón,4,3,2,1,1,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2021-H2,evelyn matthei,8,8,3,5,0,0.0,0.0,0.25125000000000003,0.0,0.2,blanco_comun
+2021-H2,francisco undurraga,4,3,1,2,1,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H2,gaspar rivas,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H2,hugo herrera,6,6,2,4,0,0.0,0.0,0.335,0.0,0.25,blanco_comun
+2021-H2,jacqueline van rysselberghe,7,7,2,5,0,1.0,0.14285714285714285,0.2871428571428572,0.0,0.2,blanco_comun
+2021-H2,marco moreno,3,3,1,2,0,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,mauricio morales,4,4,2,2,0,0.0,0.0,0.5025000000000001,0.5,0.5,cruzado_equilibrado
+2021-H2,natalia piergentili,5,5,4,1,0,1.0,0.2,0.402,0.5,0.0,cruzado_equilibrado
+2021-H2,nicolás grau,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2021-H2,ricardo lagos weber,6,6,3,3,0,2.0,0.3333333333333333,0.335,0.6666666666666666,0.3333333333333333,cruzado_equilibrado
+2021-H2,álvaro elizalde,9,8,5,3,1,2.0,0.25,0.25125000000000003,0.4,0.0,blanco_comun
+2021-H2,josé miguel durana,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H2,iván norambuena,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H2,luz poblete,3,3,0,3,0,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2021-H2,nora cuevas,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2021-H2,victoria paz,3,3,0,3,0,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2021-H2,maría emilia undurraga,5,3,1,2,2,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,rené saffirio,3,3,1,2,0,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2021-H2,loreto carvajal,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2021-H2,pedro velásquez,6,6,2,4,0,0.0,0.0,0.335,0.0,0.25,blanco_comun
+2021-H2,pablo lorenzini,3,3,0,3,0,-1.0,0.3333333333333333,0.67,,0.6666666666666666,un_bloque
+2022-H1,alberto robles,2,2,0,2,0,0.0,0.0,0.8150000000000001,,0.5,un_bloque
+2022-H1,johannes kaiser,8,5,3,2,3,-1.0,0.2,0.326,0.0,0.0,blanco_comun
+2022-H1,gonzalo de la carrera,8,4,2,2,4,0.0,0.0,0.40750000000000003,0.0,0.0,blanco_comun
+2022-H1,ana maría gazmuri,2,2,1,1,0,0.0,0.0,0.8150000000000001,1.0,1.0,puente
+2022-H1,clara sagardía,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,cristián labbé,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,gaspar rivas,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,iván flores,10,10,5,5,0,0.0,0.0,0.163,0.4,0.4,blanco_comun
+2022-H1,rubén oyarzo,4,4,3,1,0,0.0,0.0,0.40750000000000003,0.6666666666666666,1.0,puente
+2022-H1,tomás hirsch,5,5,3,2,0,-1.0,0.2,0.326,0.3333333333333333,0.5,cruzado_equilibrado
+2022-H1,erika olivera,6,3,1,2,3,-1.0,0.3333333333333333,0.5433333333333333,1.0,1.0,puente
+2022-H1,gonzalo fuenzalida,8,7,6,1,1,1.0,0.14285714285714285,0.23285714285714287,0.5,0.0,cruzado_equilibrado
+2022-H1,andrés molina,3,3,2,1,0,1.0,0.3333333333333333,0.5433333333333333,0.5,0.0,cruzado_equilibrado
+2022-H1,josé miguel insulza,7,7,1,6,0,-1.0,0.14285714285714285,0.23285714285714287,0.0,0.5,cruzado_equilibrado
+2022-H1,juan luis castro,4,3,0,3,1,-1.0,0.3333333333333333,0.5433333333333333,,0.6666666666666666,un_bloque
+2022-H1,karla rubilar,2,2,0,2,0,0.0,0.0,0.8150000000000001,,0.5,un_bloque
+2022-H1,carolina marzán,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.5,1.0,cruzado_equilibrado
+2022-H1,claudia pascual,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.5,1.0,cruzado_equilibrado
+2022-H1,claudio alvarado,2,2,2,0,0,0.0,0.0,0.8150000000000001,0.5,,un_bloque
+2022-H1,hernán larraín,5,3,1,2,2,1.0,0.3333333333333333,0.5433333333333333,1.0,0.5,cruzado_equilibrado
+2022-H1,jaime bassa,6,3,1,2,3,-1.0,0.3333333333333333,0.5433333333333333,0.0,0.5,cruzado_equilibrado
+2022-H1,emilia schneider,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.5,1.0,cruzado_equilibrado
+2022-H1,diego calderón,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,felipe caamaño,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,felipe camaño,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H1,jaime quintana,4,3,1,2,1,1.0,0.3333333333333333,0.5433333333333333,1.0,0.5,cruzado_equilibrado
+2022-H1,ignacio briones,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.5,1.0,cruzado_equilibrado
+2022-H1,luz poblete,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.0,0.0,blanco_comun
+2022-H1,guido girardi,2,2,1,1,0,0.0,0.0,0.8150000000000001,1.0,1.0,puente
+2022-H1,héctor llaitul,3,3,2,1,0,-1.0,0.3333333333333333,0.5433333333333333,0.0,0.0,blanco_comun
+2022-H1,juan carlos garcía,3,3,1,2,0,-1.0,0.3333333333333333,0.5433333333333333,1.0,1.0,puente
+2022-H1,maría josé hoffmann,3,3,2,1,0,1.0,0.3333333333333333,0.5433333333333333,0.5,0.0,cruzado_equilibrado
+2022-H1,ximena órdenes,2,2,1,1,0,0.0,0.0,0.8150000000000001,1.0,1.0,puente
+2022-H1,rodrigo galilea,3,3,1,2,0,1.0,0.3333333333333333,0.5433333333333333,0.0,0.0,blanco_comun
+2022-H1,gabriel ascencio,2,2,2,0,0,0.0,0.0,0.8150000000000001,0.5,,un_bloque
+2022-H1,gastón saavedra,5,4,2,2,1,0.0,0.0,0.40750000000000003,0.5,0.5,cruzado_equilibrado
+2022-H1,gustavo benavente,2,2,0,2,0,0.0,0.0,0.8150000000000001,,0.5,un_bloque
+2022-H1,iván moreira,8,7,2,5,1,-1.0,0.14285714285714285,0.23285714285714287,0.0,0.4,blanco_comun
+2022-H1,juan francisco galli,2,2,0,2,0,0.0,0.0,0.8150000000000001,,0.5,un_bloque
+2022-H1,marcos ilabaca,5,5,1,4,0,-1.0,0.2,0.326,0.0,0.5,cruzado_equilibrado
+2022-H1,mauricio ojeda,3,3,1,2,0,1.0,0.3333333333333333,0.5433333333333333,0.0,0.0,blanco_comun
+2022-H1,miguel ángel calisto,3,3,0,3,0,1.0,0.3333333333333333,0.5433333333333333,,0.3333333333333333,un_bloque
+2022-H1,natalia piergentili,3,3,0,3,0,1.0,0.3333333333333333,0.5433333333333333,,0.3333333333333333,un_bloque
+2022-H1,raúl leiva,3,3,1,2,0,-1.0,0.3333333333333333,0.5433333333333333,0.0,0.5,cruzado_equilibrado
+2022-H1,roberto estay,2,2,0,2,0,0.0,0.0,0.8150000000000001,,0.5,un_bloque
+2022-H1,sebastián sichel,4,4,2,2,0,0.0,0.0,0.40750000000000003,0.0,0.0,blanco_comun
+2022-H1,stephany griffith-jones,2,2,1,1,0,0.0,0.0,0.8150000000000001,1.0,1.0,puente
+2022-H1,marcelo schilling,2,2,2,0,0,0.0,0.0,0.8150000000000001,0.5,,un_bloque
+2022-H1,tomás fuentes,2,2,1,1,0,0.0,0.0,0.8150000000000001,0.0,0.0,blanco_comun
+2022-H2,javier velasco,6,5,3,2,1,1.0,0.2,0.402,0.3333333333333333,0.0,blanco_comun
+2022-H2,alejandra sepúlveda,3,3,3,0,0,1.0,0.3333333333333333,0.67,0.6666666666666666,,un_bloque
+2022-H2,daniel manouchehri,14,11,5,6,3,1.0,0.09090909090909091,0.18272727272727274,0.8,0.6666666666666666,puente
+2022-H2,simón boric,4,3,1,2,1,-1.0,0.3333333333333333,0.67,1.0,1.0,puente
+2022-H2,camila flores,15,13,10,3,2,1.0,0.07692307692307693,0.15461538461538463,0.5,0.3333333333333333,cruzado_equilibrado
+2022-H2,manuel monsalve,8,7,5,2,1,1.0,0.14285714285714285,0.2871428571428572,0.8,1.0,puente
+2022-H2,eduardo barra,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2022-H2,carlos bianchi,6,6,5,1,0,0.0,0.0,0.335,0.6,1.0,puente
+2022-H2,fabiola campillai,8,7,5,2,1,1.0,0.14285714285714285,0.2871428571428572,0.6,0.5,cruzado_equilibrado
+2022-H2,guido girardi,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2022-H2,josé miguel insulza,5,5,5,0,0,1.0,0.2,0.402,0.6,,un_bloque
+2022-H2,ruth hurtado,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2022-H2,tomás lagomarsino,6,6,4,2,0,0.0,0.0,0.335,0.75,1.0,puente
+2022-H2,johannes kaiser,5,5,3,2,0,-1.0,0.2,0.402,0.0,0.0,blanco_comun
+2022-H2,ericka ñanco,3,3,3,0,0,-1.0,0.3333333333333333,0.67,0.3333333333333333,,un_bloque
+2022-H2,evelyn matthei,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2022-H2,ignacio walker,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2022-H2,francesca muñoz,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2022-H2,luz poblete,3,3,1,2,0,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2022-H2,mauricio ojeda,4,4,2,2,0,0.0,0.0,0.5025000000000001,0.0,0.0,blanco_comun
+2022-H2,víctor pino,9,8,5,3,1,0.0,0.0,0.25125000000000003,0.4,0.3333333333333333,blanco_comun
+2022-H2,gastón saavedra,3,3,3,0,0,-1.0,0.3333333333333333,0.67,0.3333333333333333,,un_bloque
+2022-H2,isabel allende,3,3,1,2,0,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2022-H2,maría candelaria acevedo,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2022-H2,natalia piergentili,7,7,7,0,0,1.0,0.14285714285714285,0.2871428571428572,0.5714285714285714,,un_bloque
+2023-H1,alberto undurraga,7,6,2,4,1,0.0,0.0,0.32166666666666666,0.5,0.5,cruzado_equilibrado
+2023-H1,héctor ulloa,3,2,1,1,1,0.0,0.0,0.965,1.0,1.0,puente
+2023-H1,alberto van klaveren,4,3,1,2,1,-1.0,0.3333333333333333,0.6433333333333333,1.0,1.0,puente
+2023-H1,alejandro kusanovic,2,2,1,1,0,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,alfonso de urresti,3,3,1,2,0,1.0,0.3333333333333333,0.6433333333333333,1.0,0.5,cruzado_equilibrado
+2023-H1,carlos bianchi,3,3,1,2,0,-1.0,0.3333333333333333,0.6433333333333333,0.0,0.5,cruzado_equilibrado
+2023-H1,fernando araos,6,3,2,1,3,-1.0,0.3333333333333333,0.6433333333333333,0.0,0.0,blanco_comun
+2023-H1,javier soto,7,2,1,1,5,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,jorge brito,3,3,2,1,0,-1.0,0.3333333333333333,0.6433333333333333,0.0,0.0,blanco_comun
+2023-H1,vlado mirosevic,18,16,9,7,2,0.0,0.0,0.120625,0.3333333333333333,0.2857142857142857,blanco_comun
+2023-H1,julieta brodsky,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,gonzalo winter,6,5,0,5,1,-1.0,0.2,0.386,,0.6,un_bloque
+2023-H1,tatiana rojas,7,7,3,4,0,-1.0,0.14285714285714285,0.2757142857142857,0.0,0.25,blanco_comun
+2023-H1,matías meza-lopehandía,3,3,0,3,0,1.0,0.3333333333333333,0.6433333333333333,,0.3333333333333333,un_bloque
+2023-H1,camilo escalona,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,daniel andrade,3,3,1,2,0,1.0,0.3333333333333333,0.6433333333333333,0.0,0.0,blanco_comun
+2023-H1,fidel espinoza,9,9,2,7,0,-1.0,0.1111111111111111,0.21444444444444444,0.0,0.42857142857142855,blanco_comun
+2023-H1,carmen hertz,3,3,2,1,0,-1.0,0.3333333333333333,0.6433333333333333,0.5,1.0,cruzado_equilibrado
+2023-H1,daniel núñez,5,5,1,4,0,-1.0,0.2,0.386,0.0,0.5,cruzado_equilibrado
+2023-H1,esteban valenzuela,4,4,1,3,0,0.0,0.0,0.4825,1.0,0.6666666666666666,puente
+2023-H1,fabiola campillai,5,4,1,3,1,0.0,0.0,0.4825,0.0,0.3333333333333333,blanco_comun
+2023-H1,gloria hutt,7,4,2,2,3,0.0,0.0,0.4825,0.0,0.0,blanco_comun
+2023-H1,karla rubilar,3,3,1,2,0,1.0,0.3333333333333333,0.6433333333333333,1.0,0.5,cruzado_equilibrado
+2023-H1,leonardo cubillos,3,3,1,2,0,-1.0,0.3333333333333333,0.6433333333333333,0.0,0.5,cruzado_equilibrado
+2023-H1,marcos ilabaca,4,4,1,3,0,0.0,0.0,0.4825,0.0,0.3333333333333333,blanco_comun
+2023-H1,matías ramírez,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,rodrigo delgado,2,2,1,1,0,0.0,0.0,0.965,1.0,1.0,puente
+2023-H1,paulina núñez,9,5,3,2,4,-1.0,0.2,0.386,0.0,0.0,blanco_comun
+2023-H1,cristián tapia,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,irací hassler,8,3,1,2,5,1.0,0.3333333333333333,0.6433333333333333,0.0,0.0,blanco_comun
+2023-H1,daniella cicardini,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,gonzalo de la carrera,3,2,1,1,1,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,karen medina,3,3,0,3,0,1.0,0.3333333333333333,0.6433333333333333,,0.3333333333333333,un_bloque
+2023-H1,juan sutil,5,5,3,2,0,1.0,0.2,0.386,0.3333333333333333,0.0,blanco_comun
+2023-H1,volodímir zelenski,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,loreto carvajal,4,4,1,3,0,0.0,0.0,0.4825,0.0,0.3333333333333333,blanco_comun
+2023-H1,erika olivera,4,3,2,1,1,1.0,0.3333333333333333,0.6433333333333333,1.0,1.0,puente
+2023-H1,felipe guevara,2,2,1,1,0,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,francisco vidal,2,2,1,1,0,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,gastón saavedra,3,3,1,2,0,-1.0,0.3333333333333333,0.6433333333333333,0.0,0.5,cruzado_equilibrado
+2023-H1,josé carlos meza,3,3,0,3,0,1.0,0.3333333333333333,0.6433333333333333,,0.3333333333333333,un_bloque
+2023-H1,josé garcía ruminot,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,tomás lagomarsino,3,3,2,1,0,1.0,0.3333333333333333,0.6433333333333333,0.5,0.0,cruzado_equilibrado
+2023-H1,ricardo cifuentes,2,2,0,2,0,0.0,0.0,0.965,,0.5,un_bloque
+2023-H1,gonzalo simón,2,2,1,1,0,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H1,víctor torres,2,2,1,1,0,0.0,0.0,0.965,0.0,0.0,blanco_comun
+2023-H2,gobierno,2,2,1,1,0,0.0,0.0,0.775,0.0,0.0,blanco_comun
+2023-H2,luis hermosilla,4,2,0,2,2,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,andrés giordano,3,3,3,0,0,-1.0,0.3333333333333333,0.5166666666666667,0.3333333333333333,,un_bloque
+2023-H2,raúl leiva,3,3,1,2,0,1.0,0.3333333333333333,0.5166666666666667,1.0,0.5,cruzado_equilibrado
+2023-H2,anuar quesille,3,2,1,1,1,0.0,0.0,0.775,1.0,1.0,puente
+2023-H2,paulina vodanovic,11,11,3,8,0,-1.0,0.09090909090909091,0.1409090909090909,0.0,0.375,blanco_comun
+2023-H2,boris barrera,3,3,0,3,0,-1.0,0.3333333333333333,0.5166666666666667,,0.6666666666666666,un_bloque
+2023-H2,josé luis yáñez,3,2,1,1,1,0.0,0.0,0.775,0.0,0.0,blanco_comun
+2023-H2,niu qingbao,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,ricardo cifuentes,7,6,3,3,1,0.0,0.0,0.25833333333333336,0.3333333333333333,0.3333333333333333,blanco_comun
+2023-H2,ricardo lagos weber,5,5,0,5,0,-1.0,0.2,0.31,,0.6,un_bloque
+2023-H2,gloria naveillán,4,3,0,3,1,1.0,0.3333333333333333,0.5166666666666667,,0.3333333333333333,un_bloque
+2023-H2,carmen gloria aravena,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,jaime quintana,3,3,0,3,0,-1.0,0.3333333333333333,0.5166666666666667,,0.6666666666666666,un_bloque
+2023-H2,vlado mirosevic,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,daniel núñez,3,3,1,2,0,-1.0,0.3333333333333333,0.5166666666666667,0.0,0.5,cruzado_equilibrado
+2023-H2,gloria hutt,7,5,1,4,2,1.0,0.2,0.31,0.0,0.25,blanco_comun
+2023-H2,rubén oyarzo,5,5,1,4,0,1.0,0.2,0.31,0.0,0.25,blanco_comun
+2023-H2,esteban valenzuela,2,2,1,1,0,0.0,0.0,0.775,1.0,1.0,puente
+2023-H2,luis silva,2,2,1,1,0,0.0,0.0,0.775,0.0,0.0,blanco_comun
+2023-H2,iván flores,3,3,1,2,0,-1.0,0.3333333333333333,0.5166666666666667,0.0,0.5,cruzado_equilibrado
+2023-H2,mercedes bulnes,4,3,0,3,1,1.0,0.3333333333333333,0.5166666666666667,,0.3333333333333333,un_bloque
+2023-H2,miguel ángel becker,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,paulina núñez,5,2,1,1,3,0.0,0.0,0.775,0.0,0.0,blanco_comun
+2023-H2,joanna pérez,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,tomás hirsch,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2023-H2,tomás lagomarsino,2,2,0,2,0,0.0,0.0,0.775,,0.5,un_bloque
+2024-H1,aldo duque,4,4,4,0,0,0.0,0.0,0.4925,0.5,,un_bloque
+2024-H1,alejandra placencia,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,alfonso de urresti,4,4,3,1,0,0.0,0.0,0.4925,0.3333333333333333,0.0,blanco_comun
+2024-H1,ana maría gazmuri,3,3,1,2,0,1.0,0.3333333333333333,0.6566666666666666,1.0,0.5,cruzado_equilibrado
+2024-H1,luis hermosilla,4,3,1,2,1,1.0,0.3333333333333333,0.6566666666666666,1.0,0.5,cruzado_equilibrado
+2024-H1,maite orsini,8,7,4,3,1,-1.0,0.14285714285714285,0.2814285714285714,0.0,0.0,blanco_comun
+2024-H1,antonia orellana,2,2,1,1,0,0.0,0.0,0.985,1.0,1.0,puente
+2024-H1,marcela cubillos,14,11,6,5,3,-1.0,0.09090909090909091,0.17909090909090908,0.5,0.6,cruzado_equilibrado
+2024-H1,camila rojas,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,tomás de rementería,3,3,0,3,0,1.0,0.3333333333333333,0.6566666666666666,,0.3333333333333333,un_bloque
+2024-H1,ángel valencia,4,2,1,1,2,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,carlos bianchi,3,3,0,3,0,1.0,0.3333333333333333,0.6566666666666666,,0.3333333333333333,un_bloque
+2024-H1,diosdado cabello,3,3,1,2,0,1.0,0.3333333333333333,0.6566666666666666,0.0,0.0,blanco_comun
+2024-H1,pedro araya,11,11,6,5,0,-1.0,0.09090909090909091,0.17909090909090908,0.16666666666666666,0.2,blanco_comun
+2024-H1,tomás vodanovic,10,8,5,3,2,0.0,0.0,0.24625,0.6,0.6666666666666666,puente
+2024-H1,cecilia morel,3,2,1,1,1,0.0,0.0,0.985,1.0,1.0,puente
+2024-H1,sebastián piñera echenique,4,3,1,2,1,1.0,0.3333333333333333,0.6566666666666666,1.0,0.5,cruzado_equilibrado
+2024-H1,claudia pascual,3,3,2,1,0,-1.0,0.3333333333333333,0.6566666666666666,0.0,0.0,blanco_comun
+2024-H1,cristóbal urruticoechea,3,2,1,1,1,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,daniel reyes,2,2,1,1,0,0.0,0.0,0.985,1.0,1.0,puente
+2024-H1,daniela serrano,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,leonardo soto,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,jaime gazmuri,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,mauricio ojeda,5,5,3,2,0,-1.0,0.2,0.394,0.0,0.0,blanco_comun
+2024-H1,emilia ríos,2,2,2,0,0,0.0,0.0,0.985,0.5,,un_bloque
+2024-H1,michelle bachelet,5,5,2,3,0,-1.0,0.2,0.394,0.5,0.6666666666666666,cruzado_equilibrado
+2024-H1,raúl leiva,3,3,1,2,0,-1.0,0.3333333333333333,0.6566666666666666,1.0,1.0,puente
+2024-H1,iván flores,7,6,2,4,1,0.0,0.0,0.3283333333333333,0.0,0.25,blanco_comun
+2024-H1,ximena órdenes,3,3,1,2,0,-1.0,0.3333333333333333,0.6566666666666666,1.0,1.0,puente
+2024-H1,francisco pulgar,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,francisco undurraga,4,4,2,2,0,0.0,0.0,0.4925,0.5,0.5,cruzado_equilibrado
+2024-H1,franco parisi,5,5,2,3,0,1.0,0.2,0.394,0.0,0.0,blanco_comun
+2024-H1,félix gonzález,3,2,0,2,1,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,gastón saavedra,3,3,1,2,0,1.0,0.3333333333333333,0.6566666666666666,0.0,0.0,blanco_comun
+2024-H1,gil artzyeli,3,3,1,2,0,1.0,0.3333333333333333,0.6566666666666666,0.0,0.0,blanco_comun
+2024-H1,javiera morales,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,jorge brito,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,josé garcía,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,nicolás maduro,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,partido comunista,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,ricardo mewes,2,2,0,2,0,0.0,0.0,0.985,,0.5,un_bloque
+2024-H1,sergio bitar,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,sergio muñoz,3,2,1,1,1,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H1,gustavo sanhueza,3,3,1,2,0,1.0,0.3333333333333333,0.6566666666666666,1.0,0.5,cruzado_equilibrado
+2024-H1,marisela santibáñez,2,2,1,1,0,0.0,0.0,0.985,0.0,0.0,blanco_comun
+2024-H2,alberto undurraga,5,5,0,5,0,1.0,0.2,0.314,,0.4,un_bloque
+2024-H2,alejandra sepúlveda,3,3,1,2,0,-1.0,0.3333333333333333,0.5233333333333333,0.0,0.5,cruzado_equilibrado
+2024-H2,gloria hutt,4,3,1,2,1,1.0,0.3333333333333333,0.5233333333333333,0.0,0.0,blanco_comun
+2024-H2,alfonso de urresti,2,2,0,2,0,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,omar sabat,4,3,1,2,1,1.0,0.3333333333333333,0.5233333333333333,0.0,0.0,blanco_comun
+2024-H2,ximena aguilera,4,3,2,1,1,-1.0,0.3333333333333333,0.5233333333333333,0.5,1.0,cruzado_equilibrado
+2024-H2,daniel melo,4,4,1,3,0,0.0,0.0,0.3925,0.0,0.3333333333333333,blanco_comun
+2024-H2,javiera morales,4,4,1,3,0,0.0,0.0,0.3925,0.0,0.3333333333333333,blanco_comun
+2024-H2,lorena pizarro,4,3,1,2,1,1.0,0.3333333333333333,0.5233333333333333,0.0,0.0,blanco_comun
+2024-H2,manuel guerra,5,4,2,2,1,0.0,0.0,0.3925,0.5,0.5,cruzado_equilibrado
+2024-H2,andrés giordano,4,4,2,2,0,0.0,0.0,0.3925,0.5,0.5,cruzado_equilibrado
+2024-H2,andrés jouannet,3,2,0,2,1,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,leonardo soto,3,3,1,2,0,1.0,0.3333333333333333,0.5233333333333333,1.0,0.5,cruzado_equilibrado
+2024-H2,carmen hertz,5,4,2,2,1,0.0,0.0,0.3925,0.0,0.0,blanco_comun
+2024-H2,cristián labbé,3,3,2,1,0,1.0,0.3333333333333333,0.5233333333333333,0.5,0.0,cruzado_equilibrado
+2024-H2,johannes kaiser,12,9,3,6,3,1.0,0.1111111111111111,0.17444444444444446,0.0,0.16666666666666666,blanco_comun
+2024-H2,carlos bianchi,3,3,0,3,0,1.0,0.3333333333333333,0.5233333333333333,,0.3333333333333333,un_bloque
+2024-H2,tomás lagomarsino,3,3,2,1,0,1.0,0.3333333333333333,0.5233333333333333,0.5,0.0,cruzado_equilibrado
+2024-H2,carlos larraín,2,2,2,0,0,0.0,0.0,0.785,0.5,,un_bloque
+2024-H2,daniel jadue,4,3,0,3,1,1.0,0.3333333333333333,0.5233333333333333,,0.3333333333333333,un_bloque
+2024-H2,helia molina,2,2,0,2,0,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,jaime quintana,3,3,0,3,0,-1.0,0.3333333333333333,0.5233333333333333,,0.6666666666666666,un_bloque
+2024-H2,josé miguel insulza,4,3,0,3,1,-1.0,0.3333333333333333,0.5233333333333333,,0.6666666666666666,un_bloque
+2024-H2,ángel valencia,3,2,1,1,1,0.0,0.0,0.785,0.0,0.0,blanco_comun
+2024-H2,mercedes bulnes,5,4,2,2,1,0.0,0.0,0.3925,1.0,1.0,puente
+2024-H2,paulina núñez,3,3,0,3,0,1.0,0.3333333333333333,0.5233333333333333,,0.3333333333333333,un_bloque
+2024-H2,jorge alessandri,6,4,2,2,2,0.0,0.0,0.3925,0.0,0.0,blanco_comun
+2024-H2,ximena rincón,6,6,3,3,0,0.0,0.0,0.26166666666666666,0.3333333333333333,0.3333333333333333,blanco_comun
+2024-H2,rodolfo carter,5,2,2,0,3,0.0,0.0,0.785,0.5,,un_bloque
+2024-H2,nicolás grau,3,2,0,2,1,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,jorge brito,4,4,2,2,0,0.0,0.0,0.3925,0.0,0.0,blanco_comun
+2024-H2,erika olivera,3,2,0,2,1,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,luz ebensperger,5,5,1,4,0,1.0,0.2,0.314,0.0,0.25,blanco_comun
+2024-H2,emilia ríos,2,2,1,1,0,0.0,0.0,0.785,0.0,0.0,blanco_comun
+2024-H2,karla rubilar,4,2,2,0,2,0.0,0.0,0.785,0.5,,un_bloque
+2024-H2,nicolás maduro,3,3,1,2,0,1.0,0.3333333333333333,0.5233333333333333,0.0,0.0,blanco_comun
+2024-H2,maisa rojas,2,2,1,1,0,0.0,0.0,0.785,0.0,0.0,blanco_comun
+2024-H2,francisco huenchumilla,2,2,0,2,0,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,félix gonzález,3,2,0,2,1,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,gastón saavedra,5,5,2,3,0,1.0,0.2,0.314,0.5,0.3333333333333333,cruzado_equilibrado
+2024-H2,pedro araya,2,2,0,2,0,0.0,0.0,0.785,,0.5,un_bloque
+2024-H2,rafael prohens,2,2,1,1,0,0.0,0.0,0.785,1.0,1.0,puente
+2025-H1,andrés giordano,4,3,0,3,1,-1.0,0.3333333333333333,0.6033333333333334,,0.6666666666666666,un_bloque
+2025-H1,gael yeomans,9,9,3,6,0,-1.0,0.1111111111111111,0.20111111111111113,0.0,0.3333333333333333,blanco_comun
+2025-H1,alejandra placencia,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,julio salas,11,5,2,3,6,-1.0,0.2,0.362,0.0,0.3333333333333333,blanco_comun
+2025-H1,paulina núñez,9,7,3,4,2,-1.0,0.14285714285714285,0.25857142857142856,0.3333333333333333,0.5,cruzado_equilibrado
+2025-H1,ana lya uriarte,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,andrés celis,3,2,0,2,1,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,consuelo veloso,3,3,3,0,0,-1.0,0.3333333333333333,0.6033333333333334,0.3333333333333333,,un_bloque
+2025-H1,daniel melo,3,3,2,1,0,-1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,helia molina,3,3,1,2,0,-1.0,0.3333333333333333,0.6033333333333334,1.0,1.0,puente
+2025-H1,antonio walker,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,arturo barrios,3,3,0,3,0,-1.0,0.3333333333333333,0.6033333333333334,,0.6666666666666666,un_bloque
+2025-H1,beatriz sánchez,3,3,0,3,0,-1.0,0.3333333333333333,0.6033333333333334,,0.6666666666666666,un_bloque
+2025-H1,camila musante,5,5,1,4,0,1.0,0.2,0.362,0.0,0.25,blanco_comun
+2025-H1,camilo escalona,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,camilo morán,2,2,1,1,0,0.0,0.0,0.905,0.0,0.0,blanco_comun
+2025-H1,carla morales,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,héctor ulloa,3,3,1,2,0,1.0,0.3333333333333333,0.6033333333333334,1.0,0.5,cruzado_equilibrado
+2025-H1,carlos montes,5,5,1,4,0,1.0,0.2,0.362,0.0,0.25,blanco_comun
+2025-H1,felipe kast,16,12,5,7,4,0.0,0.0,0.15083333333333335,0.6,0.5714285714285714,puente
+2025-H1,cristóbal barra,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,fernando chomali,7,7,3,4,0,-1.0,0.14285714285714285,0.25857142857142856,1.0,1.0,puente
+2025-H1,gastón saavedra,6,5,1,4,1,1.0,0.2,0.362,1.0,0.5,cruzado_equilibrado
+2025-H1,jorge correa sutil,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,juan luis castro,6,6,2,4,0,0.0,0.0,0.3016666666666667,0.0,0.25,blanco_comun
+2025-H1,leonardo cubillos,3,3,0,3,0,1.0,0.3333333333333333,0.6033333333333334,,0.3333333333333333,un_bloque
+2025-H1,manuel monsalve,3,3,1,2,0,1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,marcos ilabaca,7,7,2,5,0,1.0,0.14285714285714285,0.25857142857142856,0.0,0.2,blanco_comun
+2025-H1,rubén oyarzo,3,3,1,2,0,-1.0,0.3333333333333333,0.6033333333333334,0.0,0.5,cruzado_equilibrado
+2025-H1,cristián monckeberg,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,daniella cicardini,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,juan castro,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,hernán cortés,2,2,1,1,0,0.0,0.0,0.905,0.0,0.0,blanco_comun
+2025-H1,daniela serrano,3,3,0,3,0,-1.0,0.3333333333333333,0.6033333333333334,,0.6666666666666666,un_bloque
+2025-H1,diego pardow,3,2,1,1,1,0.0,0.0,0.905,0.0,0.0,blanco_comun
+2025-H1,diego schalper,12,12,6,6,0,0.0,0.0,0.15083333333333335,0.3333333333333333,0.3333333333333333,blanco_comun
+2025-H1,felipe alessandri,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,felipe larraín,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,ignacio briones,2,2,1,1,0,0.0,0.0,0.905,1.0,1.0,puente
+2025-H1,maría josé gatica,4,4,2,2,0,0.0,0.0,0.4525,0.5,0.5,cruzado_equilibrado
+2025-H1,maría josé hoffmann,3,3,3,0,0,1.0,0.3333333333333333,0.6033333333333334,0.6666666666666666,,un_bloque
+2025-H1,matías walker,5,5,3,2,0,1.0,0.2,0.362,0.6666666666666666,0.5,cruzado_equilibrado
+2025-H1,sebastián sichel,4,4,2,2,0,0.0,0.0,0.4525,0.5,0.5,cruzado_equilibrado
+2025-H1,fabiola campillai,3,3,2,1,0,-1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,jorge brito,5,2,1,1,3,0.0,0.0,0.905,0.0,0.0,blanco_comun
+2025-H1,rojo edwards,8,7,3,4,1,1.0,0.14285714285714285,0.25857142857142856,0.3333333333333333,0.25,blanco_comun
+2025-H1,jorge sharp,3,2,0,2,1,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,miguel ángel calisto,4,3,1,2,1,1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,pamela jiles,5,3,2,1,2,1.0,0.3333333333333333,0.6033333333333334,0.5,0.0,cruzado_equilibrado
+2025-H1,raúl soto,3,3,1,2,0,1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,susana jiménez,2,2,0,2,0,0.0,0.0,0.905,,0.5,un_bloque
+2025-H1,gaspar rivas,3,3,2,1,0,-1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H1,javiera morales,4,3,2,1,1,-1.0,0.3333333333333333,0.6033333333333334,0.5,1.0,cruzado_equilibrado
+2025-H1,tomás hirsch,3,3,1,2,0,-1.0,0.3333333333333333,0.6033333333333334,0.0,0.5,cruzado_equilibrado
+2025-H1,partido republicano,2,2,1,1,0,0.0,0.0,0.905,0.0,0.0,blanco_comun
+2025-H1,maite orsini,4,3,1,2,1,1.0,0.3333333333333333,0.6033333333333334,0.0,0.0,blanco_comun
+2025-H2,harold mayne-nicholls,5,4,3,1,1,0.0,0.0,0.5025000000000001,0.6666666666666666,1.0,puente
+2025-H2,iván flores,10,7,3,4,3,1.0,0.14285714285714285,0.2871428571428572,0.3333333333333333,0.25,blanco_comun
+2025-H2,manahi pakarati,6,4,2,2,2,0.0,0.0,0.5025000000000001,0.0,0.0,blanco_comun
+2025-H2,rodrigo galilea,22,17,12,5,5,1.0,0.058823529411764705,0.11823529411764708,0.4166666666666667,0.2,blanco_comun
+2025-H2,andrea balladares,6,4,4,0,2,0.0,0.0,0.5025000000000001,0.5,,un_bloque
+2025-H2,andrés couble,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,camila musante,5,5,3,2,0,-1.0,0.2,0.402,0.0,0.0,blanco_comun
+2025-H2,camila flores,6,5,3,2,1,1.0,0.2,0.402,0.3333333333333333,0.0,blanco_comun
+2025-H2,josé carlos meza,6,6,3,3,0,0.0,0.0,0.335,0.3333333333333333,0.3333333333333333,blanco_comun
+2025-H2,maría luisa cordero,4,3,2,1,1,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2025-H2,pedro araya,8,8,2,6,0,0.0,0.0,0.25125000000000003,0.0,0.3333333333333333,blanco_comun
+2025-H2,sergio yáber,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2025-H2,claudio alvarado,6,5,4,1,1,1.0,0.2,0.402,0.75,1.0,puente
+2025-H2,juan manuel santa cruz,9,7,5,2,2,-1.0,0.14285714285714285,0.2871428571428572,0.4,0.5,cruzado_equilibrado
+2025-H2,maría josé hoffmann,5,5,4,1,0,1.0,0.2,0.402,0.5,0.0,cruzado_equilibrado
+2025-H2,ximena ossandón,13,11,8,3,2,-1.0,0.09090909090909091,0.18272727272727274,0.25,0.0,blanco_comun
+2025-H2,eduardo artés,5,5,3,2,0,-1.0,0.2,0.402,0.0,0.0,blanco_comun
+2025-H2,rodolfo carter,8,8,5,3,0,2.0,0.25,0.25125000000000003,0.4,0.0,blanco_comun
+2025-H2,carlos bianchi,4,3,0,3,1,1.0,0.3333333333333333,0.67,,0.3333333333333333,un_bloque
+2025-H2,javier etcheberry,12,9,4,5,3,1.0,0.1111111111111111,0.22333333333333336,0.0,0.0,blanco_comun
+2025-H2,carmen gloria aravena,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.5,1.0,cruzado_equilibrado
+2025-H2,carmen hertz,6,6,3,3,0,0.0,0.0,0.335,0.0,0.0,blanco_comun
+2025-H2,guido girardi,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,fabiola campillai,10,3,1,2,7,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,tomás hirsch,5,5,2,3,0,1.0,0.2,0.402,0.5,0.3333333333333333,cruzado_equilibrado
+2025-H2,daniela cicardini,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,jaime araya,7,7,3,4,0,1.0,0.14285714285714285,0.2871428571428572,0.0,0.0,blanco_comun
+2025-H2,fidel espinoza,9,8,2,6,1,2.0,0.25,0.25125000000000003,0.0,0.16666666666666666,blanco_comun
+2025-H2,daniel melo,6,6,2,4,0,0.0,0.0,0.335,0.0,0.25,blanco_comun
+2025-H2,diego paco,4,4,2,2,0,2.0,0.5,0.5025000000000001,0.5,0.0,cruzado_equilibrado
+2025-H2,felipe kast,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2025-H2,francisco chahuán,10,5,3,2,5,1.0,0.2,0.402,0.6666666666666666,0.5,cruzado_equilibrado
+2025-H2,karim bianchi,3,3,1,2,0,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2025-H2,emilia nuyado,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2025-H2,matías ramírez,3,3,2,1,0,-1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2025-H2,emilia schneider,3,3,1,2,0,-1.0,0.3333333333333333,0.67,1.0,1.0,puente
+2025-H2,esteban valenzuela,4,3,1,2,1,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,flavia torrealba,4,3,1,2,1,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2025-H2,fernando chomali,3,3,2,1,0,1.0,0.3333333333333333,0.67,1.0,1.0,puente
+2025-H2,iván moreira,6,5,2,3,1,-1.0,0.2,0.402,0.5,0.6666666666666666,cruzado_equilibrado
+2025-H2,miguel ángel calisto,7,6,4,2,1,2.0,0.3333333333333333,0.335,0.5,0.0,cruzado_equilibrado
+2025-H2,paulina núñez,6,5,3,2,1,1.0,0.2,0.402,0.6666666666666666,0.5,cruzado_equilibrado
+2025-H2,rodrigo álvarez,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2025-H2,rojo edwards,5,4,2,2,1,0.0,0.0,0.5025000000000001,0.0,0.0,blanco_comun
+2025-H2,ruth hurtado,6,5,5,0,1,1.0,0.2,0.402,0.6,,un_bloque
+2025-H2,gastón saavedra,3,3,1,2,0,-1.0,0.3333333333333333,0.67,0.0,0.5,cruzado_equilibrado
+2025-H2,jaime sáez,3,3,1,2,0,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2025-H2,jorge sharp,3,3,1,2,0,1.0,0.3333333333333333,0.67,1.0,0.5,cruzado_equilibrado
+2025-H2,josé miguel insulza,7,6,2,4,1,0.0,0.0,0.335,0.5,0.5,cruzado_equilibrado
+2025-H2,manuel monsalve,3,3,1,2,0,1.0,0.3333333333333333,0.67,0.0,0.0,blanco_comun
+2025-H2,vanessa kaiser,3,3,2,1,0,1.0,0.3333333333333333,0.67,0.5,0.0,cruzado_equilibrado
+2026-H1,francisco pérez mackenna,3,3,2,1,0,-1.0,0.3333333333333333,0.5366666666666667,0.5,1.0,cruzado_equilibrado
+2026-H1,alejandro kusanovic,3,3,1,2,0,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,fernando rabat,6,2,1,1,4,0.0,0.0,0.805,1.0,1.0,puente
+2026-H1,andrés celis,3,3,1,2,0,-1.0,0.3333333333333333,0.5366666666666667,0.0,0.5,cruzado_equilibrado
+2026-H1,luis cordero,4,4,1,3,0,0.0,0.0,0.4025,1.0,0.6666666666666666,puente
+2026-H1,andrés longton,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,santiago montt,4,3,1,2,1,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,boris barrera,3,3,1,2,0,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,claudio araya,3,3,1,2,0,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,carolina tohá,6,6,3,3,0,0.0,0.0,0.26833333333333337,0.0,0.0,blanco_comun
+2026-H1,carlos gajardo,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,claudia pascual,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,pablo longueira,3,3,0,3,0,1.0,0.3333333333333333,0.5366666666666667,,0.3333333333333333,un_bloque
+2026-H1,gustavo gatica,4,4,1,3,0,0.0,0.0,0.4025,1.0,0.6666666666666666,puente
+2026-H1,matías ramírez,3,3,1,2,0,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,tomás hirsch,4,4,2,2,0,0.0,0.0,0.4025,0.0,0.0,blanco_comun
+2026-H1,cristián contreras,4,3,3,0,1,-1.0,0.3333333333333333,0.5366666666666667,0.3333333333333333,,un_bloque
+2026-H1,lautaro carmona,7,7,4,3,0,1.0,0.14285714285714285,0.23,0.25,0.0,blanco_comun
+2026-H1,fidel espinoza,4,3,2,1,1,-1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,diego schalper,7,7,4,3,0,-1.0,0.14285714285714285,0.23,0.25,0.3333333333333333,blanco_comun
+2026-H1,stefan kramer,3,2,1,1,1,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,felipe kast,4,3,2,1,1,1.0,0.3333333333333333,0.5366666666666667,0.5,0.0,cruzado_equilibrado
+2026-H1,manuel josé ossandón,7,4,2,2,3,0.0,0.0,0.4025,0.5,0.5,cruzado_equilibrado
+2026-H1,fernando chomali,2,2,1,1,0,0.0,0.0,0.805,1.0,1.0,puente
+2026-H1,francisco huenchumilla,2,2,2,0,0,0.0,0.0,0.805,0.5,,un_bloque
+2026-H1,gonzalo winter,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,iván flores,5,3,2,1,2,-1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,jaime araya,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,lorena fries,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,lorena pizarro,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,maría josé hoffmann,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,matías walker,7,4,2,2,3,0.0,0.0,0.4025,0.5,0.5,cruzado_equilibrado
+2026-H1,raúl soto,3,3,1,2,0,-1.0,0.3333333333333333,0.5366666666666667,0.0,0.5,cruzado_equilibrado
+2026-H1,rodrigo galilea,3,3,2,1,0,-1.0,0.3333333333333333,0.5366666666666667,0.5,1.0,cruzado_equilibrado
+2026-H1,sergio gahona,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,vlado mirosevic,3,3,1,2,0,1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,yasna provoste,3,3,2,1,0,-1.0,0.3333333333333333,0.5366666666666667,0.0,0.0,blanco_comun
+2026-H1,tomás rau,2,2,1,1,0,0.0,0.0,0.805,1.0,1.0,puente
+2026-H1,guillermo petersen,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun
+2026-H1,macarena lobos,2,2,0,2,0,0.0,0.0,0.805,,0.5,un_bloque
+2026-H1,maurice khamis,2,2,0,2,0,0.0,0.0,0.805,,0.5,un_bloque
+2026-H1,may chomali,2,2,1,1,0,0.0,0.0,0.805,1.0,1.0,puente
+2026-H1,partido comunista,2,2,1,1,0,0.0,0.0,0.805,0.0,0.0,blanco_comun

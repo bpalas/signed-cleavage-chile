@@ -1,0 +1,24 @@
+# Normaliza line endings: el repo guarda LF, el working copy usa el del SO.
+# Evita los warnings "LF will be replaced by CRLF" y diffs sucios en Windows.
+* text=auto eol=lf
+
+# Código y texto: siempre LF
+*.py    text eol=lf
+*.md    text eol=lf
+*.tex   text eol=lf
+*.bib   text eol=lf
+*.csv   text eol=lf
+*.txt   text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.cls   text eol=lf
+*.html  text eol=lf
+
+# Binarios: nunca tocar
+*.parquet binary
+*.png     binary
+*.jpg     binary
+*.pdf     binary
+*.zip     binary
+*.xlsx    binary

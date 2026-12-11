@@ -1,0 +1,1684 @@
+actor,n_neutral,n_present,n_un_bloque,n_ambos,n_aislado_eje,frac_neutral
+loreto carvajal,12,15,8.0,2.0,2.0,0.8
+marcelo schilling,11,13,6.0,5.0,0.0,0.8461538461538461
+alfredo moreno,11,14,8.0,1.0,2.0,0.7857142857142857
+rené saffirio,11,15,6.0,3.0,2.0,0.7333333333333333
+gastón saavedra,11,15,3.0,7.0,1.0,0.7333333333333333
+rodolfo carter,11,18,7.0,2.0,2.0,0.6111111111111112
+pedro araya,11,22,7.0,3.0,1.0,0.5
+maría josé hoffmann,11,23,4.0,5.0,2.0,0.4782608695652174
+rafael prohens,10,11,7.0,2.0,1.0,0.9090909090909091
+helia molina,10,12,7.0,2.0,1.0,0.8333333333333334
+erika olivera,10,13,6.0,3.0,1.0,0.7692307692307693
+jorge sharp,10,14,7.0,2.0,1.0,0.7142857142857143
+felipe harboe,10,15,7.0,3.0,0.0,0.6666666666666666
+daniella cicardini,10,16,10.0,0.0,0.0,0.625
+carlos bianchi,10,17,6.0,3.0,1.0,0.5882352941176471
+gonzalo blumel,10,19,6.0,1.0,3.0,0.5263157894736842
+paulina núñez,10,21,2.0,8.0,0.0,0.47619047619047616
+daniela cicardini,9,9,8.0,1.0,0.0,1.0
+gaspar rivas,9,13,4.0,3.0,2.0,0.6923076923076923
+felipe alessandri,9,13,6.0,3.0,0.0,0.6923076923076923
+david sandoval,9,13,7.0,1.0,1.0,0.6923076923076923
+germán codina,9,13,4.0,2.0,3.0,0.6923076923076923
+pablo longueira,9,13,7.0,1.0,1.0,0.6923076923076923
+sergio gahona,9,13,7.0,2.0,0.0,0.6923076923076923
+eduardo durán,9,13,8.0,1.0,0.0,0.6923076923076923
+leonidas romero,9,13,7.0,1.0,1.0,0.6923076923076923
+víctor pérez,9,14,5.0,3.0,1.0,0.6428571428571429
+bernardo berger,9,14,8.0,1.0,0.0,0.6428571428571429
+jorge rathgeb,9,15,9.0,0.0,0.0,0.6
+miguel ángel calisto,9,15,5.0,4.0,0.0,0.6
+carmen gloria aravena,9,15,6.0,3.0,0.0,0.6
+alberto undurraga,9,16,7.0,1.0,1.0,0.5625
+jorge brito,9,16,1.0,6.0,2.0,0.5625
+tomás hirsch,9,19,3.0,6.0,0.0,0.47368421052631576
+karla rubilar,9,20,6.0,3.0,0.0,0.45
+fidel espinoza,9,22,5.0,4.0,0.0,0.4090909090909091
+nicolás maduro,8,8,3.0,3.0,2.0,1.0
+mauricio morales,8,8,5.0,3.0,0.0,1.0
+kenneth pugh,8,8,7.0,1.0,0.0,1.0
+partido comunista,8,9,3.0,5.0,0.0,0.8888888888888888
+harry jürgensen,8,9,5.0,1.0,2.0,0.8888888888888888
+héctor ulloa,8,9,6.0,2.0,0.0,0.8888888888888888
+jorge bermúdez,8,10,6.0,1.0,1.0,0.8
+josé miguel durana,8,10,6.0,2.0,0.0,0.8
+víctor pino,8,10,6.0,1.0,1.0,0.8
+fernando atria,8,11,5.0,1.0,2.0,0.7272727272727273
+daniel melo,8,11,2.0,4.0,2.0,0.7272727272727273
+cristián larroulet,8,11,6.0,2.0,0.0,0.7272727272727273
+ximena órdenes,8,12,4.0,2.0,2.0,0.6666666666666666
+carolina marzán,8,12,4.0,2.0,2.0,0.6666666666666666
+álvaro carter,8,12,7.0,0.0,1.0,0.6666666666666666
+francisco vidal,8,13,6.0,1.0,1.0,0.6153846153846154
+ana lya uriarte,8,14,6.0,2.0,0.0,0.5714285714285714
+marcela hernando,8,14,7.0,1.0,0.0,0.5714285714285714
+sofía cid,8,15,7.0,0.0,1.0,0.5333333333333333
+francesca muñoz,8,15,6.0,2.0,0.0,0.5333333333333333
+gloria hutt,8,15,4.0,3.0,1.0,0.5333333333333333
+lorena fries,8,16,5.0,1.0,2.0,0.5
+pablo lorenzini,8,16,5.0,3.0,0.0,0.5
+daniel jadue,8,18,6.0,1.0,1.0,0.4444444444444444
+víctor torres,8,18,5.0,2.0,1.0,0.4444444444444444
+gobierno,8,19,4.0,4.0,0.0,0.42105263157894735
+alejandra sepúlveda,8,19,6.0,2.0,0.0,0.42105263157894735
+ricardo lagos,8,19,8.0,0.0,0.0,0.42105263157894735
+andrés chadwick,8,21,4.0,2.0,2.0,0.38095238095238093
+heraldo muñoz,8,21,5.0,2.0,1.0,0.38095238095238093
+evelyn matthei,8,22,5.0,2.0,1.0,0.36363636363636365
+francisco huenchumilla,8,23,6.0,1.0,1.0,0.34782608695652173
+cristián monckeberg,8,23,6.0,2.0,0.0,0.34782608695652173
+isabel allende,8,24,4.0,3.0,1.0,0.3333333333333333
+alberto mayol,7,7,5.0,2.0,0.0,1.0
+ana maría bravo,7,7,3.0,2.0,2.0,1.0
+ricardo rincón,7,8,3.0,3.0,1.0,0.875
+eduardo frei ruiz-tagle,7,8,6.0,0.0,1.0,0.875
+roberto ampuero,7,8,5.0,2.0,0.0,0.875
+marco moreno,7,8,6.0,1.0,0.0,0.875
+daniela serrano,7,8,6.0,1.0,0.0,0.875
+ericka ñanco,7,9,7.0,0.0,0.0,0.7777777777777778
+josé carlos meza,7,9,6.0,1.0,0.0,0.7777777777777778
+máximo pacheco,7,11,5.0,1.0,1.0,0.6363636363636364
+javiera toro,7,11,7.0,0.0,0.0,0.6363636363636364
+cristóbal urruticoechea,7,11,4.0,1.0,2.0,0.6363636363636364
+ignacio urrutia,7,13,6.0,1.0,0.0,0.5384615384615384
+gonzalo fuenzalida,7,13,4.0,2.0,1.0,0.5384615384615384
+hernán larraín matte,7,13,4.0,2.0,1.0,0.5384615384615384
+karim bianchi,7,13,6.0,1.0,0.0,0.5384615384615384
+felipe larraín,7,14,5.0,1.0,1.0,0.5
+ena von baer,7,14,4.0,3.0,0.0,0.5
+esteban velásquez,7,14,7.0,0.0,0.0,0.5
+marcela cubillos,7,14,5.0,2.0,0.0,0.5
+emilia nuyado,7,14,5.0,1.0,1.0,0.5
+marcela sabat,7,15,6.0,1.0,0.0,0.4666666666666667
+marcos ilabaca,7,15,4.0,3.0,0.0,0.4666666666666667
+andrés longton,7,16,3.0,3.0,1.0,0.4375
+pepe auth,7,17,5.0,2.0,0.0,0.4117647058823529
+boris barrera,7,17,2.0,3.0,2.0,0.4117647058823529
+miguel crispi,7,18,7.0,0.0,0.0,0.3888888888888889
+iván flores,7,18,2.0,5.0,0.0,0.3888888888888889
+maya fernández,7,18,4.0,2.0,1.0,0.3888888888888889
+alfonso de urresti,7,20,4.0,2.0,1.0,0.35
+hugo gutiérrez,7,20,6.0,0.0,1.0,0.35
+leonardo soto,7,21,2.0,4.0,1.0,0.3333333333333333
+juan luis castro,7,22,3.0,4.0,0.0,0.3181818181818182
+jaime quintana,7,24,4.0,3.0,0.0,0.2916666666666667
+ricardo lagos weber,7,24,2.0,5.0,0.0,0.2916666666666667
+josé miguel insulza,7,24,4.0,3.0,0.0,0.2916666666666667
+guido girardi,7,24,2.0,3.0,2.0,0.2916666666666667
+tribunal constitucional,6,6,5.0,1.0,0.0,1.0
+josé ramón valente,6,6,5.0,1.0,0.0,1.0
+gastón von mühlenbrock,6,6,6.0,0.0,0.0,1.0
+eduardo vergara,6,6,6.0,0.0,0.0,1.0
+flavia torrealba,6,6,5.0,1.0,0.0,1.0
+andrés giordano,6,6,5.0,1.0,0.0,1.0
+ennio vivaldi,6,7,6.0,0.0,0.0,0.8571428571428571
+jovino novoa,6,7,4.0,1.0,1.0,0.8571428571428571
+josé garcía,6,7,6.0,0.0,0.0,0.8571428571428571
+aurora williams,6,7,6.0,0.0,0.0,0.8571428571428571
+ramón barros,6,7,6.0,0.0,0.0,0.8571428571428571
+cathy barriga,6,7,4.0,0.0,2.0,0.8571428571428571
+antonio walker,6,7,6.0,0.0,0.0,0.8571428571428571
+rodrigo caramori,6,7,4.0,1.0,1.0,0.8571428571428571
+natalia piergentili,6,7,5.0,1.0,0.0,0.8571428571428571
+cristián tapia,6,7,5.0,0.0,1.0,0.8571428571428571
+sebastián depolo,6,8,3.0,1.0,2.0,0.75
+ricardo cifuentes,6,8,5.0,1.0,0.0,0.75
+juan carlos muñoz,6,8,6.0,0.0,0.0,0.75
+esteban valenzuela,6,8,2.0,3.0,1.0,0.75
+matías ramírez,6,9,3.0,2.0,1.0,0.6666666666666666
+claudio alvarado,6,9,2.0,3.0,1.0,0.6666666666666666
+roberto arroyo,6,9,6.0,0.0,0.0,0.6666666666666666
+luis pardo,6,10,5.0,0.0,1.0,0.6
+gonzalo de la carrera,6,10,4.0,2.0,0.0,0.6
+baldo prokurica,6,11,6.0,0.0,0.0,0.5454545454545454
+jorge abbott,6,11,2.0,2.0,2.0,0.5454545454545454
+félix gonzález,6,11,5.0,1.0,0.0,0.5454545454545454
+lorena pizarro,6,12,3.0,2.0,1.0,0.5
+rabindranath quinteros,6,13,2.0,2.0,2.0,0.46153846153846156
+marco enríquez-ominami,6,13,3.0,1.0,2.0,0.46153846153846156
+alberto espina,6,14,4.0,2.0,0.0,0.42857142857142855
+jaime mañalich,6,14,4.0,1.0,1.0,0.42857142857142855
+juan manuel fuenzalida,6,14,6.0,0.0,0.0,0.42857142857142855
+camilo escalona,6,15,4.0,1.0,1.0,0.4
+jorge durán,6,15,5.0,0.0,1.0,0.4
+cristina girardi,6,16,2.0,3.0,1.0,0.375
+andrés celis,6,16,3.0,3.0,0.0,0.375
+lautaro carmona,6,17,4.0,2.0,0.0,0.35294117647058826
+carolina goic,6,17,1.0,5.0,0.0,0.35294117647058826
+carmen hertz,6,17,3.0,3.0,0.0,0.35294117647058826
+francisco undurraga,6,18,1.0,5.0,0.0,0.3333333333333333
+maite orsini,6,18,4.0,2.0,0.0,0.3333333333333333
+guillermo ramírez,6,20,3.0,3.0,0.0,0.3
+vlado mirosevic,6,23,3.0,3.0,0.0,0.2608695652173913
+jaime bellolio,6,23,4.0,2.0,0.0,0.2608695652173913
+jorge díaz,5,5,2.0,0.0,3.0,1.0
+manuel guerra,5,5,3.0,1.0,1.0,1.0
+gabriel zaliasnik,5,5,4.0,0.0,1.0,1.0
+josé luis daza,5,5,4.0,1.0,0.0,1.0
+pedro sánchez,5,5,5.0,0.0,0.0,1.0
+pedro velásquez,5,5,3.0,2.0,0.0,1.0
+luz poblete,5,5,3.0,2.0,0.0,1.0
+alejandro kusanovic,5,5,3.0,2.0,0.0,1.0
+josé toro,5,5,5.0,0.0,0.0,1.0
+fernando chomali,5,5,2.0,3.0,0.0,1.0
+pedro browne,5,6,3.0,2.0,0.0,0.8333333333333334
+luis rocafull,5,6,4.0,1.0,0.0,0.8333333333333334
+rosanna costa,5,6,5.0,0.0,0.0,0.8333333333333334
+mario aguilar,5,6,5.0,0.0,0.0,0.8333333333333334
+dorothy pérez,5,6,4.0,0.0,1.0,0.8333333333333334
+rodrigo mundaca,5,6,5.0,0.0,0.0,0.8333333333333334
+camilo morán,5,6,2.0,3.0,0.0,0.8333333333333334
+mónica arce,5,6,4.0,0.0,1.0,0.8333333333333334
+mauricio ojeda,5,6,0.0,4.0,1.0,0.8333333333333334
+leonardo cubillos,5,6,4.0,1.0,0.0,0.8333333333333334
+sergio bitar,5,7,4.0,1.0,0.0,0.7142857142857143
+jorge sabag,5,7,5.0,0.0,0.0,0.7142857142857143
+juan andrés fontaine,5,7,4.0,1.0,0.0,0.7142857142857143
+macarena ripamonti,5,7,3.0,0.0,2.0,0.7142857142857143
+enrique lee,5,7,4.0,0.0,1.0,0.7142857142857143
+camila musante,5,7,3.0,2.0,0.0,0.7142857142857143
+nathalie castillo,5,7,5.0,0.0,0.0,0.7142857142857143
+javiera morales,5,7,3.0,2.0,0.0,0.7142857142857143
+daniel lilayu,5,7,5.0,0.0,0.0,0.7142857142857143
+tomás lagomarsino,5,7,2.0,3.0,0.0,0.7142857142857143
+andrés velasco,5,8,3.0,1.0,1.0,0.625
+josé miguel ortiz,5,8,4.0,1.0,0.0,0.625
+andrés molina,5,8,1.0,2.0,2.0,0.625
+carolina schmidt,5,8,4.0,1.0,0.0,0.625
+tomás vodanovic,5,8,3.0,1.0,1.0,0.625
+tomás de rementería,5,8,4.0,1.0,0.0,0.625
+rené alinco,5,9,3.0,0.0,2.0,0.5555555555555556
+mariana aylwin,5,9,1.0,1.0,3.0,0.5555555555555556
+lucas palacios,5,9,5.0,0.0,0.0,0.5555555555555556
+rodrigo ubilla,5,9,5.0,0.0,0.0,0.5555555555555556
+andrea parra,5,9,4.0,1.0,0.0,0.5555555555555556
+juan sutil,5,9,4.0,1.0,0.0,0.5555555555555556
+alexis sepúlveda,5,9,5.0,0.0,0.0,0.5555555555555556
+diego pardow,5,9,4.0,1.0,0.0,0.5555555555555556
+karen medina,5,9,5.0,0.0,0.0,0.5555555555555556
+fabiola campillai,5,9,1.0,4.0,0.0,0.5555555555555556
+marcos barraza,5,10,4.0,0.0,1.0,0.5
+rodrigo delgado,5,10,4.0,1.0,0.0,0.5
+ernesto silva,5,11,4.0,1.0,0.0,0.45454545454545453
+gustavo sanhueza,5,11,4.0,1.0,0.0,0.45454545454545453
+ignacio briones,5,11,2.0,3.0,0.0,0.45454545454545453
+osvaldo andrade,5,12,3.0,2.0,0.0,0.4166666666666667
+bárbara figueroa,5,12,5.0,0.0,0.0,0.4166666666666667
+nicolás eyzaguirre,5,12,4.0,1.0,0.0,0.4166666666666667
+carlos larraín,5,12,3.0,1.0,1.0,0.4166666666666667
+issa kort,5,12,3.0,1.0,1.0,0.4166666666666667
+raúl leiva,5,12,1.0,4.0,0.0,0.4166666666666667
+jaime mulet,5,13,4.0,0.0,1.0,0.38461538461538464
+hugo rey,5,13,4.0,1.0,0.0,0.38461538461538464
+rodrigo galilea,5,14,1.0,3.0,1.0,0.35714285714285715
+alejandro guillier,5,15,3.0,2.0,0.0,0.3333333333333333
+sergio bobadilla,5,15,4.0,1.0,0.0,0.3333333333333333
+joanna pérez,5,15,4.0,1.0,0.0,0.3333333333333333
+frank sauerbaum,5,15,4.0,1.0,0.0,0.3333333333333333
+sebastián sichel,5,16,3.0,2.0,0.0,0.3125
+jorge pizarro,5,17,2.0,3.0,0.0,0.29411764705882354
+joaquín lavín,5,17,4.0,1.0,0.0,0.29411764705882354
+catalina del real,5,17,4.0,1.0,0.0,0.29411764705882354
+ximena ossandón,5,18,3.0,2.0,0.0,0.2777777777777778
+jacqueline van rysselberghe,5,18,3.0,2.0,0.0,0.2777777777777778
+alejandro navarro,5,19,4.0,1.0,0.0,0.2631578947368421
+fuad chahín,5,19,2.0,3.0,0.0,0.2631578947368421
+manuel monsalve,5,20,1.0,4.0,0.0,0.25
+josé garcía ruminot,5,21,5.0,0.0,0.0,0.23809523809523808
+iván moreira,5,22,2.0,3.0,0.0,0.22727272727272727
+mario desbordes,5,23,4.0,0.0,1.0,0.21739130434782608
+felipe kast,5,24,1.0,4.0,0.0,0.20833333333333334
+cristina bravo,4,4,1.0,0.0,3.0,1.0
+germán becker,4,4,3.0,1.0,0.0,1.0
+soledad alvear,4,4,3.0,0.0,1.0,1.0
+emiliano arias,4,4,1.0,0.0,3.0,1.0
+rodrigo vergara,4,4,4.0,0.0,0.0,1.0
+sebastián piñera echenique,4,4,3.0,1.0,0.0,1.0
+javier etcheberry,4,4,3.0,1.0,0.0,1.0
+juan carlos latorre,4,4,2.0,1.0,1.0,1.0
+josé manuel rojo edwards,4,4,4.0,0.0,0.0,1.0
+karin luck,4,4,2.0,2.0,0.0,1.0
+bárbara sepúlveda,4,4,2.0,1.0,1.0,1.0
+christian moreira,4,4,4.0,0.0,0.0,1.0
+pablo maltés,4,4,4.0,0.0,0.0,1.0
+juan fuenzalida,4,4,4.0,0.0,0.0,1.0
+rodrigo díaz,4,4,0.0,1.0,3.0,1.0
+ricardo díaz,4,4,2.0,0.0,2.0,1.0
+miguel concha,4,4,2.0,0.0,2.0,1.0
+chile vamos,4,4,4.0,0.0,0.0,1.0
+rosario navarro,4,4,4.0,0.0,0.0,1.0
+daniel reyes,4,4,2.0,1.0,1.0,1.0
+jaime orpis,4,5,4.0,0.0,0.0,0.8
+patricio santamaría,4,5,4.0,0.0,0.0,0.8
+luis mesina,4,5,3.0,1.0,0.0,0.8
+alejandro bernales,4,5,3.0,0.0,1.0,0.8
+oposición,4,5,3.0,1.0,0.0,0.8
+francisco pulgar,4,5,1.0,1.0,2.0,0.8
+eduardo cornejo,4,5,3.0,0.0,1.0,0.8
+constanza hube,4,5,2.0,2.0,0.0,0.8
+enrique van rysselberghe,4,5,4.0,0.0,0.0,0.8
+natalia romero,4,5,4.0,0.0,0.0,0.8
+eduardo frei,4,6,4.0,0.0,0.0,0.6666666666666666
+sergio aguiló,4,6,4.0,0.0,0.0,0.6666666666666666
+cecilia morel,4,6,3.0,1.0,0.0,0.6666666666666666
+celso morales,4,6,2.0,2.0,0.0,0.6666666666666666
+felipe guevara,4,6,2.0,1.0,1.0,0.6666666666666666
+carmen frei,4,6,3.0,1.0,0.0,0.6666666666666666
+juan carlos jobet,4,6,4.0,0.0,0.0,0.6666666666666666
+juan francisco galli,4,6,3.0,0.0,1.0,0.6666666666666666
+ricardo yáñez,4,6,4.0,0.0,0.0,0.6666666666666666
+josé meza,4,6,3.0,1.0,0.0,0.6666666666666666
+luis fernando sánchez,4,6,4.0,0.0,0.0,0.6666666666666666
+jessica lópez,4,6,4.0,0.0,0.0,0.6666666666666666
+luis hermosilla,4,6,2.0,2.0,0.0,0.6666666666666666
+joaquín godoy,4,7,3.0,0.0,1.0,0.5714285714285714
+rolando jiménez,4,7,3.0,0.0,1.0,0.5714285714285714
+renato garín,4,7,2.0,2.0,0.0,0.5714285714285714
+miguel becker,4,7,4.0,0.0,0.0,0.5714285714285714
+constanza schönhaut,4,7,4.0,0.0,0.0,0.5714285714285714
+isabel plá,4,7,3.0,1.0,0.0,0.5714285714285714
+juan castro,4,7,3.0,1.0,0.0,0.5714285714285714
+renzo trisotti,4,7,4.0,0.0,0.0,0.5714285714285714
+héctor barría,4,7,4.0,0.0,0.0,0.5714285714285714
+aisén etcheverry,4,7,4.0,0.0,0.0,0.5714285714285714
+paula labra,4,7,4.0,0.0,0.0,0.5714285714285714
+osvaldo urrutia,4,8,3.0,1.0,0.0,0.5
+paula narváez,4,8,3.0,1.0,0.0,0.5
+chiara barchiesi,4,8,4.0,0.0,0.0,0.5
+gloria naveillán,4,8,3.0,1.0,0.0,0.5
+carla morales,4,8,4.0,0.0,0.0,0.5
+juan irarrázaval,4,8,4.0,0.0,0.0,0.5
+paula daza,4,8,4.0,0.0,0.0,0.5
+nelson venegas,4,8,4.0,0.0,0.0,0.5
+lily pérez,4,9,2.0,1.0,1.0,0.4444444444444444
+juan andrés lagos,4,9,4.0,0.0,0.0,0.4444444444444444
+carlos maldonado,4,9,3.0,1.0,0.0,0.4444444444444444
+yovana ahumada,4,9,4.0,0.0,0.0,0.4444444444444444
+gustavo benavente,4,9,3.0,0.0,1.0,0.4444444444444444
+rodrigo gonzález,4,10,4.0,0.0,0.0,0.4
+ana maría gazmuri,4,10,2.0,2.0,0.0,0.4
+maría josé gatica,4,10,1.0,1.0,2.0,0.4
+arturo squella,4,11,4.0,0.0,0.0,0.36363636363636365
+nicolás grau,4,12,2.0,1.0,1.0,0.3333333333333333
+rojo edwards,4,12,1.0,2.0,1.0,0.3333333333333333
+cristián labbé,4,12,1.0,2.0,1.0,0.3333333333333333
+ignacio walker,4,13,2.0,2.0,0.0,0.3076923076923077
+diego paulsen,4,14,2.0,1.0,1.0,0.2857142857142857
+marcelo díaz,4,14,1.0,2.0,1.0,0.2857142857142857
+beatriz sánchez,4,15,3.0,1.0,0.0,0.26666666666666666
+claudia mix,4,15,2.0,2.0,0.0,0.26666666666666666
+claudia pascual,4,16,0.0,4.0,0.0,0.25
+luciano cruz-coke,4,19,4.0,0.0,0.0,0.21052631578947367
+pamela jiles,4,19,2.0,2.0,0.0,0.21052631578947367
+hernán larraín,4,19,2.0,2.0,0.0,0.21052631578947367
+daniel núñez,4,22,1.0,3.0,0.0,0.18181818181818182
+yasna provoste,4,24,1.0,3.0,0.0,0.16666666666666666
+francisco chahuán,4,24,1.0,3.0,0.0,0.16666666666666666
+ximena rincón,4,24,2.0,2.0,0.0,0.16666666666666666
+manuel josé ossandón,4,25,2.0,2.0,0.0,0.16
+matías walker,4,25,0.0,4.0,0.0,0.16
+michelle bachelet,4,25,3.0,1.0,0.0,0.16
+enrique correa,3,3,3.0,0.0,0.0,1.0
+alejandro foxley,3,3,3.0,0.0,0.0,1.0
+marcelo chávez,3,3,2.0,0.0,1.0,1.0
+patricio aylwin,3,3,2.0,1.0,0.0,1.0
+marta isasi,3,3,1.0,0.0,2.0,1.0
+denise pascal,3,3,1.0,0.0,2.0,1.0
+mauricio macri,3,3,2.0,0.0,1.0,1.0
+isidro solís,3,3,3.0,0.0,0.0,1.0
+harold mayne-nicholls,3,3,1.0,1.0,1.0,1.0
+manuel antonio matta,3,3,3.0,0.0,0.0,1.0
+mauricio daza,3,3,3.0,0.0,0.0,1.0
+sergio onofre jarpa,3,3,1.0,1.0,1.0,1.0
+gonzalo arenas,3,3,2.0,0.0,1.0,1.0
+jorge saint jean,3,3,3.0,0.0,0.0,1.0
+solange huerta,3,3,0.0,1.0,2.0,1.0
+daniel andrade,3,3,2.0,1.0,0.0,1.0
+cristián cuevas,3,3,2.0,0.0,1.0,1.0
+óscar rementería,3,3,3.0,0.0,0.0,1.0
+carlos peña,3,3,1.0,1.0,1.0,1.0
+carlos ruiz,3,3,3.0,0.0,0.0,1.0
+eduardo artés,3,3,0.0,3.0,0.0,1.0
+jorge soria,3,3,3.0,0.0,0.0,1.0
+nora cuevas,3,3,2.0,1.0,0.0,1.0
+jaime de aguirre,3,3,2.0,0.0,1.0,1.0
+michelle bachelet jeria,3,3,3.0,0.0,0.0,1.0
+patricia muñoz,3,3,3.0,0.0,0.0,1.0
+juan pablo rojas,3,3,3.0,0.0,0.0,1.0
+pablo prieto,3,3,2.0,1.0,0.0,1.0
+javier iturriaga,3,3,3.0,0.0,0.0,1.0
+maría josé hoffman,3,3,2.0,0.0,1.0,1.0
+alberto fernández,3,3,2.0,0.0,1.0,1.0
+arturo zúñiga,3,3,2.0,0.0,1.0,1.0
+virginia troncoso,3,3,2.0,1.0,0.0,1.0
+alondra arellano,3,3,1.0,1.0,1.0,1.0
+carol bown,3,3,2.0,0.0,1.0,1.0
+jenny álvarez,3,3,2.0,1.0,0.0,1.0
+rafael yuste,3,3,3.0,0.0,0.0,1.0
+hugo herrera,3,3,2.0,1.0,0.0,1.0
+sebastián izquierdo,3,3,3.0,0.0,0.0,1.0
+miguel vargas,3,3,1.0,0.0,2.0,1.0
+daniel stingo,3,3,2.0,0.0,1.0,1.0
+javiera cabello,3,3,3.0,0.0,0.0,1.0
+natalia piergentilli,3,3,3.0,0.0,0.0,1.0
+cecilia cifuentes,3,3,3.0,0.0,0.0,1.0
+fernando carmona,3,3,3.0,0.0,0.0,1.0
+emilia ríos,3,3,2.0,1.0,0.0,1.0
+simón boric,3,3,1.0,1.0,1.0,1.0
+hernán palma,3,3,2.0,0.0,1.0,1.0
+juan luis ossa,3,3,3.0,0.0,0.0,1.0
+claudio huepe,3,3,2.0,0.0,1.0,1.0
+marta gonzález,3,3,3.0,0.0,0.0,1.0
+rodrigo álvarez,3,3,2.0,1.0,0.0,1.0
+julio feres,3,3,3.0,0.0,0.0,1.0
+consuelo contreras,3,3,3.0,0.0,0.0,1.0
+patricia hidalgo,3,3,3.0,0.0,0.0,1.0
+daniel manoucheri,3,3,3.0,0.0,0.0,1.0
+jorge saffirio,3,3,3.0,0.0,0.0,1.0
+gabriel osorio,3,3,3.0,0.0,0.0,1.0
+joaquín lavín león,3,3,2.0,0.0,1.0,1.0
+camila nieto,3,3,2.0,0.0,1.0,1.0
+alejandro weber,3,3,3.0,0.0,0.0,1.0
+karina delfino,3,3,3.0,0.0,0.0,1.0
+juan manuel santa cruz,3,3,2.0,1.0,0.0,1.0
+eugenio tuma,3,4,1.0,1.0,1.0,0.75
+catalina parot,3,4,2.0,1.0,0.0,0.75
+raúl torrealba,3,4,3.0,0.0,0.0,0.75
+óscar landerretche,3,4,2.0,1.0,0.0,0.75
+josé antonio gómez,3,4,3.0,0.0,0.0,0.75
+cristián valdivieso,3,4,2.0,1.0,0.0,0.75
+amaro labra,3,4,3.0,0.0,0.0,0.75
+juan josé santa cruz,3,4,3.0,0.0,0.0,0.75
+cristián warnken,3,4,1.0,0.0,2.0,0.75
+jorge correa sutil,3,4,2.0,0.0,1.0,0.75
+luiz inácio lula da silva,3,4,3.0,0.0,0.0,0.75
+raúl guzmán,3,4,2.0,0.0,1.0,0.75
+sebastián álvarez,3,4,2.0,0.0,1.0,0.75
+patricio rosas,3,4,3.0,0.0,0.0,0.75
+pauline kantor,3,4,2.0,0.0,1.0,0.75
+teodoro ribera,3,4,2.0,0.0,1.0,0.75
+mónica zalaquett,3,4,3.0,0.0,0.0,0.75
+jorge ramírez,3,4,2.0,0.0,1.0,0.75
+teresa marinovic,3,4,2.0,1.0,0.0,0.75
+gustavo gatica,3,4,2.0,1.0,0.0,0.75
+patricio morales,3,4,3.0,0.0,0.0,0.75
+viviana delgado,3,4,3.0,0.0,0.0,0.75
+matías meza-lopehandía,3,4,3.0,0.0,0.0,0.75
+carlos kuschel,3,4,2.0,0.0,1.0,0.75
+cristóbal martínez,3,4,3.0,0.0,0.0,0.75
+marco velarde,3,4,3.0,0.0,0.0,0.75
+maría candelaria acevedo,3,4,2.0,1.0,0.0,0.75
+david acuña,3,4,2.0,0.0,1.0,0.75
+javier milei,3,4,3.0,0.0,0.0,0.75
+partido republicano,3,4,2.0,1.0,0.0,0.75
+luis malla,3,4,3.0,0.0,0.0,0.75
+andrés couble,3,4,2.0,1.0,0.0,0.75
+gonzalo navarrete,3,5,1.0,1.0,1.0,0.6
+ricardo hormazábal,3,5,2.0,0.0,1.0,0.6
+claudia sanhueza,3,5,3.0,0.0,0.0,0.6
+francisco orrego,3,5,2.0,1.0,0.0,0.6
+jaime bassa,3,5,2.0,1.0,0.0,0.6
+katherine martorell,3,5,3.0,0.0,0.0,0.6
+martín arrau,3,5,3.0,0.0,0.0,0.6
+gabriel boric font,3,5,2.0,0.0,1.0,0.6
+cristián valenzuela,3,5,3.0,0.0,0.0,0.6
+jeanette jara,3,5,3.0,0.0,0.0,0.6
+marcela sandoval,3,5,3.0,0.0,0.0,0.6
+mauro gonzález,3,5,2.0,1.0,0.0,0.6
+alejandra bravo,3,6,1.0,2.0,0.0,0.5
+marco antonio núñez,3,6,3.0,0.0,0.0,0.5
+gutenberg martínez,3,6,2.0,1.0,0.0,0.5
+patricio walker,3,6,2.0,1.0,0.0,0.5
+sebastián dávalos,3,6,1.0,1.0,1.0,0.5
+alejandra krauss,3,6,3.0,0.0,0.0,0.5
+susana jiménez,3,6,3.0,0.0,0.0,0.5
+rodrigo cerda,3,6,2.0,0.0,1.0,0.5
+juan josé ossa,3,6,2.0,0.0,1.0,0.5
+carolina tello,3,6,3.0,0.0,0.0,0.5
+luis felipe céspedes,3,7,1.0,2.0,0.0,0.42857142857142855
+mahmud aleuy,3,7,2.0,0.0,1.0,0.42857142857142855
+gustavo hasbún,3,7,3.0,0.0,0.0,0.42857142857142855
+claudio orrego,3,7,2.0,1.0,0.0,0.42857142857142855
+javiera parada,3,7,3.0,0.0,0.0,0.42857142857142855
+macarena lobos,3,7,3.0,0.0,0.0,0.42857142857142855
+ruth hurtado,3,7,1.0,1.0,1.0,0.42857142857142855
+maisa rojas,3,7,2.0,1.0,0.0,0.42857142857142855
+jaime gajardo,3,8,3.0,0.0,0.0,0.375
+fulvio rossi,3,8,1.0,2.0,0.0,0.375
+jorge tarud,3,8,2.0,0.0,1.0,0.375
+raúl figueroa,3,8,3.0,0.0,0.0,0.375
+pablo vidal,3,8,3.0,0.0,0.0,0.375
+maría luisa cordero,3,8,0.0,1.0,2.0,0.375
+alejandra placencia,3,8,3.0,0.0,0.0,0.375
+leopoldo pérez,3,9,2.0,1.0,0.0,0.3333333333333333
+rubén oyarzo,3,9,0.0,3.0,0.0,0.3333333333333333
+izkia siches,3,9,3.0,0.0,0.0,0.3333333333333333
+luis sánchez,3,9,3.0,0.0,0.0,0.3333333333333333
+jaime araya,3,10,1.0,2.0,0.0,0.3
+andrés zaldívar,3,10,1.0,1.0,1.0,0.3
+flor weisse,3,10,2.0,0.0,1.0,0.3
+cristián araya,3,10,3.0,0.0,0.0,0.3
+johannes kaiser,3,10,0.0,3.0,0.0,0.3
+mario venegas,3,11,3.0,0.0,0.0,0.2727272727272727
+alejandro santana,3,11,2.0,0.0,1.0,0.2727272727272727
+rodrigo valdés,3,11,1.0,1.0,1.0,0.2727272727272727
+carolina tohá,3,12,2.0,1.0,0.0,0.25
+paulina vodanovic,3,12,1.0,1.0,1.0,0.25
+marisela santibáñez,3,13,2.0,1.0,0.0,0.23076923076923078
+nicolás monckeberg,3,14,2.0,0.0,1.0,0.21428571428571427
+tucapel jiménez,3,14,3.0,0.0,0.0,0.21428571428571427
+luz ebensperger,3,14,1.0,2.0,0.0,0.21428571428571427
+patricio melero,3,15,2.0,1.0,0.0,0.2
+jaime naranjo,3,15,2.0,1.0,0.0,0.2
+diego schalper,3,15,0.0,3.0,0.0,0.2
+diego ibáñez,3,16,2.0,1.0,0.0,0.1875
+gabriel silber,3,16,2.0,1.0,0.0,0.1875
+miguel mellado,3,16,1.0,2.0,0.0,0.1875
+camila flores,3,16,1.0,2.0,0.0,0.1875
+raúl soto,3,16,0.0,3.0,0.0,0.1875
+camila rojas,3,17,2.0,1.0,0.0,0.17647058823529413
+gonzalo winter,3,17,1.0,1.0,1.0,0.17647058823529413
+andrés allamand,3,17,2.0,1.0,0.0,0.17647058823529413
+juan pablo letelier,3,17,1.0,2.0,0.0,0.17647058823529413
+guillermo teillier,3,21,3.0,0.0,0.0,0.14285714285714285
+carlos montes,3,24,0.0,3.0,0.0,0.125
+josé antonio kast,3,24,1.0,2.0,0.0,0.125
+javier macaya,3,24,2.0,1.0,0.0,0.125
+giorgio jackson,3,25,1.0,2.0,0.0,0.12
+álvaro elizalde,3,25,2.0,1.0,0.0,0.12
+javier couso,2,2,1.0,0.0,1.0,1.0
+eugenio tironi,2,2,2.0,0.0,0.0,1.0
+genaro arriagada,2,2,2.0,0.0,0.0,1.0
+guillermo larraín,2,2,2.0,0.0,0.0,1.0
+raúl de la puente,2,2,2.0,0.0,0.0,1.0
+carolina plaza,2,2,2.0,0.0,0.0,1.0
+cristián campos,2,2,1.0,0.0,1.0,1.0
+proceso constituyente,2,2,1.0,0.0,1.0,1.0
+felipe de mussy,2,2,2.0,0.0,0.0,1.0
+gloria de la fuente,2,2,2.0,0.0,0.0,1.0
+jorge ulloa,2,2,2.0,0.0,0.0,1.0
+luis larraín,2,2,2.0,0.0,0.0,1.0
+nicolás preuss,2,2,1.0,0.0,1.0,1.0
+patricio vallespín,2,2,2.0,0.0,0.0,1.0
+andrés rebolledo,2,2,2.0,0.0,0.0,1.0
+belisario velasco,2,2,2.0,0.0,0.0,1.0
+álvaro ortiz,2,2,1.0,0.0,1.0,1.0
+germán correa,2,2,2.0,0.0,0.0,1.0
+iván norambuena,2,2,1.0,1.0,0.0,1.0
+jaime pilowsky,2,2,2.0,0.0,0.0,1.0
+miguel ángel alvarado,2,2,2.0,0.0,0.0,1.0
+nivia palma,2,2,2.0,0.0,0.0,1.0
+pablo squella,2,2,1.0,0.0,1.0,1.0
+miguel ángel fernández,2,2,1.0,0.0,1.0,1.0
+esteban silva,2,2,1.0,0.0,1.0,1.0
+carlos correa,2,2,2.0,0.0,0.0,1.0
+jaime parada,2,2,2.0,0.0,0.0,1.0
+patricio tombolini,2,2,2.0,0.0,0.0,1.0
+sadi melo,2,2,2.0,0.0,0.0,1.0
+andrés chadwick costa,2,2,2.0,0.0,0.0,1.0
+carlos furche,2,2,2.0,0.0,0.0,1.0
+diego calderón,2,2,1.0,1.0,0.0,1.0
+luis felipe moncada,2,2,2.0,0.0,0.0,1.0
+pilar molina,2,2,2.0,0.0,0.0,1.0
+ricardo núñez,2,2,2.0,0.0,0.0,1.0
+bancoestado,2,2,2.0,0.0,0.0,1.0
+karen doggenweiler,2,2,2.0,0.0,0.0,1.0
+alicia lira,2,2,1.0,0.0,1.0,1.0
+claudia nogueira,2,2,2.0,0.0,0.0,1.0
+patricio zapata,2,2,2.0,0.0,0.0,1.0
+eduardo bitran,2,2,0.0,1.0,1.0,1.0
+jorge errázuriz,2,2,2.0,0.0,0.0,1.0
+raúl meza,2,2,2.0,0.0,0.0,1.0
+pablo piñera,2,2,2.0,0.0,0.0,1.0
+fernando arab,2,2,2.0,0.0,0.0,1.0
+florcita motuda,2,2,2.0,0.0,0.0,1.0
+francisco moreno guzmán,2,2,2.0,0.0,0.0,1.0
+karen rojo,2,2,2.0,0.0,0.0,1.0
+josé durana,2,2,2.0,0.0,0.0,1.0
+miguel calisto,2,2,2.0,0.0,0.0,1.0
+cristián leporati,2,2,2.0,0.0,0.0,1.0
+rafael caviedes,2,2,2.0,0.0,0.0,1.0
+francisco saavedra,2,2,1.0,1.0,0.0,1.0
+iván duque,2,2,2.0,0.0,0.0,1.0
+manuel melero,2,2,2.0,0.0,0.0,1.0
+david morales,2,2,1.0,0.0,1.0,1.0
+javier hernández,2,2,1.0,0.0,1.0,1.0
+julio isamit,2,2,2.0,0.0,0.0,1.0
+alejandra matus,2,2,1.0,0.0,1.0,1.0
+emmanuel macron,2,2,1.0,0.0,1.0,1.0
+tedros adhanom ghebreyesus,2,2,0.0,0.0,2.0,1.0
+agustín squella,2,2,2.0,0.0,0.0,1.0
+luz ebensperguer,2,2,2.0,0.0,0.0,1.0
+andrés couve,2,2,1.0,1.0,0.0,1.0
+florcita alarcón,2,2,2.0,0.0,0.0,1.0
+cristián labbé martínez,2,2,2.0,0.0,0.0,1.0
+sergio pérez,2,2,2.0,0.0,0.0,1.0
+julio césar rodríguez,2,2,2.0,0.0,0.0,1.0
+gino lorenzini,2,2,2.0,0.0,0.0,1.0
+giovanni calderón,2,2,2.0,0.0,0.0,1.0
+rolando rentería,2,2,2.0,0.0,0.0,1.0
+víctor blanco,2,2,2.0,0.0,0.0,1.0
+pablo silva,2,2,0.0,0.0,2.0,1.0
+jorge díaz ibarra,2,2,1.0,0.0,1.0,1.0
+luciano rivas,2,2,0.0,1.0,1.0,1.0
+juan castro prieto,2,2,1.0,0.0,1.0,1.0
+pablo paredes,2,2,2.0,0.0,0.0,1.0
+rené cortázar,2,2,1.0,0.0,1.0,1.0
+patricia rubio,2,2,2.0,0.0,0.0,1.0
+joe biden,2,2,2.0,0.0,0.0,1.0
+andrea repetto,2,2,2.0,0.0,0.0,1.0
+antonio barchiesi,2,2,2.0,0.0,0.0,1.0
+pedro muñoz,2,2,2.0,0.0,0.0,1.0
+patricia politzer,2,2,2.0,0.0,0.0,1.0
+francisca perales,2,2,2.0,0.0,0.0,1.0
+emilio peña,2,2,2.0,0.0,0.0,1.0
+felipe valenzuela,2,2,2.0,0.0,0.0,1.0
+manuel woldarsky,2,2,1.0,0.0,1.0,1.0
+margarita portuguez,2,2,2.0,0.0,0.0,1.0
+ramón lópez,2,2,2.0,0.0,0.0,1.0
+matías asun,2,2,2.0,0.0,0.0,1.0
+ricardo neumann,2,2,1.0,0.0,1.0,1.0
+miguel krassnoff,2,2,2.0,0.0,0.0,1.0
+rocío cantuarias,2,2,1.0,0.0,1.0,1.0
+sebastián claro,2,2,2.0,0.0,0.0,1.0
+josé de gregorio,2,2,2.0,0.0,0.0,1.0
+josé miguel carvajal,2,2,2.0,0.0,0.0,1.0
+alexandra benado,2,2,2.0,0.0,0.0,1.0
+samuel donoso,2,2,2.0,0.0,0.0,1.0
+begoña yarza,2,2,2.0,0.0,0.0,1.0
+flavio salazar,2,2,2.0,0.0,0.0,1.0
+juan carlos garcía,2,2,1.0,1.0,0.0,1.0
+gaspar domínguez,2,2,2.0,0.0,0.0,1.0
+julieta brodsky,2,2,2.0,0.0,0.0,1.0
+justin trudeau,2,2,2.0,0.0,0.0,1.0
+roberto estay,2,2,2.0,0.0,0.0,1.0
+juan carlos manríquez,2,2,2.0,0.0,0.0,1.0
+juan eduardo fuentes,2,2,2.0,0.0,0.0,1.0
+jeannette vega,2,2,2.0,0.0,0.0,1.0
+marcelo brunet,2,2,2.0,0.0,0.0,1.0
+silvia díaz,2,2,2.0,0.0,0.0,1.0
+adolfo millabur,2,2,2.0,0.0,0.0,1.0
+natalia duco,2,2,1.0,0.0,1.0,1.0
+javier soto,2,2,1.0,1.0,0.0,1.0
+ignacio achurra,2,2,2.0,0.0,0.0,1.0
+carolina leitao,2,2,1.0,0.0,1.0,1.0
+dina boluarte,2,2,2.0,0.0,0.0,1.0
+gloria callupe,2,2,2.0,0.0,0.0,1.0
+jaime pizarro,2,2,2.0,0.0,0.0,1.0
+josé miguel benavente,2,2,1.0,0.0,1.0,1.0
+jaime ravinet,2,2,2.0,0.0,0.0,1.0
+rodrigo hernández,2,2,2.0,0.0,0.0,1.0
+juan carlos urzúa,2,2,1.0,1.0,0.0,1.0
+antonio guterres,2,2,2.0,0.0,0.0,1.0
+axel kaiser,2,2,1.0,0.0,1.0,1.0
+pablo ruiz-tagle,2,2,2.0,0.0,0.0,1.0
+luis silva,2,2,1.0,1.0,0.0,1.0
+miguel ángel becker,2,2,2.0,0.0,0.0,1.0
+xi jinping,2,2,2.0,0.0,0.0,1.0
+aldo duque,2,2,2.0,0.0,0.0,1.0
+eric campos,2,2,2.0,0.0,0.0,1.0
+omar sabat,2,2,0.0,1.0,1.0,1.0
+catalina san martín,2,2,2.0,0.0,0.0,1.0
+maglio cicardini,2,2,2.0,0.0,0.0,1.0
+diego paco,2,2,0.0,1.0,1.0,1.0
+jonatan valenzuela,2,2,2.0,0.0,0.0,1.0
+luis caputo,2,2,1.0,0.0,1.0,1.0
+nicole cardoch,2,2,2.0,0.0,0.0,1.0
+agustín iglesias,2,2,2.0,0.0,0.0,1.0
+jeannete jara,2,2,2.0,0.0,0.0,1.0
+osvaldo puccio,2,2,2.0,0.0,0.0,1.0
+claudia pizarro,2,2,2.0,0.0,0.0,1.0
+emilio yang,2,2,1.0,0.0,1.0,1.0
+vittorio corbo,2,2,2.0,0.0,0.0,1.0
+jaime coloma,2,2,1.0,0.0,1.0,1.0
+joel olmos,2,2,2.0,0.0,0.0,1.0
+manahi pakarati,2,2,1.0,1.0,0.0,1.0
+sergio yáber,2,2,0.0,1.0,1.0,1.0
+cristián vial,2,2,2.0,0.0,0.0,1.0
+daniel noboa,2,2,2.0,0.0,0.0,1.0
+eduardo lagos,2,2,1.0,0.0,1.0,1.0
+giorgia meloni,2,2,2.0,0.0,0.0,1.0
+valentina becerra,2,2,2.0,0.0,0.0,1.0
+javier olivares,2,2,1.0,1.0,0.0,1.0
+jorge millaquén,2,2,2.0,0.0,0.0,1.0
+vanessa kaiser,2,2,1.0,1.0,0.0,1.0
+maría jesús wulf,2,2,2.0,0.0,0.0,1.0
+sebastián figueroa,2,2,2.0,0.0,0.0,1.0
+unión demócrata independiente,2,2,2.0,0.0,0.0,1.0
+pablo velozo,2,3,2.0,0.0,0.0,0.6666666666666666
+josé manuel palacios,2,3,2.0,0.0,0.0,0.6666666666666666
+antonio horvath,2,3,2.0,0.0,0.0,0.6666666666666666
+gonzalo duarte,2,3,2.0,0.0,0.0,0.6666666666666666
+pedro pablo álvarez-salamanca,2,3,1.0,0.0,1.0,0.6666666666666666
+klaus schmidt-hebbel,2,3,2.0,0.0,0.0,0.6666666666666666
+roberto león,2,3,1.0,1.0,0.0,0.6666666666666666
+osvaldo rosales,2,3,2.0,0.0,0.0,0.6666666666666666
+mario olavarría,2,3,1.0,0.0,1.0,0.6666666666666666
+carlos ominami,2,3,2.0,0.0,0.0,0.6666666666666666
+octavio gonzález,2,3,2.0,0.0,0.0,0.6666666666666666
+eduardo soto,2,3,1.0,0.0,1.0,0.6666666666666666
+josé pérez,2,3,2.0,0.0,0.0,0.6666666666666666
+sebastián keitel,2,3,2.0,0.0,0.0,0.6666666666666666
+laura albornoz,2,3,2.0,0.0,0.0,0.6666666666666666
+jorge alessandri vergara,2,3,1.0,0.0,1.0,0.6666666666666666
+gerardo varela,2,3,1.0,1.0,0.0,0.6666666666666666
+marcelo catrillanca,2,3,2.0,0.0,0.0,0.6666666666666666
+juan gabriel valdés,2,3,2.0,0.0,0.0,0.6666666666666666
+andrés chadwick piñera,2,3,1.0,0.0,1.0,0.6666666666666666
+matías acevedo,2,3,2.0,0.0,0.0,0.6666666666666666
+raúl saldívar,2,3,2.0,0.0,0.0,0.6666666666666666
+cosme mellado,2,3,2.0,0.0,0.0,0.6666666666666666
+daniela peñaloza,2,3,2.0,0.0,0.0,0.6666666666666666
+juan pablo swett,2,3,2.0,0.0,0.0,0.6666666666666666
+carlos díaz,2,3,2.0,0.0,0.0,0.6666666666666666
+carlos gajardo,2,3,1.0,1.0,0.0,0.6666666666666666
+jaime guzmán,2,3,2.0,0.0,0.0,0.6666666666666666
+lucía dammert,2,3,2.0,0.0,0.0,0.6666666666666666
+rafael bielsa,2,3,2.0,0.0,0.0,0.6666666666666666
+clara sagardía,2,3,1.0,1.0,0.0,0.6666666666666666
+césar valenzuela,2,3,0.0,0.0,2.0,0.6666666666666666
+felipe camaño,2,3,1.0,1.0,0.0,0.6666666666666666
+héctor llaitul,2,3,0.0,1.0,1.0,0.6666666666666666
+gustavo petro,2,3,2.0,0.0,0.0,0.6666666666666666
+gil artzyeli,2,3,1.0,1.0,0.0,0.6666666666666666
+consuelo veloso,2,3,1.0,0.0,1.0,0.6666666666666666
+ricardo mewes,2,3,2.0,0.0,0.0,0.6666666666666666
+josé antonio viera-gallo,2,3,2.0,0.0,0.0,0.6666666666666666
+claudio crespo,2,3,2.0,0.0,0.0,0.6666666666666666
+mercedes bulnes,2,3,1.0,1.0,0.0,0.6666666666666666
+raimundo palamara,2,3,2.0,0.0,0.0,0.6666666666666666
+enrique bassaletti,2,3,2.0,0.0,0.0,0.6666666666666666
+álvaro garcía,2,3,1.0,0.0,1.0,0.6666666666666666
+hans marowski,2,3,2.0,0.0,0.0,0.6666666666666666
+andrónico luksic,2,4,0.0,0.0,2.0,0.5
+ximena chong,2,4,0.0,0.0,2.0,0.5
+natalia compagnon,2,4,1.0,0.0,1.0,0.5
+felipe delpin,2,4,2.0,0.0,0.0,0.5
+gonzalo durán,2,4,1.0,0.0,1.0,0.5
+arturo barrios,2,4,2.0,0.0,0.0,0.5
+ricardo solari,2,4,2.0,0.0,0.0,0.5
+eduardo salas,2,4,2.0,0.0,0.0,0.5
+magdalena piñera,2,4,2.0,0.0,0.0,0.5
+rodrigo echecopar,2,4,2.0,0.0,0.0,0.5
+partido socialista,2,4,2.0,0.0,0.0,0.5
+sergio micco,2,4,1.0,0.0,1.0,0.5
+jaqueline van rysselberghe,2,4,2.0,0.0,0.0,0.5
+fernando meza,2,4,2.0,0.0,0.0,0.5
+frente amplio,2,4,1.0,0.0,1.0,0.5
+camila merino,2,4,1.0,0.0,1.0,0.5
+ricardo montero,2,4,1.0,0.0,1.0,0.5
+marcela riquelme,2,4,1.0,0.0,1.0,0.5
+francisco cox,2,4,2.0,0.0,0.0,0.5
+matías toledo,2,4,0.0,0.0,2.0,0.5
+jaime campos,2,5,2.0,0.0,0.0,0.4
+ricardo lagos escobar,2,5,2.0,0.0,0.0,0.4
+andrea molina,2,5,1.0,0.0,1.0,0.4
+donald trump,2,5,1.0,0.0,1.0,0.4
+ricardo ezzati,2,5,1.0,1.0,0.0,0.4
+daniel verdessi,2,5,0.0,1.0,1.0,0.4
+aracely leuquén,2,5,2.0,0.0,0.0,0.4
+marco antonio sulantay,2,5,1.0,0.0,1.0,0.4
+tomás fuentes,2,5,1.0,1.0,0.0,0.4
+marta bravo,2,5,1.0,0.0,1.0,0.4
+ángel valencia,2,5,0.0,2.0,0.0,0.4
+marcela ríos,2,5,2.0,0.0,0.0,0.4
+alberto arenas,2,6,1.0,1.0,0.0,0.3333333333333333
+carmen castillo,2,6,0.0,1.0,1.0,0.3333333333333333
+karina oliva,2,6,1.0,0.0,1.0,0.3333333333333333
+andrea balladares,2,6,1.0,0.0,1.0,0.3333333333333333
+irina karamanos,2,6,2.0,0.0,0.0,0.3333333333333333
+marcia raphael,2,6,2.0,0.0,0.0,0.3333333333333333
+benjamín moreno,2,6,2.0,0.0,0.0,0.3333333333333333
+josé manuel edwards,2,7,0.0,2.0,0.0,0.2857142857142857
+cristhian moreira,2,7,2.0,0.0,0.0,0.2857142857142857
+ernesto velasco,2,8,0.0,2.0,0.0,0.25
+rodrigo peñailillo,2,8,2.0,0.0,0.0,0.25
+gabriel ascencio,2,8,2.0,0.0,0.0,0.25
+jaime sáez,2,8,1.0,1.0,0.0,0.25
+enrique paris,2,8,2.0,0.0,0.0,0.25
+natalia castillo,2,9,0.0,1.0,1.0,0.2222222222222222
+daniel manouchehri,2,9,0.0,1.0,1.0,0.2222222222222222
+irací hassler,2,9,1.0,1.0,0.0,0.2222222222222222
+franco parisi,2,9,1.0,1.0,0.0,0.2222222222222222
+andrés jouannet,2,10,1.0,0.0,1.0,0.2
+jorge burgos,2,10,2.0,0.0,0.0,0.2
+antonia orellana,2,10,1.0,1.0,0.0,0.2
+emilia schneider,2,11,0.0,2.0,0.0,0.18181818181818182
+josé miguel castro,2,12,2.0,0.0,0.0,0.16666666666666666
+mario marcel,2,13,2.0,0.0,0.0,0.15384615384615385
+felipe ward,2,13,2.0,0.0,0.0,0.15384615384615385
+adriana muñoz,2,14,1.0,1.0,0.0,0.14285714285714285
+cecilia pérez,2,14,2.0,0.0,0.0,0.14285714285714285
+catalina pérez,2,15,1.0,1.0,0.0,0.13333333333333333
+jorge alessandri,2,17,1.0,1.0,0.0,0.11764705882352941
+juan ignacio latorre,2,18,2.0,0.0,0.0,0.1111111111111111
+rosa vergara,1,1,0.0,0.0,1.0,1.0
+christian urízar,1,1,0.0,0.0,1.0,1.0
+héctor carreño,1,1,0.0,0.0,1.0,1.0
+angélica verdugo,1,1,1.0,0.0,0.0,1.0
+boris tapia,1,1,0.0,0.0,1.0,1.0
+clovis montero,1,1,0.0,0.0,1.0,1.0
+jozo santic,1,1,0.0,0.0,1.0,1.0
+jorge rosenblut,1,1,1.0,0.0,0.0,1.0
+ximena aguirre,1,1,1.0,0.0,0.0,1.0
+juan manuel santos,1,1,1.0,0.0,0.0,1.0
+jorge bermúdez soto,1,1,1.0,0.0,0.0,1.0
+humberto oviedo,1,1,0.0,0.0,1.0,1.0
+nelly díaz,1,1,1.0,0.0,0.0,1.0
+juan enrique vargas,1,1,1.0,0.0,0.0,1.0
+lily zúñiga,1,1,0.0,0.0,1.0,1.0
+maría de los ángeles fernández,1,1,1.0,0.0,0.0,1.0
+andrés montes,1,1,1.0,0.0,0.0,1.0
+alejandro huala,1,1,0.0,0.0,1.0,1.0
+vivianne blanlot,1,1,1.0,0.0,0.0,1.0
+andrés fielbaum,1,1,1.0,0.0,0.0,1.0
+edo caroe,1,1,1.0,0.0,0.0,1.0
+carlos figueroa,1,1,1.0,0.0,0.0,1.0
+carmen romero,1,1,1.0,0.0,0.0,1.0
+patricio cordero,1,1,1.0,0.0,0.0,1.0
+edmundo eluchans,1,1,0.0,0.0,1.0,1.0
+eduardo aninat,1,1,0.0,0.0,1.0,1.0
+eduardo riquelme,1,1,1.0,0.0,0.0,1.0
+francois hollande,1,1,1.0,0.0,0.0,1.0
+gonzalo vial concha,1,1,1.0,0.0,0.0,1.0
+álvaro garcía linera,1,1,1.0,0.0,0.0,1.0
+mireya lópez,1,1,1.0,0.0,0.0,1.0
+iván fuentes,1,1,1.0,0.0,0.0,1.0
+movimiento de integración y liberación homosexual,1,1,1.0,0.0,0.0,1.0
+juan ramón godoy,1,1,1.0,0.0,0.0,1.0
+julio miranda,1,1,0.0,0.0,1.0,1.0
+teresa núñez,1,1,1.0,0.0,0.0,1.0
+mario fernández baeza,1,1,1.0,0.0,0.0,1.0
+mario zumelzu,1,1,1.0,0.0,0.0,1.0
+patricio aylwin azócar,1,1,0.0,1.0,0.0,1.0
+sergio ojeda,1,1,0.0,0.0,1.0,1.0
+patricio contesse,1,1,1.0,0.0,0.0,1.0
+santiago valdés,1,1,1.0,0.0,0.0,1.0
+andrea merino,1,1,1.0,0.0,0.0,1.0
+daniela ciccardini,1,1,1.0,0.0,0.0,1.0
+edgardo gonzález,1,1,1.0,0.0,0.0,1.0
+alejandro zacur,1,1,1.0,0.0,0.0,1.0
+andrés zarhi,1,1,1.0,0.0,0.0,1.0
+augusto pinochet ugarte,1,1,1.0,0.0,0.0,1.0
+carola canelo,1,1,0.0,1.0,0.0,1.0
+david peralta,1,1,1.0,0.0,0.0,1.0
+patricia morales,1,1,0.0,1.0,0.0,1.0
+christian vittori,1,1,0.0,0.0,1.0,1.0
+freddy campusano,1,1,0.0,0.0,1.0,1.0
+claudina núñez,1,1,1.0,0.0,0.0,1.0
+juan rozas,1,1,0.0,0.0,1.0,1.0
+clemira pacheco,1,1,1.0,0.0,0.0,1.0
+cristián van rysselberghe,1,1,0.0,0.0,1.0,1.0
+marcelo teuber,1,1,0.0,0.0,1.0,1.0
+david bravo,1,1,1.0,0.0,0.0,1.0
+ernesto águila,1,1,1.0,0.0,0.0,1.0
+josefa errázuriz,1,1,0.0,0.0,1.0,1.0
+nueva mayoría,1,1,0.0,1.0,0.0,1.0
+michel campillay,1,1,0.0,0.0,1.0,1.0
+gabriel fernández,1,1,1.0,0.0,0.0,1.0
+germán verdugo,1,1,1.0,0.0,0.0,1.0
+gonzalo montoya,1,1,0.0,0.0,1.0,1.0
+sergio puyol,1,1,0.0,0.0,1.0,1.0
+hernán somerville,1,1,1.0,0.0,0.0,1.0
+juan emilio cheyre,1,1,1.0,0.0,0.0,1.0
+ignacio suárez,1,1,1.0,0.0,0.0,1.0
+tulio arce,1,1,1.0,0.0,0.0,1.0
+paula quintana,1,1,1.0,0.0,0.0,1.0
+jaime campos quiroga,1,1,1.0,0.0,0.0,1.0
+joe gonzález,1,1,1.0,0.0,0.0,1.0
+joaquín tuma,1,1,0.0,0.0,1.0,1.0
+myriam olate,1,1,0.0,0.0,1.0,1.0
+soledad lucero,1,1,1.0,0.0,0.0,1.0
+jorge castro,1,1,1.0,0.0,0.0,1.0
+leopoldo méndez,1,1,1.0,0.0,0.0,1.0
+josé yuraszeck,1,1,1.0,0.0,0.0,1.0
+luis plaza,1,1,1.0,0.0,0.0,1.0
+patricia silva,1,1,1.0,0.0,0.0,1.0
+william garcía,1,1,0.0,0.0,1.0,1.0
+sergio granados,1,1,1.0,0.0,0.0,1.0
+jacquelina van rysselberghe,1,1,1.0,0.0,0.0,1.0
+juan carlos soto,1,1,1.0,0.0,0.0,1.0
+roberto izikson,1,1,1.0,0.0,0.0,1.0
+santiago rebolledo,1,1,1.0,0.0,0.0,1.0
+yerko ljubetic,1,1,1.0,0.0,0.0,1.0
+carlos ruiz encina,1,1,1.0,0.0,0.0,1.0
+jorge andrés cash,1,1,1.0,0.0,0.0,1.0
+claudio ibáñez,1,1,1.0,0.0,0.0,1.0
+cristóbal ruiz-tagle,1,1,1.0,0.0,0.0,1.0
+pablo yáñez mardones,1,1,0.0,0.0,1.0,1.0
+jorge selume,1,1,1.0,0.0,0.0,1.0
+sebastián piñera morel,1,1,1.0,0.0,0.0,1.0
+mario hamuy,1,1,1.0,0.0,0.0,1.0
+hermann von mühlenbrock,1,1,1.0,0.0,0.0,1.0
+hermógenes pérez de arce,1,1,1.0,0.0,0.0,1.0
+joel chávez,1,1,1.0,0.0,0.0,1.0
+pablo valenzuela,1,1,0.0,0.0,1.0,1.0
+patricio velasco,1,1,1.0,0.0,0.0,1.0
+ramiro mendoza,1,1,1.0,0.0,0.0,1.0
+andrés hidalgo,1,1,0.0,0.0,1.0,1.0
+alfredo martín illanes,1,1,1.0,0.0,0.0,1.0
+enrique soler,1,1,1.0,0.0,0.0,1.0
+josé mujica,1,1,1.0,0.0,0.0,1.0
+juan andrés camus,1,1,0.0,1.0,0.0,1.0
+juan enrique forch,1,1,1.0,0.0,0.0,1.0
+alejandro peña,1,1,1.0,0.0,0.0,1.0
+alicia del basto,1,1,0.0,0.0,1.0,1.0
+sergio melnick,1,1,1.0,0.0,0.0,1.0
+carlos aránguiz,1,1,1.0,0.0,0.0,1.0
+manuel benítez gibbons,1,1,0.0,0.0,1.0,1.0
+carlos carmona,1,1,1.0,0.0,0.0,1.0
+carmen aravena,1,1,0.0,0.0,1.0,1.0
+carmen gloria quintana,1,1,1.0,0.0,0.0,1.0
+eduardo saffirio,1,1,1.0,0.0,0.0,1.0
+jorge rodríguez grossi,1,1,0.0,1.0,0.0,1.0
+gabriel silver,1,1,1.0,0.0,0.0,1.0
+eduardo durán salinas,1,1,1.0,0.0,0.0,1.0
+eduardo infante,1,1,0.0,0.0,1.0,1.0
+álex muñoz,1,1,0.0,0.0,1.0,1.0
+ema albanez,1,1,0.0,1.0,0.0,1.0
+gabriel de la fuente,1,1,1.0,0.0,0.0,1.0
+iván garrido,1,1,1.0,0.0,0.0,1.0
+pamela jadell,1,1,0.0,0.0,1.0,1.0
+jorge méndez,1,1,1.0,0.0,0.0,1.0
+julia urquieta,1,1,1.0,0.0,0.0,1.0
+salvador urrutia,1,1,1.0,0.0,0.0,1.0
+trinidad parra,1,1,1.0,0.0,0.0,1.0
+juan de dios parra sepúlveda,1,1,1.0,0.0,0.0,1.0
+sergio salazar,1,1,1.0,0.0,0.0,1.0
+óscar ávila,1,1,1.0,0.0,0.0,1.0
+loreto letelier,1,1,1.0,0.0,0.0,1.0
+magdalena díaz,1,1,1.0,0.0,0.0,1.0
+pedro pablo kuczynski,1,1,1.0,0.0,0.0,1.0
+verónica foppiano,1,1,1.0,0.0,0.0,1.0
+alberto naudon,1,1,0.0,0.0,1.0,1.0
+alfonso vargas,1,1,1.0,0.0,0.0,1.0
+daniela vega,1,1,1.0,0.0,0.0,1.0
+evo morales ayma,1,1,1.0,0.0,0.0,1.0
+myriam verdugo,1,1,0.0,0.0,1.0,1.0
+paul romer,1,1,1.0,0.0,0.0,1.0
+alberto precht,1,1,1.0,0.0,0.0,1.0
+alejandra pérez,1,1,1.0,0.0,0.0,1.0
+christian matheson villán,1,1,1.0,0.0,0.0,1.0
+hermes soto,1,1,0.0,1.0,0.0,1.0
+haroldo brito,1,1,1.0,0.0,0.0,1.0
+empresa nacional del petróleo,1,1,0.0,0.0,1.0,1.0
+celso amorim,1,1,1.0,0.0,0.0,1.0
+consuelo saavedra,1,1,0.0,0.0,1.0,1.0
+egidio barrera,1,1,1.0,0.0,0.0,1.0
+rodrigo cid,1,1,0.0,0.0,1.0,1.0
+josé ramón barros,1,1,1.0,0.0,0.0,1.0
+gael geomans,1,1,1.0,0.0,0.0,1.0
+jaime tohá,1,1,1.0,0.0,0.0,1.0
+pablo klimpel,1,1,1.0,0.0,0.0,1.0
+gonzalo cornejo,1,1,0.0,0.0,1.0,1.0
+marcos díaz,1,1,1.0,0.0,0.0,1.0
+inti salamanca,1,1,1.0,0.0,0.0,1.0
+josé miguel piquer,1,1,1.0,0.0,0.0,1.0
+luis bates,1,1,1.0,0.0,0.0,1.0
+juan guerra,1,1,1.0,0.0,0.0,1.0
+lionel mancilla,1,1,0.0,0.0,1.0,1.0
+rodolfo véliz,1,1,0.0,0.0,1.0,1.0
+macarena castañeda,1,1,1.0,0.0,0.0,1.0
+álvaro contreras,1,1,1.0,0.0,0.0,1.0
+raúl zurita,1,1,1.0,0.0,0.0,1.0
+aucán huilcamán,1,1,1.0,0.0,0.0,1.0
+mauro victtoriano,1,1,1.0,0.0,0.0,1.0
+osmán méndez,1,1,1.0,0.0,0.0,1.0
+evópoli,1,1,1.0,0.0,0.0,1.0
+cristina orellana,1,1,1.0,0.0,0.0,1.0
+sergio moya,1,1,0.0,0.0,1.0,1.0
+javiera calisto,1,1,1.0,0.0,0.0,1.0
+guillermo gonzález,1,1,1.0,0.0,0.0,1.0
+pablo sepúlveda allende,1,1,1.0,0.0,0.0,1.0
+jorge fuentes,1,1,1.0,0.0,0.0,1.0
+patricio barra,1,1,0.0,0.0,1.0,1.0
+juan guaidó,1,1,1.0,0.0,0.0,1.0
+kevin felgueras,1,1,0.0,0.0,1.0,1.0
+mariano fernández,1,1,1.0,0.0,0.0,1.0
+pedro felipe ramírez,1,1,1.0,0.0,0.0,1.0
+raúl florcita alarcón,1,1,1.0,0.0,0.0,1.0
+ricardo herrera,1,1,1.0,0.0,0.0,1.0
+marco ilabaca,1,1,1.0,0.0,0.0,1.0
+andrés pío bernardino chadwick piñera,1,1,1.0,0.0,0.0,1.0
+princesa alba,1,1,1.0,0.0,0.0,1.0
+raquel argandoña,1,1,1.0,0.0,0.0,1.0
+claudio bravo,1,1,1.0,0.0,0.0,1.0
+manuel inostroza,1,1,1.0,0.0,0.0,1.0
+emiliana nuyado,1,1,1.0,0.0,0.0,1.0
+essal,1,1,0.0,0.0,1.0,1.0
+fiscalía,1,1,0.0,0.0,1.0,1.0
+gary medel,1,1,1.0,0.0,0.0,1.0
+gastón von mülhenbrock,1,1,1.0,0.0,0.0,1.0
+guillermo pattillo,1,1,0.0,0.0,1.0,1.0
+héctor espinosa,1,1,0.0,0.0,1.0,1.0
+ismael serrano,1,1,1.0,0.0,0.0,1.0
+xu bu,1,1,0.0,0.0,1.0,1.0
+paulina lara,1,1,1.0,0.0,0.0,1.0
+juan domingo acosta,1,1,1.0,0.0,0.0,1.0
+pedro pablo álvarez,1,1,1.0,0.0,0.0,1.0
+pedro salamanca,1,1,1.0,0.0,0.0,1.0
+soledad onetto,1,1,1.0,0.0,0.0,1.0
+alejandra candia,1,1,1.0,0.0,0.0,1.0
+alfonso peró,1,1,1.0,0.0,0.0,1.0
+angela merkel,1,1,0.0,0.0,1.0,1.0
+jorge martínez,1,1,1.0,0.0,0.0,1.0
+juan eduardo vargas,1,1,1.0,0.0,0.0,1.0
+juan enrique castro,1,1,1.0,0.0,0.0,1.0
+cristián muga,1,1,1.0,0.0,0.0,1.0
+dimas covas,1,1,0.0,0.0,1.0,1.0
+joão doria,1,1,0.0,0.0,1.0,1.0
+rodrigo ávila,1,1,1.0,0.0,0.0,1.0
+fuad chaín,1,1,1.0,0.0,0.0,1.0
+josé miguel bernucci,1,1,1.0,0.0,0.0,1.0
+javiera manzi,1,1,1.0,0.0,0.0,1.0
+jens spahn,1,1,0.0,0.0,1.0,1.0
+peter altmaier,1,1,0.0,0.0,1.0,1.0
+jorge ruz,1,1,1.0,0.0,0.0,1.0
+sara larraín,1,1,1.0,0.0,0.0,1.0
+manuel rené garcía,1,1,1.0,0.0,0.0,1.0
+maría josé abud,1,1,1.0,0.0,0.0,1.0
+víctor chanfreau,1,1,1.0,0.0,0.0,1.0
+matías silva,1,1,1.0,0.0,0.0,1.0
+alejandro barra,1,1,1.0,0.0,0.0,1.0
+fernando larraín,1,1,1.0,0.0,0.0,1.0
+josé ignacio pinochet,1,1,1.0,0.0,0.0,1.0
+josé pérez arriagada,1,1,1.0,0.0,0.0,1.0
+hédito espinoza,1,1,1.0,0.0,0.0,1.0
+claudio mora,1,1,1.0,0.0,0.0,1.0
+cristián balmaceda,1,1,1.0,0.0,0.0,1.0
+fernando barraza,1,1,1.0,0.0,0.0,1.0
+ramón galleguillos,1,1,1.0,0.0,0.0,1.0
+enel,1,1,0.0,0.0,1.0,1.0
+municipio de coronel,1,1,0.0,0.0,1.0,1.0
+frank sahuermann,1,1,1.0,0.0,0.0,1.0
+modelo afp,1,1,1.0,0.0,0.0,1.0
+matías walker prieto,1,1,1.0,0.0,0.0,1.0
+monserrat álvarez,1,1,1.0,0.0,0.0,1.0
+pablo vidal rojas,1,1,0.0,0.0,1.0,1.0
+martín pradenas,1,1,1.0,0.0,0.0,1.0
+henry campos,1,1,1.0,0.0,0.0,1.0
+proyecto retiro 10%,1,1,1.0,0.0,0.0,1.0
+presidente,1,1,1.0,0.0,0.0,1.0
+sandra amar,1,1,1.0,0.0,0.0,1.0
+roberto salim-hanna,1,1,1.0,0.0,0.0,1.0
+johanna acevedo,1,1,1.0,0.0,0.0,1.0
+jaime winter,1,1,1.0,0.0,0.0,1.0
+javier molina,1,1,1.0,0.0,0.0,1.0
+mario rojas,1,1,1.0,0.0,0.0,1.0
+rodolfo stange,1,1,1.0,0.0,0.0,1.0
+tomás jordán,1,1,1.0,0.0,0.0,1.0
+nino baltolu,1,1,1.0,0.0,0.0,1.0
+pedro pizarro,1,1,1.0,0.0,0.0,1.0
+ricardo yáñez reveco,1,1,1.0,0.0,0.0,1.0
+sara campos,1,1,1.0,0.0,0.0,1.0
+álvaro erazo,1,1,1.0,0.0,0.0,1.0
+adriana barrientos,1,1,1.0,0.0,0.0,1.0
+michelle labbé,1,1,1.0,0.0,0.0,1.0
+andrés maureira,1,1,1.0,0.0,0.0,1.0
+ministerio de educación,1,1,1.0,0.0,0.0,1.0
+carlo pezo,1,1,0.0,0.0,1.0,1.0
+carlos bannen,1,1,0.0,0.0,1.0,1.0
+catalina valenzuela,1,1,1.0,0.0,0.0,1.0
+cristián barra,1,1,0.0,1.0,0.0,1.0
+luis cuvertino,1,1,1.0,0.0,0.0,1.0
+enrique lee flores,1,1,0.0,0.0,1.0,1.0
+paulina lobos,1,1,1.0,0.0,0.0,1.0
+verónica pardo,1,1,1.0,0.0,0.0,1.0
+felipe cádiz,1,1,1.0,0.0,0.0,1.0
+francisco josé ferrando,1,1,1.0,0.0,0.0,1.0
+giovanna grandón,1,1,1.0,0.0,0.0,1.0
+johanna pérez,1,1,0.0,0.0,1.0,1.0
+horacio pavez,1,1,0.0,0.0,1.0,1.0
+pablo kast,1,1,1.0,0.0,0.0,1.0
+iván aróstica,1,1,1.0,0.0,0.0,1.0
+mauricio hernández norambuena,1,1,1.0,0.0,0.0,1.0
+jezer sepúlveda,1,1,0.0,0.0,1.0,1.0
+óscar crisóstomo,1,1,0.0,0.0,1.0,1.0
+jorge jaraquemada,1,1,1.0,0.0,0.0,1.0
+marcelo barraza,1,1,0.0,0.0,1.0,1.0
+josé carvajal,1,1,0.0,0.0,1.0,1.0
+marco antonio barra,1,1,0.0,0.0,1.0,1.0
+juan pablo sáez,1,1,1.0,0.0,0.0,1.0
+krist naranjo,1,1,0.0,0.0,1.0,1.0
+luz eliana ebensperger,1,1,1.0,0.0,0.0,1.0
+magdalena ossandón,1,1,1.0,0.0,0.0,1.0
+marco díaz,1,1,0.0,0.0,1.0,1.0
+maría rivera,1,1,1.0,0.0,0.0,1.0
+maría rodríguez,1,1,1.0,0.0,0.0,1.0
+ricardo kuschel,1,1,0.0,0.0,1.0,1.0
+rodrigo cerda norambuena,1,1,1.0,0.0,0.0,1.0
+vivien villagrán,1,1,1.0,0.0,0.0,1.0
+agustín romero leiva,1,1,1.0,0.0,0.0,1.0
+cristóbal eyzaguirre,1,1,1.0,0.0,0.0,1.0
+alejandro goic,1,1,1.0,0.0,0.0,1.0
+alex núñez,1,1,1.0,0.0,0.0,1.0
+almirante arancibia,1,1,1.0,0.0,0.0,1.0
+antony blinken,1,1,0.0,0.0,1.0,1.0
+bernardo de la maza,1,1,1.0,0.0,0.0,1.0
+camila vallejos,1,1,1.0,0.0,0.0,1.0
+camilo lagos,1,1,1.0,0.0,0.0,1.0
+carmen gloria valladares,1,1,0.0,0.0,1.0,1.0
+elsa labraña,1,1,0.0,0.0,1.0,1.0
+luis luces,1,1,1.0,0.0,0.0,1.0
+carolina cuevas,1,1,1.0,0.0,0.0,1.0
+carolina torrealba,1,1,1.0,0.0,0.0,1.0
+cecilia ubilla,1,1,1.0,0.0,0.0,1.0
+christian torres,1,1,1.0,0.0,0.0,1.0
+ciudadanía,1,1,1.0,0.0,0.0,1.0
+claudia unicahuin,1,1,1.0,0.0,0.0,1.0
+claudio troncoso,1,1,0.0,0.0,1.0,1.0
+constanza tobar,1,1,0.0,0.0,1.0,1.0
+cnn chile,1,1,1.0,0.0,0.0,1.0
+comisión nacional de riego,1,1,0.0,0.0,1.0,1.0
+congreso,1,1,0.0,0.0,1.0,1.0
+edgardo riveros,1,1,0.0,0.0,1.0,1.0
+mauricio serrano,1,1,1.0,0.0,0.0,1.0
+valeska concha,1,1,1.0,0.0,0.0,1.0
+diego ancalao,1,1,1.0,0.0,0.0,1.0
+cristián valdebenito,1,1,1.0,0.0,0.0,1.0
+cristián warner,1,1,1.0,0.0,0.0,1.0
+cuarto retiro,1,1,1.0,0.0,0.0,1.0
+daniel arancibia,1,1,1.0,0.0,0.0,1.0
+daniel hojman,1,1,1.0,0.0,0.0,1.0
+pancho saavedra,1,1,0.0,1.0,0.0,1.0
+sergio hirane,1,1,1.0,0.0,0.0,1.0
+daniela andrade,1,1,1.0,0.0,0.0,1.0
+delegado presidencial,1,1,0.0,0.0,1.0,1.0
+doris gonzález,1,1,1.0,0.0,0.0,1.0
+eduardo engel,1,1,1.0,0.0,0.0,1.0
+eduardo guerrero,1,1,1.0,0.0,0.0,1.0
+francisco encina,1,1,0.0,1.0,0.0,1.0
+isabel godoy,1,1,1.0,0.0,0.0,1.0
+margarita vargas,1,1,1.0,0.0,0.0,1.0
+verónica welkner,1,1,1.0,0.0,0.0,1.0
+erick jiménez,1,1,1.0,0.0,0.0,1.0
+esteban jadresic,1,1,1.0,0.0,0.0,1.0
+francisco álvarez,1,1,1.0,0.0,0.0,1.0
+guillermo teillier del valle,1,1,1.0,0.0,0.0,1.0
+jadue,1,1,1.0,0.0,0.0,1.0
+javier sajuria,1,1,1.0,0.0,0.0,1.0
+joseph ramos,1,1,0.0,1.0,0.0,1.0
+lucía hiriart,1,1,1.0,0.0,0.0,1.0
+malucha pinto,1,1,1.0,0.0,0.0,1.0
+marco enríquez,1,1,1.0,0.0,0.0,1.0
+marcos robledo,1,1,1.0,0.0,0.0,1.0
+paz zárate,1,1,1.0,0.0,0.0,1.0
+pedro pascal,1,1,1.0,0.0,0.0,1.0
+ricardo ffrench-davis,1,1,1.0,0.0,0.0,1.0
+roberto nahum,1,1,1.0,0.0,0.0,1.0
+roberto zahler,1,1,1.0,0.0,0.0,1.0
+rodrigo espinoza,1,1,1.0,0.0,0.0,1.0
+sebastián kraljevich,1,1,1.0,0.0,0.0,1.0
+germán vera,1,1,1.0,0.0,0.0,1.0
+nicole martínez,1,1,1.0,0.0,0.0,1.0
+nancy duman,1,1,1.0,0.0,0.0,1.0
+gustavo arias,1,1,1.0,0.0,0.0,1.0
+harry jürguensen,1,1,1.0,0.0,0.0,1.0
+hernán brücher,1,1,1.0,0.0,0.0,1.0
+hernán lópez,1,1,1.0,0.0,0.0,1.0
+ignacia gómez,1,1,0.0,0.0,1.0,1.0
+jaime briceño,1,1,1.0,0.0,0.0,1.0
+janet yellen,1,1,0.0,0.0,1.0,1.0
+macarena pizarro,1,1,1.0,0.0,0.0,1.0
+pollyana rivera,1,1,1.0,0.0,0.0,1.0
+rodrigo pérez de arce,1,1,1.0,0.0,0.0,1.0
+victoria paz,1,1,1.0,0.0,0.0,1.0
+maría emilia undurraga,1,1,0.0,1.0,0.0,1.0
+juan josé bruna carafí,1,1,1.0,0.0,0.0,1.0
+lee in young,1,1,0.0,0.0,1.0,1.0
+manuel matta,1,1,1.0,0.0,0.0,1.0
+manuela royo,1,1,0.0,0.0,1.0,1.0
+marcela hernández,1,1,1.0,0.0,0.0,1.0
+marco antonio díaz,1,1,1.0,0.0,0.0,1.0
+marco arellano,1,1,1.0,0.0,0.0,1.0
+máximo pavés,1,1,1.0,0.0,0.0,1.0
+víctor manuel avilés,1,1,1.0,0.0,0.0,1.0
+presidente de la república,1,1,0.0,0.0,1.0,1.0
+raphael bergoeing,1,1,1.0,0.0,0.0,1.0
+rodrigo arellano,1,1,1.0,0.0,0.0,1.0
+silvia silva,1,1,1.0,0.0,0.0,1.0
+esteban valenzuela van treek,1,1,1.0,0.0,0.0,1.0
+andrea ocampo,1,1,0.0,0.0,1.0,1.0
+lissette fossa,1,1,0.0,0.0,1.0,1.0
+alexis caiguan,1,1,0.0,0.0,1.0,1.0
+amador pantoja,1,1,0.0,0.0,1.0,1.0
+amaya álvez,1,1,1.0,0.0,0.0,1.0
+andrés zahler,1,1,1.0,0.0,0.0,1.0
+antonia orellana guarello,1,1,1.0,0.0,0.0,1.0
+antonia rozas,1,1,1.0,0.0,0.0,1.0
+antonio errázuriz,1,1,1.0,0.0,0.0,1.0
+carlos jara,1,1,1.0,0.0,0.0,1.0
+carlos rosenkrantz,1,1,1.0,0.0,0.0,1.0
+claudia ledesma abdala de zamora,1,1,1.0,0.0,0.0,1.0
+constanza martínez gil,1,1,1.0,0.0,0.0,1.0
+cristina dorador,1,1,0.0,0.0,1.0,1.0
+ramona reyes,1,1,0.0,0.0,1.0,1.0
+cristián allendes,1,1,1.0,0.0,0.0,1.0
+cristóbal cuadrado,1,1,1.0,0.0,0.0,1.0
+nicolás morales,1,1,1.0,0.0,0.0,1.0
+ruggero cozzi,1,1,0.0,0.0,1.0,1.0
+damaris abarca,1,1,0.0,0.0,1.0,1.0
+daniel fernández,1,1,1.0,0.0,0.0,1.0
+daniel quinteros rojas,1,1,1.0,0.0,0.0,1.0
+diego hernández,1,1,1.0,0.0,0.0,1.0
+felipe caamaño,1,1,0.0,1.0,0.0,1.0
+eric chinga,1,1,1.0,0.0,0.0,1.0
+karin salgado,1,1,0.0,0.0,1.0,1.0
+gerardo tapia tapia,1,1,1.0,0.0,0.0,1.0
+izkia siches pastén,1,1,1.0,0.0,0.0,1.0
+juan andrés de la maza,1,1,1.0,0.0,0.0,1.0
+ka quiroz,1,1,1.0,0.0,0.0,1.0
+karen behrens navarrete,1,1,1.0,0.0,0.0,1.0
+luna follegati,1,1,1.0,0.0,0.0,1.0
+marcos rivas,1,1,1.0,0.0,0.0,1.0
+mario kreutzberger,1,1,1.0,0.0,0.0,1.0
+mario marcel cullell,1,1,1.0,0.0,0.0,1.0
+pablo garcía,1,1,1.0,0.0,0.0,1.0
+ricardo sanzana oteíza,1,1,1.0,0.0,0.0,1.0
+rosa devés alessandri,1,1,1.0,0.0,0.0,1.0
+santiago cafiero,1,1,1.0,0.0,0.0,1.0
+sebastián kraljevic,1,1,1.0,0.0,0.0,1.0
+sergio massa,1,1,1.0,0.0,0.0,1.0
+stephany griffith-jones,1,1,0.0,1.0,0.0,1.0
+tucapel jiménez fuentes,1,1,1.0,0.0,0.0,1.0
+gabriel boric barrera,1,1,1.0,0.0,0.0,1.0
+raúl allard,1,1,1.0,0.0,0.0,1.0
+raúl celis,1,1,0.0,0.0,1.0,1.0
+horacio galaz,1,1,1.0,0.0,0.0,1.0
+tania madriaga,1,1,1.0,0.0,0.0,1.0
+juan araya,1,1,1.0,0.0,0.0,1.0
+raúl garcía,1,1,1.0,0.0,0.0,1.0
+rené naranjo,1,1,1.0,0.0,0.0,1.0
+luciano silva,1,1,1.0,0.0,0.0,1.0
+rodrigo barrientos,1,1,1.0,0.0,0.0,1.0
+marlén pérez,1,1,0.0,0.0,1.0,1.0
+gerardo gorodischer,1,1,1.0,0.0,0.0,1.0
+andrés manuel lópez obrador,1,1,1.0,0.0,0.0,1.0
+pedro castillo,1,1,1.0,0.0,0.0,1.0
+araceli farías,1,1,0.0,0.0,1.0,1.0
+percy marín,1,1,0.0,0.0,1.0,1.0
+eduardo barra,1,1,0.0,1.0,0.0,1.0
+carabineros,1,1,1.0,0.0,0.0,1.0
+cecilia valdés,1,1,1.0,0.0,0.0,1.0
+claudio salinas,1,1,1.0,0.0,0.0,1.0
+constanza valdés,1,1,1.0,0.0,0.0,1.0
+consuelo velozo,1,1,1.0,0.0,0.0,1.0
+cristián moreira,1,1,1.0,0.0,0.0,1.0
+matías del río,1,1,0.0,0.0,1.0,1.0
+leonor varas,1,1,1.0,0.0,0.0,1.0
+marcelo garcía,1,1,1.0,0.0,0.0,1.0
+felipe heusser,1,1,1.0,0.0,0.0,1.0
+valeska naranjo,1,1,1.0,0.0,0.0,1.0
+fernando bórquez,1,1,1.0,0.0,0.0,1.0
+francia márquez,1,1,1.0,0.0,0.0,1.0
+josé montalva,1,1,1.0,0.0,0.0,1.0
+ricardo lagos webber,1,1,1.0,0.0,0.0,1.0
+silvia díaz acosta,1,1,1.0,0.0,0.0,1.0
+ximena peralta,1,1,1.0,0.0,0.0,1.0
+guillermo muñoz,1,1,1.0,0.0,0.0,1.0
+guillermo paiva,1,1,1.0,0.0,0.0,1.0
+nicolás valenzuela,1,1,1.0,0.0,0.0,1.0
+tomás laibe,1,1,1.0,0.0,0.0,1.0
+álvaro moraga,1,1,1.0,0.0,0.0,1.0
+zarko luksic,1,1,1.0,0.0,0.0,1.0
+roberto neira,1,1,1.0,0.0,0.0,1.0
+alejandra lazo,1,1,1.0,0.0,0.0,1.0
+francisca mardones,1,1,0.0,0.0,1.0,1.0
+fernando araos,1,1,0.0,1.0,0.0,1.0
+andrés celis montt,1,1,1.0,0.0,0.0,1.0
+pablo urquízar,1,1,1.0,0.0,0.0,1.0
+beatriz isabel hevia willer,1,1,1.0,0.0,0.0,1.0
+catalina salem,1,1,1.0,0.0,0.0,1.0
+christian larraín,1,1,1.0,0.0,0.0,1.0
+christian larraín pizarro,1,1,1.0,0.0,0.0,1.0
+claudia sarmiento,1,1,1.0,0.0,0.0,1.0
+sofía cid versalovic,1,1,1.0,0.0,0.0,1.0
+contraloría general de la república,1,1,1.0,0.0,0.0,1.0
+corte suprema,1,1,1.0,0.0,0.0,1.0
+daniel manucheri,1,1,1.0,0.0,0.0,1.0
+daniela aránguiz,1,1,1.0,0.0,0.0,1.0
+pastor soto,1,1,1.0,0.0,0.0,1.0
+volodímir zelenski,1,1,1.0,0.0,0.0,1.0
+sargento olivares,1,1,0.0,0.0,1.0,1.0
+maría luis cordero,1,1,1.0,0.0,0.0,1.0
+francesca muñoz gonzález,1,1,1.0,0.0,0.0,1.0
+félix bugueño,1,1,1.0,0.0,0.0,1.0
+javier garcía,1,1,1.0,0.0,0.0,1.0
+jorge mateluna rojas,1,1,1.0,0.0,0.0,1.0
+juan pablo lepín,1,1,1.0,0.0,0.0,1.0
+karen thal,1,1,1.0,0.0,0.0,1.0
+marcela ríos tobar,1,1,1.0,0.0,0.0,1.0
+marta maurás,1,1,1.0,0.0,0.0,1.0
+ángel valencia vásquez,1,1,1.0,0.0,0.0,1.0
+gonzalo simón,1,1,0.0,1.0,0.0,1.0
+heidi berner,1,1,1.0,0.0,0.0,1.0
+juan vásquez,1,1,1.0,0.0,0.0,1.0
+jan jarab,1,1,1.0,0.0,0.0,1.0
+mario waissbluth,1,1,0.0,0.0,1.0,1.0
+jorge valdivia,1,1,1.0,0.0,0.0,1.0
+vicente gutiérrez,1,1,1.0,0.0,0.0,1.0
+karina soza,1,1,1.0,0.0,0.0,1.0
+marcelo castillo,1,1,1.0,0.0,0.0,1.0
+yerko galleguillos,1,1,1.0,0.0,0.0,1.0
+marisol peña,1,1,1.0,0.0,0.0,1.0
+sara concha smith,1,1,1.0,0.0,0.0,1.0
+roberto garrido,1,1,1.0,0.0,0.0,1.0
+alexandria ocasio-cortez,1,1,1.0,0.0,0.0,1.0
+andrea gutiérrez,1,1,1.0,0.0,0.0,1.0
+anuar quesille,1,1,0.0,1.0,0.0,1.0
+anwar farrán,1,1,0.0,0.0,1.0,1.0
+baltasar garzón,1,1,1.0,0.0,0.0,1.0
+camila avilés,1,1,1.0,0.0,0.0,1.0
+josé luis yáñez,1,1,0.0,1.0,0.0,1.0
+niu qingbao,1,1,1.0,0.0,0.0,1.0
+edson dettoni,1,1,1.0,0.0,0.0,1.0
+cristóbal acevedo,1,1,1.0,0.0,0.0,1.0
+miguel ángel rojas,1,1,1.0,0.0,0.0,1.0
+felipe vi,1,1,1.0,0.0,0.0,1.0
+hernán chacón,1,1,1.0,0.0,0.0,1.0
+maría francisca bello,1,1,1.0,0.0,0.0,1.0
+patricio fernández,1,1,1.0,0.0,0.0,1.0
+willy kracht,1,1,1.0,0.0,0.0,1.0
+gonzalo feito,1,1,1.0,0.0,0.0,1.0
+gonzalo arriagada,1,1,1.0,0.0,0.0,1.0
+jaime atria,1,1,1.0,0.0,0.0,1.0
+jaime pérez de arce,1,1,0.0,0.0,1.0,1.0
+karen espíndola,1,1,1.0,0.0,0.0,1.0
+karen palma,1,1,1.0,0.0,0.0,1.0
+marcelo rocha,1,1,0.0,0.0,1.0,1.0
+patricio rivera bravo,1,1,1.0,0.0,0.0,1.0
+luis almagro,1,1,1.0,0.0,0.0,1.0
+senado,1,1,1.0,0.0,0.0,1.0
+luis cordero barrera,1,1,1.0,0.0,0.0,1.0
+andrés iacobelli,1,1,1.0,0.0,0.0,1.0
+camila gómez,1,1,1.0,0.0,0.0,1.0
+carla amtmann,1,1,1.0,0.0,0.0,1.0
+verónica serrano,1,1,1.0,0.0,0.0,1.0
+josé ruiz,1,1,0.0,0.0,1.0,1.0
+diosdado cabello,1,1,0.0,1.0,0.0,1.0
+tamara küpfer,1,1,0.0,0.0,1.0,1.0
+raúl letelier,1,1,1.0,0.0,0.0,1.0
+dirigentes del partido comunista,1,1,1.0,0.0,0.0,1.0
+giselle dussaubat,1,1,1.0,0.0,0.0,1.0
+fernando orellana,1,1,1.0,0.0,0.0,1.0
+isabel allende bussi,1,1,1.0,0.0,0.0,1.0
+michel royer,1,1,1.0,0.0,0.0,1.0
+javiera toledo,1,1,1.0,0.0,0.0,1.0
+olaf scholz,1,1,1.0,0.0,0.0,1.0
+rosa devés,1,1,1.0,0.0,0.0,1.0
+susana moreira,1,1,1.0,0.0,0.0,1.0
+ulf kristersson,1,1,1.0,0.0,0.0,1.0
+valeria melipillán,1,1,1.0,0.0,0.0,1.0
+hernán vodanovic,1,1,1.0,0.0,0.0,1.0
+romy vargas,1,1,0.0,0.0,1.0,1.0
+juan mena,1,1,1.0,0.0,0.0,1.0
+manuel josé ossandón lira,1,1,1.0,0.0,0.0,1.0
+marcos lópez,1,1,1.0,0.0,0.0,1.0
+luis felipe gazitúa,1,1,1.0,0.0,0.0,1.0
+pablo marquet,1,1,1.0,0.0,0.0,1.0
+marcel,1,1,1.0,0.0,0.0,1.0
+maría teresa letelier,1,1,1.0,0.0,0.0,1.0
+pablo ivelic,1,1,1.0,0.0,0.0,1.0
+rodrigo pérez,1,1,1.0,0.0,0.0,1.0
+alejandro pérez,1,1,1.0,0.0,0.0,1.0
+claudia reyes,1,1,0.0,0.0,1.0,1.0
+christian little,1,1,1.0,0.0,0.0,1.0
+andrés jouannett,1,1,1.0,0.0,0.0,1.0
+arnau sarra,1,1,1.0,0.0,0.0,1.0
+rafael gonzález,1,1,0.0,0.0,1.0,1.0
+carlos palma,1,1,1.0,0.0,0.0,1.0
+juan ignacio piña,1,1,1.0,0.0,0.0,1.0
+gonzalo medina,1,1,1.0,0.0,0.0,1.0
+claudia mora,1,1,0.0,0.0,1.0,1.0
+rené de la vega,1,1,1.0,0.0,0.0,1.0
+cristóbal juliá,1,1,0.0,0.0,1.0,1.0
+javier vega,1,1,0.0,0.0,1.0,1.0
+diego varela,1,1,0.0,0.0,1.0,1.0
+eduardo macaya,1,1,1.0,0.0,0.0,1.0
+fernando ugarte,1,1,0.0,0.0,1.0,1.0
+francisco ugás,1,1,0.0,0.0,1.0,1.0
+joana pérez,1,1,1.0,0.0,0.0,1.0
+katty hurtado,1,1,1.0,0.0,0.0,1.0
+michel zamora,1,1,1.0,0.0,0.0,1.0
+paula carrasco,1,1,1.0,0.0,0.0,1.0
+santiago peña,1,1,1.0,0.0,0.0,1.0
+surangel whipps jr.,1,1,1.0,0.0,0.0,1.0
+josé ignacio escobar,1,1,0.0,0.0,1.0,1.0
+patricio hidalgo,1,1,0.0,0.0,1.0,1.0
+ricardo repenning,1,1,0.0,0.0,1.0,1.0
+kris blanchard,1,1,0.0,0.0,1.0,1.0
+luis astudillo,1,1,1.0,0.0,0.0,1.0
+macarena fernández,1,1,0.0,0.0,1.0,1.0
+luciano fouillioux,1,1,1.0,0.0,0.0,1.0
+paulina yazigi,1,1,1.0,0.0,0.0,1.0
+luciano rivas stepke,1,1,0.0,0.0,1.0,1.0
+rené saffirio espinoza,1,1,0.0,0.0,1.0,1.0
+manuel josé errázuriz,1,1,1.0,0.0,0.0,1.0
+marcela cubillos hevia,1,1,0.0,0.0,1.0,1.0
+marcela cubillos sigall,1,1,0.0,0.0,1.0,1.0
+mauricio smok,1,1,0.0,0.0,1.0,1.0
+roberto celedón,1,1,0.0,0.0,1.0,1.0
+nicolás noman,1,1,0.0,0.0,1.0,1.0
+nicolás hurtado,1,1,0.0,0.0,1.0,1.0
+gianni rivera,1,1,1.0,0.0,0.0,1.0
+julio salas,1,1,0.0,1.0,0.0,1.0
+alfredo moreno charme,1,1,1.0,0.0,0.0,1.0
+jorge baradit,1,1,0.0,0.0,1.0,1.0
+antonia rivas,1,1,1.0,0.0,0.0,1.0
+aníbal mosa,1,1,1.0,0.0,0.0,1.0
+carla munizaga,1,1,1.0,0.0,0.0,1.0
+carol vargas,1,1,1.0,0.0,0.0,1.0
+christian amengual,1,1,1.0,0.0,0.0,1.0
+claudio castro,1,1,1.0,0.0,0.0,1.0
+cristóbal barra,1,1,1.0,0.0,0.0,1.0
+pía mundaca,1,1,1.0,0.0,0.0,1.0
+óscar santelices,1,1,1.0,0.0,0.0,1.0
+cristián aguilar,1,1,1.0,0.0,0.0,1.0
+checho hirane,1,1,1.0,0.0,0.0,1.0
+cristián torres,1,1,1.0,0.0,0.0,1.0
+hernán cortés,1,1,0.0,1.0,0.0,1.0
+eduardo bermúdez,1,1,1.0,0.0,0.0,1.0
+yunerki ortega,1,1,0.0,0.0,1.0,1.0
+felipe valdovinos,1,1,1.0,0.0,0.0,1.0
+fernando matthei,1,1,1.0,0.0,0.0,1.0
+francesca parodi,1,1,1.0,0.0,0.0,1.0
+javier paulsen naulin,1,1,1.0,0.0,0.0,1.0
+karen saphores,1,1,1.0,0.0,0.0,1.0
+fares jadue,1,1,1.0,0.0,0.0,1.0
+hugo poblete,1,1,0.0,0.0,1.0,1.0
+felipe melo rivara,1,1,1.0,0.0,0.0,1.0
+francisca moya marchi,1,1,1.0,0.0,0.0,1.0
+francisco arellano,1,1,1.0,0.0,0.0,1.0
+francisco figueroa cerda,1,1,1.0,0.0,0.0,1.0
+francisco villarroel,1,1,1.0,0.0,0.0,1.0
+iván berríos,1,1,1.0,0.0,0.0,1.0
+luiz inácio lula,1,1,1.0,0.0,0.0,1.0
+lula da silva,1,1,1.0,0.0,0.0,1.0
+mario aguilar arévalo,1,1,1.0,0.0,0.0,1.0
+ministerio público,1,1,1.0,0.0,0.0,1.0
+nicolás figari,1,1,1.0,0.0,0.0,1.0
+shigeru ishiba,1,1,1.0,0.0,0.0,1.0
+patricia araya,1,1,1.0,0.0,0.0,1.0
+nancy yáñez,1,1,1.0,0.0,0.0,1.0
+paula vial,1,1,1.0,0.0,0.0,1.0
+javiera reyes,1,1,1.0,0.0,0.0,1.0
+paulina bobadilla,1,1,1.0,0.0,0.0,1.0
+ítalo bravo,1,1,1.0,0.0,0.0,1.0
+juventudes comunistas de chile,1,1,1.0,0.0,0.0,1.0
+paloma ávila,1,1,1.0,0.0,0.0,1.0
+macarena diez,1,1,1.0,0.0,0.0,1.0
+marcel moenne,1,1,1.0,0.0,0.0,1.0
+paula benavides,1,1,1.0,0.0,0.0,1.0
+adiel ayala,1,1,1.0,0.0,0.0,1.0
+marcelo trivelli,1,1,1.0,0.0,0.0,1.0
+aldo valle,1,1,1.0,0.0,0.0,1.0
+ethan guo,1,1,0.0,0.0,1.0,1.0
+alejandro riquelme,1,1,1.0,0.0,0.0,1.0
+claudio hurtado,1,1,0.0,0.0,1.0,1.0
+alí manouchehri,1,1,1.0,0.0,0.0,1.0
+ana maría fresno,1,1,1.0,0.0,0.0,1.0
+andres bogolasky,1,1,0.0,0.0,1.0,1.0
+julio maturana,1,1,0.0,0.0,1.0,1.0
+benjamín netanyahu,1,1,1.0,0.0,0.0,1.0
+bernardo leighton,1,1,1.0,0.0,0.0,1.0
+bernardo salinas,1,1,1.0,0.0,0.0,1.0
+bettina horst,1,1,1.0,0.0,0.0,1.0
+camila miranda,1,1,1.0,0.0,0.0,1.0
+pablo chill-e,1,1,1.0,0.0,0.0,1.0
+carmen soza,1,1,1.0,0.0,0.0,1.0
+carolina araya,1,1,1.0,0.0,0.0,1.0
+carolina arredondo marzán,1,1,1.0,0.0,0.0,1.0
+ignacia fernández,1,1,1.0,0.0,0.0,1.0
+christian matheson,1,1,1.0,0.0,0.0,1.0
+claudio rodríguez,1,1,1.0,0.0,0.0,1.0
+isidora alcalde,1,1,1.0,0.0,0.0,1.0
+cristina torres,1,1,1.0,0.0,0.0,1.0
+cristián uribarri,1,1,1.0,0.0,0.0,1.0
+cristóbal zegers,1,1,1.0,0.0,0.0,1.0
+diego simpertegui,1,1,1.0,0.0,0.0,1.0
+daniel pérez pallares,1,1,1.0,0.0,0.0,1.0
+darío paya,1,1,1.0,0.0,0.0,1.0
+diego matte,1,1,0.0,1.0,0.0,1.0
+eleonora espinoza,1,1,1.0,0.0,0.0,1.0
+joaquín lavín infante,1,1,1.0,0.0,0.0,1.0
+gonzalo rojas may,1,1,1.0,0.0,0.0,1.0
+gonzalo sanhueza,1,1,1.0,0.0,0.0,1.0
+jorge desormeaux,1,1,1.0,0.0,0.0,1.0
+leandro kuntsmann,1,1,1.0,0.0,0.0,1.0
+magdalena piñera morel,1,1,1.0,0.0,0.0,1.0
+matías de la fuente,1,1,1.0,0.0,0.0,1.0
+nicolás ibáñez,1,1,1.0,0.0,0.0,1.0
+pablo herrera,1,1,1.0,0.0,0.0,1.0
+patricio góngora,1,1,1.0,0.0,0.0,1.0
+plan nacional de búsqueda,1,1,1.0,0.0,0.0,1.0
+ricardo inaiman barrios,1,1,1.0,0.0,0.0,1.0
+sebastián edwards,1,1,1.0,0.0,0.0,1.0
+sebastián zegers,1,1,1.0,0.0,0.0,1.0
+óscar guillermo garretón,1,1,1.0,0.0,0.0,1.0
+fabián ossandón,1,1,1.0,0.0,0.0,1.0
+felipe costabal,1,1,1.0,0.0,0.0,1.0
+francisca herrera,1,1,1.0,0.0,0.0,1.0
+francisco,1,1,1.0,0.0,0.0,1.0
+samira chahuán,1,1,0.0,0.0,1.0,1.0
+zandra parisi fernández,1,1,1.0,0.0,0.0,1.0
+hugo rodríguez,1,1,1.0,0.0,0.0,1.0
+jacinda ardern,1,1,1.0,0.0,0.0,1.0
+león xiv,1,1,1.0,0.0,0.0,1.0
+marco mancilla,1,1,1.0,0.0,0.0,1.0
+maría ignacia fernández,1,1,1.0,0.0,0.0,1.0
+maría ignacia fernández gatica,1,1,1.0,0.0,0.0,1.0
+pietro parolin,1,1,1.0,0.0,0.0,1.0
+qu dongyu,1,1,1.0,0.0,0.0,1.0
+sergio mattarella,1,1,1.0,0.0,0.0,1.0
+wilfredo villa,1,1,1.0,0.0,0.0,1.0
+yamandú orsi,1,1,1.0,0.0,0.0,1.0
+javiera rodríguez,1,1,1.0,0.0,0.0,1.0
+ivette avaria,1,1,1.0,0.0,0.0,1.0
+rodrigo carreño rodríguez,1,1,0.0,0.0,1.0,1.0
+javier albornoz,1,1,1.0,0.0,0.0,1.0
+javiera milla,1,1,1.0,0.0,0.0,1.0
+josé antonio kast rist,1,1,0.0,1.0,0.0,1.0
+juan carlos valdivia,1,1,1.0,0.0,0.0,1.0
+maría corina machado,1,1,1.0,0.0,0.0,1.0
+nicolás bohme,1,1,1.0,0.0,0.0,1.0
+patricio oñate,1,1,1.0,0.0,0.0,1.0
+patricio solís,1,1,1.0,0.0,0.0,1.0
+paula poblete,1,1,1.0,0.0,0.0,1.0
+sebastián fierro,1,1,1.0,0.0,0.0,1.0
+sebastián garcía,1,1,1.0,0.0,0.0,1.0
+sebastián videla,1,1,1.0,0.0,0.0,1.0
+víctor barrueto,1,1,1.0,0.0,0.0,1.0
+víctor maldonado,1,1,1.0,0.0,0.0,1.0
+xavier altamirano,1,1,1.0,0.0,0.0,1.0
+tomás mosciatti,1,1,1.0,0.0,0.0,1.0
+tomás bunster,1,1,1.0,0.0,0.0,1.0
+josé antonio kast adriasola,1,1,1.0,0.0,0.0,1.0
+juan pablo lavín,1,1,1.0,0.0,0.0,1.0
+patricio dussaillant,1,1,1.0,0.0,0.0,1.0
+ricardo irarrázabal,1,1,1.0,0.0,0.0,1.0
+juan carlos de la llera,1,1,1.0,0.0,0.0,1.0
+juan carlos morstadt anwandter,1,1,0.0,0.0,1.0,1.0
+karina riquelme,1,1,0.0,0.0,1.0,1.0
+natalia silva,1,1,0.0,0.0,1.0,1.0
+valentina miranda,1,1,1.0,0.0,0.0,1.0
+paola romero,1,1,1.0,0.0,0.0,1.0
+rodrigo egaña,1,1,1.0,0.0,0.0,1.0
+víctor espinosa,1,1,0.0,0.0,1.0,1.0
+aisén etcheverry escudero,1,1,1.0,0.0,0.0,1.0
+alberto soto,1,1,1.0,0.0,0.0,1.0
+alberto soto valenzuela,1,1,1.0,0.0,0.0,1.0
+francisco pérez mackenna,1,1,0.0,1.0,0.0,1.0
+alejandra pallamar,1,1,0.0,0.0,1.0,1.0
+fernando rabat,1,1,0.0,1.0,0.0,1.0
+andrés ergas,1,1,1.0,0.0,0.0,1.0
+santiago montt,1,1,0.0,1.0,0.0,1.0
+bo yang,1,1,0.0,0.0,1.0,1.0
+claudio araya,1,1,0.0,1.0,0.0,1.0
+catalina ugarte,1,1,1.0,0.0,0.0,1.0
+christopher landau,1,1,1.0,0.0,0.0,1.0
+cristián contreras,1,1,1.0,0.0,0.0,1.0
+juan manuel valenzuela,1,1,0.0,0.0,1.0,1.0
+daniel mas,1,1,1.0,0.0,0.0,1.0
+daniel mas valdés,1,1,1.0,0.0,0.0,1.0
+delcy rodríguez,1,1,1.0,0.0,0.0,1.0
+eitan bloch,1,1,1.0,0.0,0.0,1.0
+elizabeth arévalo pakarati,1,1,1.0,0.0,0.0,1.0
+guillermo valdés,1,1,1.0,0.0,0.0,1.0
+gloria ana chevesich,1,1,0.0,0.0,1.0,1.0
+francisca bello,1,1,1.0,0.0,0.0,1.0
+francisca toledo,1,1,1.0,0.0,0.0,1.0
+patricio briones,1,1,1.0,0.0,0.0,1.0
+paz charpentier,1,1,1.0,0.0,0.0,1.0
+tamara ramírez,1,1,1.0,0.0,0.0,1.0
+óscar ramírez,1,1,1.0,0.0,0.0,1.0
+tomás rau,1,1,0.0,1.0,0.0,1.0
+gonzalo uriarte,1,1,1.0,0.0,0.0,1.0
+guillermo petersen,1,1,0.0,1.0,0.0,1.0
+partido radical,1,1,1.0,0.0,0.0,1.0
+jorge antonio quiroz castro,1,1,1.0,0.0,0.0,1.0
+josé francisco pérez mackenna,1,1,1.0,0.0,0.0,1.0
+josé raúl mulino,1,1,1.0,0.0,0.0,1.0
+juan antonio urzúa,1,1,1.0,0.0,0.0,1.0
+juan pablo rodríguez,1,1,1.0,0.0,0.0,1.0
+luis abinader,1,1,1.0,0.0,0.0,1.0
+maría paz fadel,1,1,1.0,0.0,0.0,1.0
+maría trinidad steinert,1,1,1.0,0.0,0.0,1.0
+maurice khamis,1,1,1.0,0.0,0.0,1.0
+may chomali,1,1,0.0,1.0,0.0,1.0
+nayib bukele,1,1,1.0,0.0,0.0,1.0
+paula estévez,1,1,1.0,0.0,0.0,1.0
+pedro varela,1,1,1.0,0.0,0.0,1.0
+rodrigo paz,1,1,1.0,0.0,0.0,1.0
+ximena lincolao,1,1,1.0,0.0,0.0,1.0
+valentina saavedra,1,2,1.0,0.0,0.0,0.5
+josé morales,1,2,0.0,1.0,0.0,0.5
+david choquehuanca,1,2,1.0,0.0,0.0,0.5
+enrique rajevic,1,2,1.0,0.0,0.0,0.5
+tamara agnic,1,2,0.0,1.0,0.0,0.5
+max colodro,1,2,1.0,0.0,0.0,0.5
+pedro güell,1,2,1.0,0.0,0.0,0.5
+edmundo pérez yoma,1,2,1.0,0.0,0.0,0.5
+ernesto ottone,1,2,0.0,0.0,1.0,0.5
+guillermo ceroni,1,2,1.0,0.0,0.0,0.5
+natalia riffo,1,2,1.0,0.0,0.0,0.5
+osvaldo correa,1,2,1.0,0.0,0.0,0.5
+nolberto díaz,1,2,1.0,0.0,0.0,0.5
+pablo badenier,1,2,0.0,1.0,0.0,0.5
+ejecutivo,1,2,1.0,0.0,0.0,0.5
+marcela labraña,1,2,0.0,0.0,1.0,0.5
+paulina saball,1,2,1.0,0.0,0.0,0.5
+francisco figueroa,1,2,0.0,1.0,0.0,0.5
+roxana pey,1,2,1.0,0.0,0.0,0.5
+julio ponce lerou,1,2,0.0,0.0,1.0,0.5
+pablo gómez,1,2,1.0,0.0,0.0,0.5
+luis eduardo escobar,1,2,0.0,0.0,1.0,0.5
+marcela aranda,1,2,0.0,0.0,1.0,0.5
+rodrigo hinzpeter,1,2,1.0,0.0,0.0,0.5
+daniel alcaíno,1,2,1.0,0.0,0.0,0.5
+juan antonio coloma álamos,1,2,0.0,0.0,1.0,0.5
+víctor pérez varela,1,2,1.0,0.0,0.0,0.5
+rené manuel garcía,1,2,0.0,0.0,1.0,0.5
+camilo catrillanca,1,2,1.0,0.0,0.0,0.5
+felipe berríos,1,2,0.0,0.0,1.0,0.5
+xavier armendáriz,1,2,1.0,0.0,0.0,0.5
+gobierno de chile,1,2,0.0,1.0,0.0,0.5
+axel callís,1,2,1.0,0.0,0.0,0.5
+luis mayol,1,2,1.0,0.0,0.0,0.5
+yasna provoste campillay,1,2,1.0,0.0,0.0,0.5
+sylvia eyzaguirre,1,2,1.0,0.0,0.0,0.5
+alejandra cox,1,2,1.0,0.0,0.0,0.5
+carlos alberto délano,1,2,1.0,0.0,0.0,0.5
+carolina garcía,1,2,1.0,0.0,0.0,0.5
+cristóbal lira,1,2,0.0,0.0,1.0,0.5
+gonzalo cordero,1,2,1.0,0.0,0.0,0.5
+louis de grange,1,2,1.0,0.0,0.0,0.5
+isabel amor,1,2,1.0,0.0,0.0,0.5
+osvaldo macías,1,2,0.0,1.0,0.0,0.5
+marta lagos,1,2,1.0,0.0,0.0,0.5
+josé antonio neme,1,2,1.0,0.0,0.0,0.5
+alberto robles,1,2,1.0,0.0,0.0,0.5
+rodrigo rojas vade,1,2,1.0,0.0,0.0,0.5
+daniela dresdner,1,2,1.0,0.0,0.0,0.5
+tomás flores,1,2,1.0,0.0,0.0,0.5
+miguel landeros,1,2,1.0,0.0,0.0,0.5
+javier velasco,1,2,0.0,1.0,0.0,0.5
+patricio maturana,1,2,0.0,0.0,1.0,0.5
+maría begoña yarza,1,2,0.0,1.0,0.0,0.5
+sabas chahuán,1,2,1.0,0.0,0.0,0.5
+tatiana rojas,1,2,0.0,1.0,0.0,0.5
+francisco muñoz,1,2,1.0,0.0,0.0,0.5
+sebastián naveillán,1,2,1.0,0.0,0.0,0.5
+víctor ramos,1,2,1.0,0.0,0.0,0.5
+karen araya,1,2,1.0,0.0,0.0,0.5
+jaime gazmuri,1,2,0.0,1.0,0.0,0.5
+sergio muñoz,1,2,0.0,1.0,0.0,0.5
+mauro tamayo,1,2,1.0,0.0,0.0,0.5
+rosa oyarce,1,2,1.0,0.0,0.0,0.5
+sergio giacaman,1,2,0.0,0.0,1.0,0.5
+mario carroza,1,2,1.0,0.0,0.0,0.5
+simón ramírez,1,2,1.0,0.0,0.0,0.5
+alejandro irarrázaval,1,2,1.0,0.0,0.0,0.5
+beatriz hevia,1,2,1.0,0.0,0.0,0.5
+servicio electoral,1,2,1.0,0.0,0.0,0.5
+jeannette jara román,1,2,1.0,0.0,0.0,0.5
+danisa astudillo,1,2,0.0,0.0,1.0,0.5
+elisa loncon,1,2,0.0,0.0,1.0,0.5
+juan marcelo valenzuela,1,2,1.0,0.0,0.0,0.5
+rodrigo vattuone,1,2,1.0,0.0,0.0,0.5
+rodrigo albornoz,1,2,1.0,0.0,0.0,0.5
+jorge atton,1,2,1.0,0.0,0.0,0.5
+judith marín,1,2,1.0,0.0,0.0,0.5
+bernardo fontaine,1,2,1.0,0.0,0.0,0.5
+stefan kramer,1,2,0.0,1.0,0.0,0.5
+zandra parisi,1,2,1.0,0.0,0.0,0.5
+galo eidelstein,1,2,1.0,0.0,0.0,0.5
+maría pía adriasola,1,2,1.0,0.0,0.0,0.5
+giorgio martelli,1,3,0.0,1.0,0.0,0.3333333333333333
+ramón farías,1,3,1.0,0.0,0.0,0.3333333333333333
+hugo dolmestch,1,3,1.0,0.0,0.0,0.3333333333333333
+bruno villalobos,1,3,0.0,1.0,0.0,0.3333333333333333
+luis castillo,1,3,0.0,1.0,0.0,0.3333333333333333
+maría luisa brahm,1,3,1.0,0.0,0.0,0.3333333333333333
+macarena santelices,1,3,1.0,0.0,0.0,0.3333333333333333
+felipe salaberry,1,3,1.0,0.0,0.0,0.3333333333333333
+hugo bravo,1,3,1.0,0.0,0.0,0.3333333333333333
+josé miguel ahumada,1,3,1.0,0.0,0.0,0.3333333333333333
+marcelo mena,1,3,1.0,0.0,0.0,0.3333333333333333
+richard von appen,1,3,1.0,0.0,0.0,0.3333333333333333
+diego vela,1,3,1.0,0.0,0.0,0.3333333333333333
+jorge insunza,1,3,1.0,0.0,0.0,0.3333333333333333
+ángela vivanco,1,3,0.0,0.0,1.0,0.3333333333333333
+pedro álvarez-salamanca,1,3,0.0,0.0,1.0,0.3333333333333333
+eduardo cretton,1,3,0.0,0.0,1.0,0.3333333333333333
+carolina arredondo,1,3,1.0,0.0,0.0,0.3333333333333333
+hotuiti teao,1,3,1.0,0.0,0.0,0.3333333333333333
+sergio espejo,1,4,1.0,0.0,0.0,0.25
+andrés santander,1,4,0.0,0.0,1.0,0.25
+giorgio boccardo,1,4,1.0,0.0,0.0,0.25
+emilio santelices,1,4,1.0,0.0,0.0,0.25
+iván poduje,1,4,0.0,0.0,1.0,0.25
+juan carlos beltrán,1,4,1.0,0.0,0.0,0.25
+pablo terrazas,1,5,0.0,1.0,0.0,0.2
+mario fernández,1,5,1.0,0.0,0.0,0.2
+javiera martínez,1,5,1.0,0.0,0.0,0.2
+constanza martínez,1,5,1.0,0.0,0.0,0.2
+máximo pavez,1,5,1.0,0.0,0.0,0.2
+marco antonio ávila,1,5,1.0,0.0,0.0,0.2
+jair bolsonaro,1,5,0.0,0.0,1.0,0.2
+alejandro garcía-huidobro,1,6,1.0,0.0,0.0,0.16666666666666666
+sebastián torrealba,1,6,1.0,0.0,0.0,0.16666666666666666
+francisco eguiguren,1,6,1.0,0.0,0.0,0.16666666666666666
+alberto van klaveren,1,7,0.0,1.0,0.0,0.14285714285714285
+ximena aguilera,1,7,0.0,1.0,0.0,0.14285714285714285
+luis cordero,1,7,0.0,1.0,0.0,0.14285714285714285
+sara concha,1,8,0.0,1.0,0.0,0.125
+marlene pérez,1,8,1.0,0.0,0.0,0.125
+felipe donoso,1,8,1.0,0.0,0.0,0.125
+adriana delpiano,1,9,1.0,0.0,0.0,0.1111111111111111
+eric aedo,1,9,1.0,0.0,0.0,0.1111111111111111
+juan santana,1,16,1.0,0.0,0.0,0.0625
+gael yeomans,1,17,0.0,1.0,0.0,0.058823529411764705
+karol cariola,1,24,1.0,0.0,0.0,0.041666666666666664
+camila vallejo,1,25,0.0,1.0,0.0,0.04
+gabriel boric,1,25,1.0,0.0,0.0,0.04
