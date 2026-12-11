@@ -2,7 +2,7 @@
 tests/test_invariants.py
 ========================
 Verifica las identidades estructurales del Apéndice de Derivaciones
-(maths/derivaciones.md, D1-D4) sobre un grafo de juguete con partición
+(maths/derivations.md, D1-D4) sobre un grafo de juguete con partición
 conocida, atando la matemática al código (polarizing_core, structural).
 
 Protege contra regresiones del factor 2 (M3) y de la descomposición nodal.

@@ -4,7 +4,7 @@ PCD: the local search must optimise exactly the objective used to rank restarts.
 Regression test for the factor-2 bug (Nov 2026): the local search used
 M = 2·A·X without doubling the size penalty, so it optimised
 2·pol - β·Σ|S|² while restarts were ranked by pol - β·Σ|S|².
-See maths/derivaciones.md, D14.
+See maths/derivations.md, D14.
 """
 
 import numpy as np

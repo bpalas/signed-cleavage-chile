@@ -7,7 +7,7 @@ x ∈ {-1,0,+1}^n.
 
     p(i)      = x_i (A x)_i
     g(i)      = nº de aristas de i hacia nodos no neutrales (x_j != 0)
-    p_norm(i) = p(i) / g(i)          (Ap. B; maths/derivaciones.md D4)
+    p_norm(i) = p(i) / g(i)          (Ap. B; maths/derivations.md D4)
     nodos elegibles: x_i != 0, g(i) >= 1 y deg(i) >= min_deg
     El eje horizontal del plano sigue siendo el grado total deg(i).
    

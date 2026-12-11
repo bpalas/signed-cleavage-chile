@@ -7,7 +7,7 @@ Implementación con búsqueda local eficiente sobre matrices dispersas.
 Función objetivo regularizada:
     f = (N_intra⁺ - N_intra⁻) + α(N_inter⁻ - N_inter⁺) - β·Σ|S_m|²
 
-Convention (see maths/derivaciones.md, D1 and D14): every N counts each
+Convention (see maths/derivations.md, D1 and D14): every N counts each
 undirected edge ONCE (pairs i<j), and only edges between assigned nodes
 (x_i != 0, x_j != 0) enter the counts. The local search and the selection
 across restarts optimise exactly this same f.
