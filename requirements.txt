@@ -1,7 +1,6 @@
-# Dependencias del pipeline experimental
-# Probado con Python 3.13. Instalar (desde experiments/):
+# Pipeline dependencies, tested with Python 3.13. Install from the repo root:
 #   pip install -r requirements.txt
-#   pip install -e . --no-deps      # registra el paquete `tesis` (src/tesis)
+#   pip install -e . --no-deps      # registers the signed_cleavage package
 #
 # Versiones PINNEADAS a las usadas para generar los resultados de la tesis
 # (reproducibilidad). Para un entorno nuevo más flexible, relajar == a >=.

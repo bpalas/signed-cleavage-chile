@@ -7,7 +7,7 @@ juicio de un humano que lee el mismo texto. Es la cota de error de la **Capa 1**
 ## Flujo (3 pasos)
 
 Los scripts viven en `scripts/validation/` y escriben/leen en esta carpeta.
-Correr desde `experiments/`:
+Correr desde la raíz del repo:
 
 ```bash
 # 1. Generar la planilla de codificación (muestra estratificada del crudo)

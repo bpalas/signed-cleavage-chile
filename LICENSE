@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-NOTA: Esta licencia MIT cubre el CÓDIGO de este compendio (experiments/). NO
-cubre el corpus de datos subyacente (propiedad del proyecto Bro et al. / IMFD,
-no redistribuible — ver data/README.md) ni el texto de la tesis.
+NOTE: This MIT license covers the code in this repository. It does not cover
+the underlying news corpus or the gold standard (Bro et al. / IMFD, not
+redistributable; see data/README.md). The thesis text, figures and slides are
+licensed under CC BY 4.0 (see LICENSE-CC-BY-4.0.md).
