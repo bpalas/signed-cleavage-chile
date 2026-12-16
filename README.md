@@ -8,6 +8,8 @@ Author: Benjamín Palacios Santana. Supervisors: Martín Ríos-Wilson, Naim Bro.
 The thesis document is written in Spanish (`thesis/`); code, data notes and this README are in English.
 The compiled PDF and the defense slides are attached to the [latest release](../../releases/latest).
 
+> **Note:** the PDF as submitted (v1.0) gives `bpalas/tesis-msc-datascience` as the code repository. The public code, data and results are in this repository.
+
 ## Abstract
 
 Common polarization indices return a scalar: they do not say what the axis of conflict is, who is on each side, or which topics it orders, and their value depends on the volume of data in each period. This thesis proposes a **computable definition of cleavage** in signed networks extracted from text: a bipartition of actors that is *antagonistic*, *aligned* (it orders conflicts across topics), *persistent*, and *anchored* in political blocs, each clause tested against its own null model. The model splits actors into two blocs and a neutral set with the PCD detector (the neutral actors with enough ties formally define a **dividing line**) and reduces the conflict to one dimension by projecting on the dominant eigenvector of the network.
@@ -44,7 +46,7 @@ As a case, the Chilean political elite is analyzed in about 64,000 news articles
 
 ## Quickstart
 
-Python 3.11 or later.
+Python 3.11 to 3.13. The pinned dependencies do not install on Python 3.14.
 
 ```bash
 pip install -r requirements.txt
