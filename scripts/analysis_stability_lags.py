@@ -35,6 +35,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.metrics.axis_diagnostics import (degree_stratified_relabel, semester_matrices,
                                             side_shuffle)
 from signed_cleavage.metrics.temporal import (_principal_eigvec, eigvec_abs_corr,
@@ -52,7 +53,7 @@ def _pval(null: np.ndarray, obs: float) -> float:
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     P, mats = semester_matrices(df)
     U = {p: _principal_eigvec(mats[p][0]) for p in P}
     print(f"precomputando {N_PERM} permutaciones de signos por snapshot ...")

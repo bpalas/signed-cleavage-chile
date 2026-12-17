@@ -22,7 +22,7 @@ fuerte en ~0.5; cualquier Align_T ~0.6-0.83 cae lejísimo del nulo. La
 pregunta del review (¿sobreviven a FDR?) se responde de forma cuantitativa.
 
 NOTA sobre 15 vs 16 temas: el mapping CANÓNICO actual
-(topic_macro_mapping.csv, el que usa run.py) produce 15 macro-temas con
+(columna macro_topic del mart, la que usa run.py) produce 15 macro-temas con
 >=50 aristas (incluye gobierno_gestion). El CSV histórico
 stage3_H02b_align_t_v2.csv usó un mapping previo con 16 temas (incluía
 institucional y judicial_casos, sin gobierno_gestion). Este script corre el
@@ -49,6 +49,7 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import (build_signed_graph, build_topic_graphs,
                            adjacency_matrix)
 from signed_cleavage.detectors.pcd import run_pcd
@@ -84,11 +85,7 @@ def per_topic_pvalue(G_topic, partition_global, n_perm, rng):
 
 
 def main() -> None:
-    parquet = RESULTS / "stage0_clean.parquet"
-    if not parquet.exists():
-        raise SystemExit(f"falta {parquet}")
-
-    df = pd.read_parquet(parquet)
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
 
@@ -100,11 +97,7 @@ def main() -> None:
     partition_global = {res.nodes[i]: int(res.x[i]) for i in range(len(res.nodes))}
 
     # 2. Macro-mapping + subgrafos por macro-tema
-    mapping_path = RESULTS / "topic_macro_mapping.csv"
-    m = pd.read_csv(mapping_path)
-    topic2macro = dict(zip(m["topic"], m["macro_topic"]))
     df_macro = df.copy()
-    df_macro["topic"] = df_macro["topic"].map(topic2macro).fillna("otro")
     df_macro = df_macro[~df_macro["topic"].isin(["politica", "otro"])]
 
     topic_graphs = build_topic_graphs(df_macro, sign_rule=SIGN_RULE,

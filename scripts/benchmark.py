@@ -5,8 +5,8 @@ Cronometra cada componente del pipeline para decidir CON DATOS si algún stage
 necesita otro motor de cómputo (numba / vectorización / JAX) o si scipy/numpy
 es suficiente. Evita optimización prematura.
 
-Corre sobre el sample por defecto (rápido). Para medir a escala real, pasar el
-parquet limpio: --edges ../results/stage0_clean.parquet
+Corre sobre el sample por defecto (rápido). Para medir a escala real, pasar la
+red completa: --edges data/mart/signed_network.parquet
 
 Uso:
     python scripts/benchmark.py [--edges <csv|parquet>] [--n-perm 200]
@@ -30,13 +30,14 @@ for _s in (sys.stdout, sys.stderr):       # UTF-8 en Windows
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
-from signed_cleavage.data.loader import load_edges_csc, load_edges
+from signed_cleavage.data.mart import load_interactions
+from signed_cleavage.paths import SAMPLE_EDGES
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.core.polarizing_core import compute_polarizing_core
 from signed_cleavage.metrics.temporal import compute_temporal_stability, compute_d_eff
 
-DEFAULT_EDGES = str(EXP_ROOT.parent / "data" / "sample" / "edgelist_sample.csv")
+DEFAULT_EDGES = str(SAMPLE_EDGES)
 
 
 class Timer:
@@ -65,12 +66,7 @@ def main() -> None:
 
     # 0. Carga
     path = Path(args.edges)
-    if path.suffix == ".parquet":
-        df = t.time("load (parquet)", lambda: pd.read_parquet(path))
-    else:
-        loader = (load_edges_csc if "from_node_label" in
-                  pd.read_csv(path, nrows=1).columns else load_edges)
-        df = t.time("load + normalize", lambda: loader(path))
+    df = t.time("load", lambda: load_interactions(path))
 
     # 1. Snapshots
     snaps = t.time("build_snapshots", lambda: build_snapshots(

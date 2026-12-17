@@ -1,12 +1,13 @@
 """Concordancia entre el lado de la proyección espectral (sgn u_1) y el bloque de PCD."""
 import contextlib, io
 import numpy as np, pandas as pd
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import pcd_blocks
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.temporal import _principal_eigvec
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
-df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+df = load_interactions()
 with contextlib.redirect_stdout(io.StringIO()):
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
 rows = []

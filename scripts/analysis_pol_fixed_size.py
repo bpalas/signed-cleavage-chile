@@ -38,6 +38,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.graph.subsample import (n_active_nodes, subsample_edges,
@@ -60,7 +61,7 @@ def main() -> None:
     M, R, N = args.M, args.R, args.nodes
 
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     rows = []

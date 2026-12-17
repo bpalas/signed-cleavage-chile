@@ -34,6 +34,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.temporal import _principal_eigvec, compute_kappa, rank_one_noise_null
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
@@ -61,7 +62,7 @@ def main() -> None:
     n_null = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     n_plant = int(sys.argv[2]) if len(sys.argv) > 2 else 100
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
 

@@ -17,6 +17,7 @@ Uso: python scripts/analysis_pnorm_denominator.py
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
@@ -50,7 +51,7 @@ def roles(A, nodes, x):
 
 
 def main():
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     scores = pd.read_csv(RESULTS / "stage2_nucleus" / "H03_node_scores.csv")
     parts = []

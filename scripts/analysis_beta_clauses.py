@@ -24,6 +24,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import (adjacency_matrix, build_signed_graph, build_snapshots,
                                  sparse_adjacency_matrix)
@@ -42,7 +43,7 @@ def _kw(beta):
 
 
 def _init() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     for p, G in snaps.items():
@@ -94,9 +95,7 @@ def main() -> None:
 
     lab = pd.read_csv(RESULTS / "actor_coalitions.csv")
     lab = dict(zip(lab.actor, lab.bloque))
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
-    m = pd.read_csv(RESULTS / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         G = build_signed_graph(df, sign_rule="sum", k_min=3)
         Ag, ng = adjacency_matrix(G)

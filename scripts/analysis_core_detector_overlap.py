@@ -49,6 +49,7 @@ import pandas as pd
 from scipy.sparse.linalg import eigsh
 from sklearn.metrics import normalized_mutual_info_score
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import plane_roles
 from signed_cleavage.detectors.minfrust import run_minfrust
 from signed_cleavage.detectors.sponge import run_sponge
@@ -101,7 +102,7 @@ def side_agreement(common: set, xa: dict, xb: dict, align_nodes: list) -> float:
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     scores = pd.read_csv(RESULTS / "stage2_nucleus" / "H03_node_scores.csv")

@@ -5,7 +5,7 @@ Sensibilidad del NÚCLEO ORGANIZADOR al parámetro beta de PCD.
 
 sensitivity.py solo reporta promedios agregados (POL,
 BAL, |V_S|); aquí se re-corre PCD con beta en {0.005, 0.01, 0.05} sobre los
-mismos 25 snapshots del pipeline (stage0_clean.parquet, sign_rule="sum",
+mismos 25 snapshots del pipeline (data/mart/signed_network.parquet, sign_rule="sum",
 k_min=3, alpha=1, 10 reinicios, seed=42) y, para cada beta y periodo:
 
   - |V_S|, POL y BAL (compute_aronsson_metrics) y NMI con EigenSign;
@@ -33,6 +33,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import induced_subgraph_stats, plane_roles
 from signed_cleavage.detectors.pcd import run_eigensign, run_pcd
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
@@ -52,7 +53,7 @@ def best_acc(x: np.ndarray, y: np.ndarray) -> float:
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
     with contextlib.redirect_stdout(io.StringIO()):

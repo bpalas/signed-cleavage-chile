@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 import networkx as nx
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.paths import RESULTS_DIR
 
 from signed_cleavage.graph.builder      import build_signed_graph, sparse_adjacency_matrix
@@ -69,7 +70,7 @@ def metrics_for_graph(name, G, alpha=1.0, beta=0.01):
 
 
 def main():
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
 
     # Periodo 2021-H2
     dfp = df[(df["date"] >= PMIN) & (df["date"] <= PMAX)].copy()
@@ -93,11 +94,11 @@ def main():
     rows.append(metrics_for_graph("G_periferia", G_perif))
 
     # --- G por macro-tema (los mas polarizados) ---
-    dfm = pd.read_parquet(RESULTS / "stage0_with_macrotopics.parquet")
+    dfm = load_interactions()
     dfm = dfm[(dfm["date"] >= PMIN) & (dfm["date"] <= PMAX)]
     for tema in ["ddhh_conflicto", "acusacion_constitucional",
                  "pension_afp", "reforma_tributaria"]:
-        sub = dfm[dfm["macro_topic"] == tema][["actor_1", "actor_2", "sign"]].copy()
+        sub = dfm[dfm["topic"] == tema][["actor_1", "actor_2", "sign"]].copy()
         if len(sub) < 30:
             continue
         G_t = build_signed_graph(sub, sign_rule="sum", k_min=2)

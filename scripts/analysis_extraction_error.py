@@ -4,7 +4,7 @@ scripts/analysis_extraction_error.py
 Propagación del error de extracción a las cláusulas (revisión 2026-12-10,
 PR-07-propagacion-error). Lógica en signed_cleavage.validation.error_propagation.
 
-Condiciones (sobre results/stage0_clean.parquet, antes de agregar a pares):
+Condiciones (sobre data/mart/signed_network.parquet, antes de agregar a pares):
   base                 sin perturbar (1 réplica; mismo n_null que el resto)
   flip_uniform_<ε>     invierte round(ε·N) signos al azar
   flip_offroster_<ε>   el mismo número de inversiones, solo en interacciones
@@ -40,6 +40,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import false_discovery_control
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.parallel import run_tasks
 from signed_cleavage.paths import RESULTS_DIR
 from signed_cleavage.validation import error_propagation as ep
@@ -61,11 +62,9 @@ _S: dict = {}
 
 
 def _init(n_null: int) -> None:
-    df = pd.read_parquet(RESULTS_DIR / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"]).reset_index(drop=True)
-    m = pd.read_csv(RESULTS_DIR / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
     df["period"] = ep.semester(df["date"]).to_numpy()
     labels = pd.read_csv(RESULTS_DIR / "actor_coalitions.csv")
     # Temas válidos fijados en la red sin perturbar (como el script original)

@@ -33,6 +33,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.nulls import degree_stratified_sample
@@ -65,7 +66,7 @@ def sub_metrics(A_full, idx: dict, x_glob: np.ndarray, nodes_sel, own: bool) -> 
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         G = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)[PERIOD]
     A, nodes = sparse_adjacency_matrix(G)

@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import false_discovery_control
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import adjacency_matrix, build_signed_graph
 from signed_cleavage.metrics.alignment import align_T_from_pairs, align_T_sign_null, topic_pair_table
@@ -46,11 +47,9 @@ def partition(df: pd.DataFrame) -> dict:
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"]).reset_index(drop=True)
-    m = pd.read_csv(RESULTS / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
     lo = np.where(df["actor_1"] < df["actor_2"], df["actor_1"], df["actor_2"])
     hi = np.where(df["actor_1"] < df["actor_2"], df["actor_2"], df["actor_1"])
     df["pair"] = list(zip(lo, hi))

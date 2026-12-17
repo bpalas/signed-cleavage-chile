@@ -2,8 +2,8 @@
 scripts/normalize_stage0.py
 ===========================
 Aplica signed_cleavage.data.loader.normalize_actor_names a los productos de la etapa 0
-ya versionados (results/stage0_clean.parquet y stage0_with_macrotopics.parquet),
-cuyo edgelist de origen no está en el repositorio.
+(results/stage0_clean.parquet). Ni ese archivo ni su edgelist de origen se
+distribuyen: este paso precede a scripts/build_mart.py.
 
   - unifica las variantes de tildes de un mismo actor en su grafía más frecuente;
   - descarta las interacciones con un extremo que no es un nombre («0», «7»);
@@ -26,7 +26,7 @@ from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
 
 def main() -> None:
-    for name in ["stage0_clean", "stage0_with_macrotopics"]:
+    for name in ["stage0_clean"]:
         path = RESULTS / f"{name}.parquet"
         df = pd.read_parquet(path)
         before_rows = len(df)

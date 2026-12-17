@@ -9,7 +9,7 @@ periodo, POL junto a la polarización por arista POL_e = xᵀAx/(2 m_S)
 (signed_cleavage.metrics.structural.polarization_per_edge) y su correlación con el
 tamaño de la red.
 
-Entradas: results/stage0_clean.parquet, stage2_nucleus/H03_node_scores.csv,
+Entradas: data/mart/signed_network.parquet, stage2_nucleus/H03_node_scores.csv,
           stage1_detection/H01_benchmark.csv
 Salida:   results/analysis_pol_size.csv
 Uso:      set PYTHONIOENCODING=utf-8 && python scripts/analysis_pol_size.py
@@ -23,13 +23,14 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.structural import polarization_per_edge
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     sc = pd.read_csv(RESULTS / "stage2_nucleus" / "H03_node_scores.csv")

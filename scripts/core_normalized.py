@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.paths import RESULTS_DIR
 
 from signed_cleavage.core.plane import edges_to_assigned
@@ -33,7 +34,7 @@ RESULTS = RESULTS_DIR
 def main():
     # Mismo corpus limpio que run.py stage 1-2 (H03); el CSV crudo de D: da un grafo
     # levemente distinto y p(i) dejaba de cuadrar con g(i).
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)

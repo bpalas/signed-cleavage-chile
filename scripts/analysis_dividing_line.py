@@ -45,6 +45,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import pcd_blocks
 from signed_cleavage.metrics.structural import polarization_per_edge as pol_e
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
@@ -107,7 +108,7 @@ def report_line(L: pd.DataFrame, per: pd.DataFrame) -> None:
           f"{L.bound_tau_over_g.median():.2f}")
     print(L.tipo.value_counts(normalize=True).round(2).to_string())
     lab = pd.read_csv(RESULTS / "actor_coalitions.csv").set_index("actor")["bloque"]
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     inline = set(zip(L.period, L.actor))
@@ -140,7 +141,7 @@ def report_line(L: pd.DataFrame, per: pd.DataFrame) -> None:
 def main() -> None:
     n_null = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
 

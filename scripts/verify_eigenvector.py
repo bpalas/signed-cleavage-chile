@@ -25,15 +25,12 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 
 
 def main() -> None:
-    parquet = EXP / "results" / "stage0_clean.parquet"
-    if not parquet.exists():
-        raise SystemExit(f"falta {parquet}")
-
-    df = pd.read_parquet(parquet)
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
 

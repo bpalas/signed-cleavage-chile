@@ -7,7 +7,7 @@ Propagación del error de extracción (Capa 1) a las cláusulas del clivaje
 La validación del Apéndice C mide el error por relación y artículo; aquí se
 pregunta cuánto cambiarían las medidas agregadas por semestre si ese error
 estuviera en el corpus. Se perturba la tabla de interacciones
-(``stage0_clean.parquet``) ANTES de agregar a pares, y se recalcula todo con
+(``load_interactions()``) ANTES de agregar a pares, y se recalcula todo con
 las mismas funciones del paquete que usan los scripts originales:
 
   inversión de signo  exactamente round(ε·N) interacciones cambian de signo,

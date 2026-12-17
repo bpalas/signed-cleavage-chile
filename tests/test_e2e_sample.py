@@ -2,7 +2,7 @@
 tests/test_e2e_sample.py
 ========================
 Test de integración end-to-end: corre el pipeline sobre el sample chico
-versionado (`data/sample/edgelist_sample.csv`) y verifica que la cadena
+versionado (`data/sample/network_sample.csv`) y verifica que la cadena
 datos → grafos → detección produce resultados no triviales.
 
 Es un smoke test (stages 0-1) — rápido y suficiente para detectar roturas de
@@ -28,7 +28,7 @@ for _s in (sys.stdout, sys.stderr):
 
 EXP_ROOT = Path(__file__).resolve().parents[1]
 REPO = EXP_ROOT
-SAMPLE = REPO / "data" / "sample" / "edgelist_sample.csv"
+SAMPLE = REPO / "data" / "sample" / "network_sample.csv"
 
 
 def _run_detection(out_dir: Path) -> subprocess.CompletedProcess:
@@ -45,7 +45,7 @@ def _run_detection(out_dir: Path) -> subprocess.CompletedProcess:
 
 def test_sample_exists():
     assert SAMPLE.exists(), (
-        "Falta data/sample/edgelist_sample.csv — generarlo con "
+        "Falta data/sample/network_sample.csv — generarlo con "
         "`python scripts/make_sample.py`."
     )
 

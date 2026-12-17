@@ -21,12 +21,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
-from signed_cleavage.data.loader import load_edges
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.temporal import compute_kappa, compute_d_eff
 
 RESULTS = ROOT / "results"
-PARQUET = RESULTS / "stage0_clean.parquet"
 SEED = 42
 B_NULL = 500   # permutaciones de signo por periodo
 
@@ -50,7 +49,7 @@ def _kappa_null(A_s, rng, B: int = B_NULL) -> np.ndarray:
 
 
 def main():
-    df = pd.read_parquet(PARQUET) if PARQUET.exists() else load_edges()
+    df = load_interactions()
     snapshots = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
 
     rng = np.random.default_rng(SEED)

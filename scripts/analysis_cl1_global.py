@@ -33,6 +33,7 @@ import pandas as pd
 from scipy.sparse import triu
 from scipy.stats import false_discovery_control
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.nulls import signed_rewire
@@ -47,7 +48,7 @@ _MATS: dict = {}
 
 
 def load_matrices() -> dict:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
     with contextlib.redirect_stdout(io.StringIO()):

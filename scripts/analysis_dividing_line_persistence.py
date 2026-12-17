@@ -41,6 +41,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import pcd_blocks
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.dividing_line import (DEG_BINS, G_BINS, formal_line,
@@ -63,7 +64,7 @@ def partitions(df: pd.DataFrame):
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     lab = pd.read_csv(RESULTS / "actor_coalitions.csv")
     labels = dict(zip(lab.actor, lab.bloque))
 

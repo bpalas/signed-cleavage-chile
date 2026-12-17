@@ -35,6 +35,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import induced_subgraph_stats, plane_roles
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
@@ -50,7 +51,7 @@ _SNAPS: dict = {}
 
 
 def _init() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     for p, G in snaps.items():

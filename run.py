@@ -4,7 +4,7 @@ run.py — Pipeline principal de experimentos
 Ejecuta las 5 etapas del análisis sobre el corpus de aristas signadas.
 
 Uso rápido:
-    python run.py --edges "data/raw/edgelist_grande_full.csv"
+    python run.py
 
 Etapas:
     0  DATA PREP    — cargar, filtrar, guardar clean.parquet
@@ -43,6 +43,8 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
 from signed_cleavage.data.loader          import load_edges_csc, load_edges
+from signed_cleavage.data.mart            import is_mart, load_interactions
+from signed_cleavage.paths                import MART
 from signed_cleavage.graph.builder        import build_snapshots, build_topic_graphs, \
                                  adjacency_matrix, sparse_adjacency_matrix
 from signed_cleavage.detectors.pcd        import run_pcd, run_eigensign
@@ -93,6 +95,11 @@ CONFIG = {
 # ============================================================================ #
 
 def stage0_data_prep(edges_path: str, force: bool = False) -> pd.DataFrame:
+    if is_mart(edges_path):
+        df = load_interactions(edges_path)
+        print(f"\n[STAGE 0] Red agregada: {edges_path} ({len(df):,} interacciones)")
+        return df
+
     out = RESULTS / "stage0_clean.parquet"
 
     if out.exists() and not force:
@@ -353,12 +360,12 @@ def stage3_align_t(df: pd.DataFrame, force: bool = False) -> dict:
 
     # 2. Agregar topics crudos a macro-temas (si existe el mapeo)
     df_macro = df.copy()
-    # El mapeo topic->macro es un INPUT estático (no un output del run):
-    # si --results-dir apunta a otro lado, caer a su ubicación canónica.
-    mapping_path = RESULTS / "topic_macro_mapping.csv"
-    if not mapping_path.exists():
-        mapping_path = ROOT / "results" / "topic_macro_mapping.csv"
-    if mapping_path.exists():
+    # La red agregada ya trae el macro-tema. Con un edgelist crudo hace falta el
+    # mapeo topic->macro, que no se distribuye.
+    mapping_path = ROOT / "results" / "topic_macro_mapping.csv"
+    if "macro" in df_macro.columns:
+        df_macro["topic"] = df_macro["macro"]
+    elif mapping_path.exists():
         m = pd.read_csv(mapping_path)
         topic2macro = dict(zip(m["topic"], m["macro_topic"]))
         df_macro["topic"] = df_macro["topic"].map(topic2macro).fillna("otro")
@@ -491,8 +498,9 @@ def stage4_temporal(stage1: dict, df: pd.DataFrame, force: bool = False) -> dict
 
 def parse_args():
     p = argparse.ArgumentParser(description="Pipeline de clivajes políticos")
-    p.add_argument("--edges", required=True,
-                   help="Ruta al edgelist CSV (formato csc-2026 o canónico)")
+    p.add_argument("--edges", default=str(MART),
+                   help="Red agregada (default: data/mart/) o edgelist CSV crudo "
+                        "(formato csc-2026 o canónico)")
     p.add_argument("--stages", nargs="*", type=int, default=[0, 1, 2, 3, 4],
                    help="Etapas a correr (default: todas). Ej: --stages 0 1")
     p.add_argument("--force-stage", nargs="*", type=int, default=[],
@@ -527,22 +535,22 @@ def main():
 
     if 1 in args.stages:
         if df is None:
-            df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+            df = stage0_data_prep(args.edges)
         stage1_data = stage1_detection(df, force=1 in force_set)
 
     if 2 in args.stages:
         if df is None:
-            df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+            df = stage0_data_prep(args.edges)
         stage2_nucleus(stage1_data, df, force=2 in force_set)
 
     if 3 in args.stages:
         if df is None:
-            df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+            df = stage0_data_prep(args.edges)
         stage3_align_t(df, force=3 in force_set)
 
     if 4 in args.stages:
         if df is None:
-            df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+            df = stage0_data_prep(args.edges)
         stage4_temporal(stage1_data, df, force=4 in force_set)
 
     print("\n" + "=" * 60)

@@ -24,6 +24,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.metrics.axis_diagnostics import (new_actor_fraction, semester_matrices,
                                             transition_position)
 from signed_cleavage.metrics.temporal import _principal_eigvec
@@ -50,7 +51,7 @@ def main() -> None:
         print(f"  {metric}: media {st[metric].mean():.3f}, DE {st[metric].std(ddof=1):.3f}")
 
     # Fracción de actores nuevos en los bloques de t+1
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     P, mats = semester_matrices(df)
     U = {p: _principal_eigvec(mats[p][0]) for p in P}
     nf = []

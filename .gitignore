@@ -45,7 +45,13 @@ venv/
 /data/*
 !/data/README.md
 !/data/MANIFEST.md
+!/data/mart/
 !/data/sample/
+
+# Interaction-level data is not distributed
+/results/stage0_*.parquet
+/results/topic_macro_mapping.csv
+/results/logs/
 
 # Gold standard v5 (Bro et al., IMFD license) and validation spreadsheets
 /gold_standard_v5/

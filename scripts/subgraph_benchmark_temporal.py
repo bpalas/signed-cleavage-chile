@@ -42,6 +42,8 @@ import networkx as nx
 
 ROOT = Path(__file__).parent.parent
 
+from signed_cleavage.data.mart import load_interactions
+from signed_cleavage.paths import MART
 from signed_cleavage.graph.builder      import build_signed_graph, sparse_adjacency_matrix
 from signed_cleavage.detectors.pcd      import run_pcd
 from signed_cleavage.metrics.structural import (
@@ -52,7 +54,7 @@ from signed_cleavage.metrics.structural import (
 from signed_cleavage.metrics.alignment  import compute_align_T_edges
 
 RESULTS = ROOT / "results"
-DATA    = RESULTS / "stage0_with_macrotopics.parquet"
+DATA    = MART
 
 # Parametros preregistrados (ver README.md)
 ALPHA, BETA, SEED = 1.0, 0.01, 42
@@ -165,7 +167,7 @@ def main():
     args = ap.parse_args()
 
     print(f"[load] {args.data}")
-    df = pd.read_parquet(args.data)
+    df = load_interactions(args.data)
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
 

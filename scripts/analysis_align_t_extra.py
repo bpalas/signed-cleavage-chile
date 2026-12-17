@@ -31,22 +31,18 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, spearmanr
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import adjacency_matrix, build_signed_graph
 from signed_cleavage.metrics.alignment import topic_pair_table
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
 SEED, N_PERM = 42, 1000
-NONPOL = r"deport|f[úu]tbol|tenis|olimp|cultur|m[úu]sic|cine|teatro|arte|farándul|farandul|espect[áa]cul|televis|festival|literat"
 
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
-    m = pd.read_csv(RESULTS / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
-    nonpol = df["topic"].str.lower().str.contains(NONPOL, regex=True, na=False)
-    df.loc[nonpol & (df["macro"] == "otro"), "macro"] = "no_politico"
+    df = load_interactions(split_non_political=True)
 
     with contextlib.redirect_stdout(io.StringIO()):
         G = build_signed_graph(df, sign_rule="sum", k_min=3)
@@ -97,8 +93,7 @@ def main() -> None:
         *spearmanr(ev.align_T_global, ev.neg_intra), *spearmanr(ev.align_T_global, ev.pos_inter)))
     no_pol = df["macro"] == "no_politico"
     print(f"interacciones no políticas (categoría no_politico, la analizada): "
-          f"{int(no_pol.sum())} de {len(df)} ({100 * no_pol.mean():.2f} %); "
-          f"coincidencias de palabras clave en cualquier macro-tema: {int(nonpol.sum())}")
+          f"{int(no_pol.sum())} de {len(df)} ({100 * no_pol.mean():.2f} %)")
     print(f"-> {path}")
 
 

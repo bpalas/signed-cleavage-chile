@@ -17,7 +17,7 @@ definicion que la tesis defiende (Cap. 5, ec. corescore y tabla de roles):
     bajo grado + alta pureza  -> periferia_leal
     bajo grado + baja pureza  -> marginal
 
-Entradas: results/stage0_clean.parquet, results/stage2_nucleus/H03_node_scores.csv
+Entradas: data/mart/signed_network.parquet, results/stage2_nucleus/H03_node_scores.csv
 Salidas : results/core_plane_temporal.csv   (periodo x actor x rol)
           results/core_persistence_pnorm.csv (actor x n_periodos por rol)
 
@@ -29,11 +29,11 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import plane_roles
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
 
-PARQUET = RESULTS / "stage0_clean.parquet"
 SCORES = RESULTS / "stage2_nucleus" / "H03_node_scores.csv"
 MIN_DEG = 5
 # WHY: el actor basura "0"/"nan" (artefacto de parseo) participó en PCD; se
@@ -53,7 +53,7 @@ def classify_period(G, sp: pd.DataFrame, period: str) -> pd.DataFrame:
 
 
 def main():
-    df = pd.read_parquet(PARQUET)
+    df = load_interactions()
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     scores = pd.read_csv(SCORES)
 

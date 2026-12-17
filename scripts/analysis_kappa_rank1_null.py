@@ -18,6 +18,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.temporal import compute_kappa, rank_one_noise_null
 from signed_cleavage.paths import RESULTS_DIR as RESULTS
@@ -27,7 +28,7 @@ N_NULL, SEED = 500, 42
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     rows = []

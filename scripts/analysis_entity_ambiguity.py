@@ -34,6 +34,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import plane_roles
 from signed_cleavage.data.entities import ambiguity_table
 from signed_cleavage.detectors.pcd import pcd_blocks
@@ -45,7 +46,7 @@ TOP = 400
 PCD_KW = dict(alpha=1.0, beta=0.01, n_restarts=10, max_iter=50, seed=42)
 
 # Cargos o marcadores sin persona identificable, tal como aparecen en el corpus
-# (búsqueda de «presidente», «ministro», «indefinido», etc. en stage0_clean).
+# (búsqueda de «presidente», «ministro», «indefinido», etc. en el corpus).
 ROLE_NODES = {
     "presidente", "presidenta", "presidente de la república", "presidenta de la república",
     "indefinido", "ministro de hacienda", "ministro del interior", "ministra del interior",
@@ -93,7 +94,7 @@ def run_variant(df: pd.DataFrame, excluded: set) -> tuple[dict, pd.DataFrame]:
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     tab = ambiguity_table(df, top=TOP, roles=ROLE_NODES, collective=COLLECTIVE_GOV_NODES,
                           known_homonyms=KNOWN_HOMONYMS)
     present = sorted(ROLE_NODES & set(pd.concat([df.actor_1, df.actor_2])))

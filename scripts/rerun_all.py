@@ -2,14 +2,14 @@
 scripts/rerun_all.py
 ====================
 Re-ejecuta, en orden, todo lo que produce las cifras de la tesis a partir de
-results/stage0_clean.parquet. Un log por paso en results/logs/.
+data/mart/signed_network.parquet. Un log por paso en results/logs/.
 
     python scripts/rerun_all.py            # todo
     python scripts/rerun_all.py --from 12  # retomar desde el paso 12
     python scripts/rerun_all.py --list     # ver los pasos
 
-Tiempo aproximado en 4 núcleos: 30-40 minutos (los nulls de procedimiento
-dominan).
+Tiempo aproximado con 12 hilos: 4 horas (la mitad es
+analysis_extraction_error).
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from signed_cleavage.paths import EXPERIMENTS_DIR as ROOT, RESULTS_DIR
 LOGS = RESULTS_DIR / "logs"
 
 STEPS: list[list[str]] = [
-    ["run.py", "--edges", "-", "--stages", "1", "2", "3", "4", "--force-stage", "1", "2", "3", "4"],
+    ["run.py", "--stages", "1", "2", "3", "4", "--force-stage", "1", "2", "3", "4"],
     ["scripts/analysis_descriptives.py"],
     # núcleo y roles (apéndice)
     ["scripts/core_persistence_pnorm.py"],

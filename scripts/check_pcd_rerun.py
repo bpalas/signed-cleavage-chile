@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import normalized_mutual_info_score
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.metrics.structural import polarization_per_edge as pol_e
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
@@ -50,7 +51,7 @@ def pcd_objective(A, x: np.ndarray) -> float:
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     old = pd.read_csv(RESULTS / "stage2_nucleus" / "H03_node_scores.csv")

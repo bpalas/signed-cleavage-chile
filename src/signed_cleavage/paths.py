@@ -15,6 +15,7 @@ GOLD_DIR = EXPERIMENTS_DIR / "gold_standard"
 GOLD_V5_DATA = REPO_ROOT / "gold_standard_v5" / "data"
 
 DATA_DIR = REPO_ROOT / "data"
-SAMPLE_EDGES = DATA_DIR / "sample" / "edgelist_sample.csv"
+MART = DATA_DIR / "mart" / "signed_network.parquet"
+SAMPLE_EDGES = DATA_DIR / "sample" / "network_sample.csv"
 
 SWARM_RESULTS = RESULTS_DIR / "swarm"

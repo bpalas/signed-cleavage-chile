@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.paths import RESULTS_DIR
 
 from signed_cleavage.graph.builder      import build_snapshots, sparse_adjacency_matrix
@@ -28,7 +29,7 @@ ALPHA = 1.0
 
 def main():
     print("Cargando corpus...")
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
 
     print("Construyendo snapshots...")
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=K_MIN)

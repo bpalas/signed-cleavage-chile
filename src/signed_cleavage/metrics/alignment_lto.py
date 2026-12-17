@@ -22,6 +22,7 @@ import io
 import numpy as np
 import pandas as pd
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import adjacency_matrix, build_signed_graph
 from signed_cleavage.metrics.alignment import (align_T_from_pairs, align_T_sign_null,
@@ -34,11 +35,9 @@ PCD_DEFAULTS = dict(alpha=1.0, beta=0.01, n_restarts=10, max_iter=50, seed=42)
 
 def load_macro(results_dir=RESULTS_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Corpus con columna `macro` y su subconjunto temático (sin politica/otro)."""
-    df = pd.read_parquet(results_dir / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"]).reset_index(drop=True)
-    m = pd.read_csv(results_dir / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
     df_macro = df[~df["macro"].isin(["politica", "otro"])].copy()
     df_macro["topic"] = df_macro["macro"]
     return df, df_macro

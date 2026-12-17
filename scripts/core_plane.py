@@ -25,6 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.paths import RESULTS_DIR, FIGURES_DIR
 
 from signed_cleavage.core.plane import plane_roles
@@ -38,7 +39,7 @@ PERIOD  = "2021-H2"
 def main():
     # Mismo corpus limpio que run.py stage 1-2 (H03); el CSV crudo de D: da un grafo
     # levemente distinto y p(i) dejaba de cuadrar con g(i).
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"])
     snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)

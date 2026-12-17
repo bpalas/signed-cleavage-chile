@@ -38,7 +38,7 @@ As a case, the Chilean political elite is analyzed in about 64,000 news articles
 ├── results/               versioned outputs backing the thesis tables
 ├── figures/               final figures
 ├── gold_standard/         validation report and metrics
-├── data/                  data documentation and a small sample edge list
+├── data/                  aggregated signed network, a small sample and data documentation
 ├── maths/                 formal derivations (source of truth for the formulas)
 ├── thesis/                LaTeX source of the thesis (Spanish)
 └── slides/                defense slides (Spanish)
@@ -54,17 +54,17 @@ pip install -e . --no-deps
 python -m pytest
 ```
 
-The test suite runs end to end on `data/sample/edgelist_sample.csv` and does not need the full corpus. Tests that need the gold standard are skipped when it is absent.
+The test suite runs end to end on `data/sample/network_sample.csv` and does not need the full corpus. Tests that need the gold standard are skipped when it is absent.
 
 Run the pipeline on the sample without touching `results/`:
 
 ```bash
-python run.py --edges data/sample/edgelist_sample.csv --results-dir results_sample
+python run.py --edges data/sample/network_sample.csv --results-dir results_sample
 ```
 
 | Stage | What it does | Output |
 |---|---|---|
-| 0 | Load, filter by confidence, drop neutral edges and self-loops | `stage0_clean.parquet` |
+| 0 | Load the aggregated network | none |
 | 1 | PCD and Eigensign per snapshot, structural metrics | `stage1_detection/` |
 | 2 | Polarizing core: p(i), null model, node roles | `stage2_nucleus/` |
 | 3 | Align_T per macro-topic with null model | `stage3_*.csv` |
@@ -72,13 +72,24 @@ python run.py --edges data/sample/edgelist_sample.csv --results-dir results_samp
 
 ## Reproducing the thesis
 
-`python scripts/rerun_all.py` regenerates every result and figure from `results/stage0_clean.parquet` (about 40 minutes on a 14-core laptop). Each script in `scripts/` writes the CSV in `results/` that backs one table or figure; its docstring names the table.
+`python scripts/rerun_all.py` regenerates every result and figure from `data/mart/signed_network.parquet` (about 4 hours on 12 threads; the extraction-error analysis takes half of it). Each script in `scripts/` writes the CSV in `results/` that backs one table or figure; its docstring names the table.
 
 Pre-registered parameters, fixed before looking at the data: `alpha=1.0`, `beta=0.01`, `n_restarts=10`, `n_perm=1000`, `k_threshold=1.0`, `seed=42`.
 
 ## Data
 
-The signed edge list was extracted with a language model from Chilean news articles, following Bro (2025). The raw corpus is not distributed (news outlets' copyright), and neither is the gold standard v5 used for validation (IMFD license). `data/README.md` and `data/MANIFEST.md` describe every input and how it was built. The aggregated signed edge list is included: `results/stage0_clean.parquet` (284,962 interactions: actor pairs, sign, topic, date, article id; no article text) and `results/stage0_with_macrotopics.parquet` (the same with macro-topics). Every result in the thesis is regenerated from it.
+The published data is the aggregated signed network, `data/mart/signed_network.parquet`. Each row is one pair of actors in one semester and one macro-topic:
+
+| Column | Content |
+|---|---|
+| `actor_1`, `actor_2` | Actor names, in alphabetical order (the network is undirected) |
+| `semester` | `2014-H1` to `2026-H1` |
+| `macro_topic` | One of 17 topic groups |
+| `n_pos`, `n_neg` | Number of positive and negative interactions |
+
+It has 155,155 rows that add up to the 284,962 interactions of the thesis. The interactions were extracted with a language model from Chilean news articles, following Bro (2025). The repository does not distribute article text, the individual interactions (dates, free-text topics) or the gold standard v5 used for validation (IMFD license). `data/README.md` and `data/MANIFEST.md` describe every input and how it was built.
+
+The thesis as submitted (v1.0) cites `stage0_clean.parquet`, the interaction-level table. The aggregated network replaces it and rebuilds the same semi-annual and topic networks. A full rerun from it gives the same headline figures. The files in `results/` are the ones behind the thesis tables: analyses that draw random signs over the interactions (Align_T null models, extraction error) differ slightly when rerun, because the row order changes, without changing any conclusion. `subgraph_benchmark_temporal.csv`, which the thesis does not cite, was regenerated because it used an outdated topic mapping.
 
 On Windows, set `PYTHONIOENCODING=utf-8` if a script raises `UnicodeEncodeError`.
 

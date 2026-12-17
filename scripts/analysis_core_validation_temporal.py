@@ -27,6 +27,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import false_discovery_control
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.core.plane import induced_subgraph_stats
 from signed_cleavage.graph.builder import build_snapshots, sparse_adjacency_matrix
 from signed_cleavage.metrics.nulls import degree_stratified_sample
@@ -39,7 +40,7 @@ JUNK = {"0", "nan", ""}
 
 def main() -> None:
     rng = np.random.default_rng(SEED)
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     with contextlib.redirect_stdout(io.StringIO()):
         snaps = build_snapshots(df, window="semester", sign_rule="sum", k_min=3)
     sc = pd.read_csv(RESULTS / "stage2_nucleus" / "H03_node_scores.csv")

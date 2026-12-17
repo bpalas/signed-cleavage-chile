@@ -8,7 +8,7 @@ interacciones, incluidas las del tema τ, así que cualquier subconjunto de
 aristas concuerda con x por encima de 0,5. El null de permutación de signos
 (media ~0,5) no es el contrafactual relevante.
 
-Dos controles, sobre el mapping CANÓNICO de macro-temas (topic_macro_mapping.csv,
+Dos controles, sobre el mapping CANÓNICO de macro-temas (columna macro_topic del mart,
 el que usa run.py; 15 temas con >= 50 aristas):
 
   (A) leave-topic-out (LTO): x_{-τ} = PCD sobre la red global SIN las
@@ -36,6 +36,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import false_discovery_control
 
+from signed_cleavage.data.mart import load_interactions
 from signed_cleavage.detectors.pcd import run_pcd
 from signed_cleavage.graph.builder import adjacency_matrix, build_signed_graph
 from signed_cleavage.metrics.alignment import (align_T_from_pairs, align_T_label_shuffle_null,
@@ -58,12 +59,10 @@ def global_partition(df: pd.DataFrame) -> dict:
 
 
 def main() -> None:
-    df = pd.read_parquet(RESULTS / "stage0_clean.parquet")
+    df = load_interactions()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     df = df.dropna(subset=["date"]).reset_index(drop=True)
 
-    m = pd.read_csv(RESULTS / "topic_macro_mapping.csv")
-    df["macro"] = df["topic"].map(dict(zip(m["topic"], m["macro_topic"]))).fillna("otro")
     df_macro = df[~df["macro"].isin(["politica", "otro"])].copy()
     df_macro["topic"] = df_macro["macro"]
 

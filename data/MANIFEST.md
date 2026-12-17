@@ -1,15 +1,14 @@
 # MANIFEST: data provenance
 
 Record of the project's data artifacts: what is versioned, what is not, and the
-checksums to verify integrity and reproducibility. The raw file (2 GB) is not
-versioned (size and IMFD license); reproducibility of the results rests on the
-**clean parquet** and the **sample**, both versioned.
+checksums to verify integrity. Reproducibility of the results rests on the
+**aggregated network** (`data/mart/`), which is versioned.
 
 ## Data chain
 
 ```
-edgelist_grande_full.csv  ──(stage 0: cleaning and filtering)──►  stage0_clean.parquet  ──(stages 1-4)──►  results
-   (raw, 2 GB, not versioned)                                       (4.5 MB, versioned)
+edgelist_grande_full.csv ──(stage 0)──► stage0_clean.parquet ──(build_mart.py)──► signed_network.parquet ──(stages 1-4)──► results
+   (raw, not distributed)                (interactions, not distributed)           (aggregated, versioned)
 ```
 
 ## Artifacts
@@ -30,31 +29,36 @@ edgelist_grande_full.csv  ──(stage 0: cleaning and filtering)──►  stag
 - **Verifying the CSV:** `sha256sum edgelist_grande_full.csv` (the CSV hash is omitted here for cost; use the zip hash to check the download).
 - **How to obtain it:** export of the Bro et al. project and the IMFD BigQuery database. Not publicly redistributable (source license).
 
-### 2. Canonical parquet: `results/stage0_clean.parquet` (versioned)
+### 2. Interaction table: `stage0_clean.parquet` (not distributed)
 - Output of **stage 0** (filter to `alta`/`media` confidence, drop neutral edges and self-loops) plus **name normalization** (`scripts/normalize_stage0.py`, `signed_cleavage.data.loader.normalize_actor_names`).
-- **It is the actual input of stages 1–4.** With it, every result in the thesis can be reproduced without the raw file.
+- One row per interaction, with date and free-text topic. The thesis as submitted (v1.0) ran on this table.
 - **Interaction counts along the chain:** 350,153 extracted → 347,401 with `alta`/`media` confidence → 289,805 after dropping neutral edges and self-loops (stage 0, 30 Nov) → 285,311 after the first name normalization (endpoints without letters, and self-loops created by merging spellings) → 285,243 after dropping null strings ("nan", "none"; 9 Dec) → **284,962** after merging spellings that differ by hyphen, apostrophe or space and dropping 281 interactions with extraction markers ("no node", "desconocido", labels with underscores; 9 Dec). This is the figure in the thesis.
 - **Actors:** 17,607 distinct labels; aggregated network (pairs with at least 3 interactions): 2,209 actors.
 - **Size:** `4,542,357` B (about 4.5 MB).
 - **SHA-256 (version of 9 December 2026):** `0837c68efd343065439eee934654fca5a050b3177d0794e7da5bb960f308cdbf`
 
-### 3. End-to-end sample: `data/sample/edgelist_sample.csv` (versioned)
-- Small subset to run the **full pipeline (stages 0–4)** end to end in seconds (integration test and onboarding).
-- **Coverage:** 2019-H1 to 2021-H2 (a dense period: the social uprising and the constitutional process).
-- **Rows:** 19,998 edges plus header; **1.68 MB**.
-- **SHA-256 (as stored in git, LF line endings):** `68cc02baa090aa56ac33e01c26fdc4e8c9663c1e27e37742355fd5177175f218`
-- **How it is built:** `python scripts/make_sample.py --raw <path_to_raw>` (sampling stratified by semester, `seed=42`). It is a convenience sample, **not** statistically representative.
+### 3. Topic mapping: `topic_macro_mapping.csv` (not distributed)
+- Maps each free-text topic from the language model to a macro-topic by keywords.
 
-### 4. Topic mapping: `results/topic_macro_mapping.csv` (versioned)
-- Static input: maps each raw `tema_local` (free text from the LLM) to one of 16 macro-topics. Needed for stage 3 (Align_T).
+### 4. Aggregated network: `data/mart/signed_network.parquet` (versioned)
+- **It is the input of stages 1–4 and of every analysis.** Built with `scripts/build_mart.py` from artifacts 2 and 3.
+- **Columns:** `actor_1, actor_2, semester, macro_topic, n_pos, n_neg`.
+- **Rows:** 155,155, which add up to 284,962 interactions in 25 semesters.
+- `macro_topic` separates `no_politico` (sport, culture and entertainment, found by keywords among the unclassified topics). Only `analysis_align_t_extra.py` uses it; the other analyses count it as `otro`.
+- **SHA-256:** `75b6a8943efa39afcfea69e93ad926ca71c3815b8a91f08a66f9e5f2c437be35`
+
+### 5. End-to-end sample: `data/sample/network_sample.csv` (versioned)
+- Pairs of the aggregated network with at least 3 interactions in a semester, 2019-H1 to 2021-H2. It is **not** statistically representative.
+- **Rows:** 13,866. Built with `python scripts/make_sample.py`.
+- **SHA-256 (LF line endings):** `3a90b4e25f5f46f908f904e7fccfef5b67e6a3292fdb0e0c42dbe419ef9c662b`
 
 ## Quick check
 
 ```bash
-# integrity of the versioned sample
-git show HEAD:data/sample/edgelist_sample.csv | sha256sum
-# -> 68cc02baa090aa56ac33e01c26fdc4e8c9663c1e27e37742355fd5177175f218
+# integrity of the aggregated network
+sha256sum data/mart/signed_network.parquet
+# -> 75b6a8943efa39afcfea69e93ad926ca71c3815b8a91f08a66f9e5f2c437be35
 
 # run the full pipeline on the sample (does not overwrite results/)
-python run.py --edges data/sample/edgelist_sample.csv --results-dir results_sample
+python run.py --edges data/sample/network_sample.csv --results-dir results_sample
 ```
